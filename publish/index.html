@@ -8,15 +8,10 @@
     <meta name="robots" content="noindex, nofollow">
     <meta name="theme-color" content="#2563eb">
 
-    <!-- Favicon -->
     <link rel="icon" type="image/png" href="https://sitenexs.com/assets/favicon/favicon.png">
-
-    <!-- Google Fonts: Plus Jakarta Sans -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
-    <!-- Font Awesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
@@ -27,6 +22,8 @@
             --success: #10b981;
             --success-dark: #059669;
             --success-light: #ecfdf5;
+            --danger: #dc2626;
+            --danger-light: #fef2f2;
             --bg-main: #f8fafc;
             --card-bg: #ffffff;
             --text-main: #0f172a;
@@ -38,11 +35,7 @@
             --transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
             font-family: 'Plus Jakarta Sans', sans-serif;
@@ -57,7 +50,6 @@
             overflow-x: hidden;
         }
 
-        /* Header */
         .top-bar {
             background: rgba(255, 255, 255, 0.94);
             backdrop-filter: blur(14px);
@@ -72,666 +64,244 @@
             z-index: 50;
         }
 
-        .top-left {
-            display: flex;
-            align-items: center;
-            gap: 0.7rem;
-            min-width: 0;
-            flex: 1;
-        }
+        .top-left { display: flex; align-items: center; gap: 0.7rem; min-width: 0; flex: 1; }
 
         .back-link {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.42rem;
-            padding: 0.48rem 0.8rem;
-            border-radius: var(--radius-sm);
-            border: 1px solid var(--border-subtle);
-            background: #ffffff;
-            color: var(--text-main);
-            text-decoration: none;
-            font-size: 0.8rem;
-            font-weight: 700;
-            transition: var(--transition);
-            white-space: nowrap;
-            flex-shrink: 0;
+            display: inline-flex; align-items: center; gap: 0.42rem;
+            padding: 0.48rem 0.8rem; border-radius: var(--radius-sm);
+            border: 1px solid var(--border-subtle); background: #ffffff;
+            color: var(--text-main); text-decoration: none;
+            font-size: 0.8rem; font-weight: 700; transition: var(--transition);
+            white-space: nowrap; flex-shrink: 0;
         }
 
-        .back-link:hover {
-            border-color: var(--primary);
-            color: var(--primary);
-            background: var(--primary-light);
-        }
+        .back-link:hover { border-color: var(--primary); color: var(--primary); background: var(--primary-light); }
 
-        .page-heading-wrap {
-            min-width: 0;
-        }
-
-        .page-heading-wrap h1 {
-            font-size: clamp(0.92rem, 2.2vw, 1.05rem);
-            font-weight: 800;
-            line-height: 1.25;
-            letter-spacing: -0.01em;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
-
-        .page-heading-wrap span {
-            display: block;
-            font-size: 0.72rem;
-            color: var(--text-muted);
-            font-weight: 600;
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
+        .page-heading-wrap { min-width: 0; }
+        .page-heading-wrap h1 { font-size: clamp(0.92rem, 2.2vw, 1.05rem); font-weight: 800; line-height: 1.25; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .page-heading-wrap span { display: block; font-size: 0.72rem; color: var(--text-muted); font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
         .btn {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            gap: 0.45rem;
-            padding: 0.56rem 0.95rem;
-            border-radius: var(--radius-sm);
-            border: 1px solid transparent;
-            font-family: inherit;
-            font-size: 0.8rem;
-            font-weight: 700;
-            cursor: pointer;
-            transition: var(--transition);
-            text-decoration: none;
-            white-space: nowrap;
+            display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+            padding: 0.56rem 0.95rem; border-radius: var(--radius-sm); border: 1px solid transparent;
+            font-family: inherit; font-size: 0.8rem; font-weight: 700; cursor: pointer;
+            transition: var(--transition); text-decoration: none; white-space: nowrap;
         }
 
-        .btn:active {
-            transform: scale(0.98);
-        }
+        .btn:active { transform: scale(0.98); }
+        .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+        .btn-outline { background: #ffffff; border-color: var(--border-subtle); color: var(--text-main); }
+        .btn-outline:hover:not(:disabled) { border-color: var(--primary); color: var(--primary); background: var(--primary-light); }
+        .btn-primary { background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%); color: #ffffff; box-shadow: 0 6px 16px rgba(37, 99, 235, 0.22); }
+        .btn-success { background: linear-gradient(135deg, var(--success) 0%, var(--success-dark) 100%); color: #ffffff; box-shadow: 0 8px 20px rgba(16, 185, 129, 0.25); }
+        .btn-success:hover:not(:disabled) { filter: brightness(1.03); transform: translateY(-1px); }
 
-        .btn:disabled {
-            opacity: 0.55;
-            cursor: not-allowed;
-        }
-
-        .btn-outline {
-            background: #ffffff;
-            border-color: var(--border-subtle);
-            color: var(--text-main);
-        }
-
-        .btn-outline:hover:not(:disabled) {
-            border-color: var(--primary);
-            color: var(--primary);
-            background: var(--primary-light);
-        }
-
-        .btn-primary {
-            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
-            color: #ffffff;
-            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.22);
-        }
-
-        .btn-success {
-            background: linear-gradient(135deg, var(--success) 0%, var(--success-dark) 100%);
-            color: #ffffff;
-            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.25);
-        }
-
-        .btn-success:hover:not(:disabled) {
-            filter: brightness(1.03);
-            transform: translateY(-1px);
-        }
-
-        /* Main Container */
         .publish-container {
-            width: 100%;
-            max-width: 1040px;
-            margin: 1.5rem auto 3.5rem auto;
+            width: 100%; max-width: 1040px; margin: 1.5rem auto 3.5rem auto;
             padding: 0 clamp(0.85rem, 4vw, 1.5rem);
-            display: grid;
-            grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-            gap: 1.25rem;
-            align-items: start;
+            display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+            gap: 1.25rem; align-items: start;
         }
 
         .card {
-            background: var(--card-bg);
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-lg);
-            padding: clamp(1rem, 3vw, 1.35rem);
-            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.035);
-            min-width: 0;
+            background: var(--card-bg); border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg); padding: clamp(1rem, 3vw, 1.35rem);
+            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.035); min-width: 0;
         }
 
         .card-title {
-            font-size: 0.94rem;
-            font-weight: 800;
-            margin-bottom: 1rem;
-            padding-bottom: 0.7rem;
-            border-bottom: 1px solid #f1f5f9;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.5rem;
-            flex-wrap: wrap;
+            font-size: 0.94rem; font-weight: 800; margin-bottom: 1rem;
+            padding-bottom: 0.7rem; border-bottom: 1px solid #f1f5f9;
+            display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; flex-wrap: wrap;
         }
 
-        .card-title-left {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
+        .card-title-left { display: inline-flex; align-items: center; gap: 0.5rem; }
+        .card-title-left i { color: var(--primary); font-size: 0.88rem; }
+
+        .provider-tabs {
+            display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;
+            background: #f1f5f9; padding: 0.3rem; border-radius: var(--radius-md); margin-bottom: 1rem;
         }
 
-        .card-title-left i {
-            color: var(--primary);
-            font-size: 0.88rem;
+        .provider-tab {
+            border: none; background: transparent; padding: 0.52rem 0.65rem;
+            border-radius: var(--radius-sm); font-family: inherit; font-size: 0.76rem; font-weight: 800;
+            color: var(--text-muted); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
+            transition: var(--transition);
         }
 
-        /* Link Utama Diutamakan (Hanya muncul setelah terpublish) */
+        .provider-tab.active { background: #ffffff; color: var(--primary); box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06); }
+
+        .form-box {
+            background: #f8fafc; border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md); padding: 0.9rem; margin-bottom: 1rem;
+            display: flex; flex-direction: column; gap: 0.7rem;
+        }
+
+        .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem; }
+        .form-group { display: flex; flex-direction: column; gap: 0.28rem; }
+        .form-label { font-size: 0.72rem; font-weight: 700; color: #334155; }
+        .form-input {
+            width: 100%; padding: 0.52rem 0.7rem; border: 1.5px solid #cbd5e1;
+            border-radius: var(--radius-sm); font-family: inherit; font-size: 0.78rem;
+            background: #ffffff; color: var(--text-main);
+        }
+        .form-input:focus { outline: none; border-color: var(--primary); }
+
         .priority-link-card {
             display: none;
             background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%);
-            border: 2px solid #34d399;
-            border-radius: var(--radius-md);
-            padding: 0.95rem 1rem;
-            margin-bottom: 1.1rem;
-            box-shadow: 0 6px 18px rgba(16, 185, 129, 0.12);
+            border: 2px solid #34d399; border-radius: var(--radius-md);
+            padding: 0.95rem 1rem; margin-bottom: 1.1rem;
         }
 
-        .priority-link-card.revealed {
-            display: block;
-            animation: congratsPop 0.45s cubic-bezier(0.16, 1, 0.3, 1);
-        }
+        .priority-link-card.revealed { display: block; animation: congratsPop 0.45s cubic-bezier(0.16, 1, 0.3, 1); }
 
-        .priority-link-top {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.5rem;
-            margin-bottom: 0.55rem;
-            flex-wrap: wrap;
-        }
-
+        .priority-link-top { display: flex; align-items: center; justify-content: space-between; gap: 0.5rem; margin-bottom: 0.55rem; flex-wrap: wrap; }
         .priority-badge {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.35rem;
-            background: var(--success-dark);
-            color: #ffffff;
-            font-size: 0.66rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            padding: 0.24rem 0.65rem;
-            border-radius: 50px;
+            display: inline-flex; align-items: center; gap: 0.35rem;
+            background: var(--success-dark); color: #ffffff; font-size: 0.66rem;
+            font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em;
+            padding: 0.24rem 0.65rem; border-radius: 50px;
         }
 
         .live-domain-row {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.65rem;
-            background: #ffffff;
-            border: 1px solid #a7f3d0;
-            border-radius: var(--radius-sm);
-            padding: 0.65rem 0.8rem;
-            flex-wrap: wrap;
+            display: flex; align-items: center; justify-content: space-between; gap: 0.65rem;
+            background: #ffffff; border: 1px solid #a7f3d0; border-radius: var(--radius-sm);
+            padding: 0.65rem 0.8rem; flex-wrap: wrap;
         }
 
         .domain-url-display {
-            display: flex;
-            align-items: center;
-            gap: 0.5rem;
-            font-size: clamp(0.84rem, 2.2vw, 0.95rem);
-            font-weight: 800;
-            color: var(--primary-dark);
-            word-break: break-all;
-            min-width: 0;
-            flex: 1;
+            display: flex; align-items: center; gap: 0.5rem;
+            font-size: clamp(0.84rem, 2.2vw, 0.95rem); font-weight: 800;
+            color: var(--primary-dark); word-break: break-all; min-width: 0; flex: 1;
         }
 
         .status-pill {
-            font-size: 0.7rem;
-            font-weight: 800;
-            padding: 0.25rem 0.65rem;
-            border-radius: 50px;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.35rem;
+            font-size: 0.7rem; font-weight: 800; padding: 0.25rem 0.65rem;
+            border-radius: 50px; display: inline-flex; align-items: center; gap: 0.35rem;
         }
 
-        .status-pill.draft {
-            background: #fef3c7;
-            color: #b45309;
-            border: 1px solid #fde68a;
-        }
+        .status-pill.draft { background: #fef3c7; color: #b45309; border: 1px solid #fde68a; }
+        .status-pill.live { background: var(--success-light); color: var(--success-dark); border: 1px solid #a7f3d0; }
+        .status-pill.error { background: var(--danger-light); color: var(--danger); border: 1px solid #fecaca; }
 
-        .status-pill.live {
-            background: var(--success-light);
-            color: var(--success-dark);
-            border: 1px solid #a7f3d0;
-        }
-
-        /* Checklist Centang Rapih */
-        .checklist {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            gap: 0.5rem;
-            margin-bottom: 1.15rem;
-        }
-
+        .checklist { list-style: none; display: flex; flex-direction: column; gap: 0.5rem; margin-bottom: 1.15rem; }
         .checklist li {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.75rem;
-            font-size: 0.79rem;
-            background: #f8fafc;
-            padding: 0.6rem 0.85rem;
-            border-radius: var(--radius-sm);
-            border: 1px solid #e2e8f0;
-            flex-wrap: wrap;
+            display: flex; align-items: center; justify-content: space-between; gap: 0.75rem;
+            font-size: 0.79rem; background: #f8fafc; padding: 0.6rem 0.85rem;
+            border-radius: var(--radius-sm); border: 1px solid #e2e8f0; flex-wrap: wrap;
         }
 
-        .checklist-left {
-            display: flex;
-            align-items: center;
-            gap: 0.6rem;
-            min-width: 0;
-        }
+        .checklist-left { display: flex; align-items: center; gap: 0.6rem; min-width: 0; }
+        .checklist-key { font-weight: 700; color: var(--text-muted); }
+        .checklist-val { font-weight: 700; color: var(--text-main); text-align: right; word-break: break-word; }
+        .checklist li i.ok { color: var(--success); font-size: 0.9rem; flex-shrink: 0; }
 
-        .checklist-key {
-            font-weight: 700;
-            color: var(--text-muted);
-        }
-
-        .checklist-val {
-            font-weight: 700;
-            color: var(--text-main);
-            text-align: right;
-            word-break: break-word;
-            max-width: 100%;
-        }
-
-        .checklist li i.ok {
-            color: var(--success);
-            font-size: 0.9rem;
-            flex-shrink: 0;
-        }
-
-        /* Publish Progress Box */
         .deploy-progress-box {
-            display: none;
-            background: #0f172a;
-            color: #f8fafc;
-            border-radius: var(--radius-md);
-            padding: 0.95rem 1rem;
-            margin-bottom: 1.1rem;
-            font-size: 0.78rem;
+            display: none; background: #0f172a; color: #f8fafc;
+            border-radius: var(--radius-md); padding: 0.95rem 1rem; margin-bottom: 1.1rem; font-size: 0.78rem;
         }
+        .deploy-progress-box.active { display: block; }
+        .progress-track { width: 100%; height: 6px; background: #1e293b; border-radius: 50px; overflow: hidden; margin-top: 0.6rem; }
+        .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #3b82f6, #10b981); transition: width 0.35s ease; }
 
-        .deploy-progress-box.active {
-            display: block;
+        .error-banner {
+            display: none; background: var(--danger-light); border: 1px solid #fca5a5;
+            color: #991b1b; border-radius: var(--radius-md); padding: 0.85rem 1rem;
+            margin-bottom: 1rem; font-size: 0.78rem; font-weight: 600; line-height: 1.45;
         }
+        .error-banner.show { display: block; }
 
-        .progress-track {
-            width: 100%;
-            height: 6px;
-            background: #1e293b;
-            border-radius: 50px;
-            overflow: hidden;
-            margin-top: 0.6rem;
-        }
-
-        .progress-fill {
-            height: 100%;
-            width: 0%;
-            background: linear-gradient(90deg, #3b82f6, #10b981);
-            transition: width 0.35s ease;
-        }
-
-        /* Animasi Selamat Saat Sudah Dipublish */
         .congrats-banner {
-            display: none;
-            background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
-            border: 1.5px solid #34d399;
-            border-radius: var(--radius-md);
-            padding: 1rem 1.05rem;
-            margin-bottom: 1.1rem;
-            position: relative;
-            overflow: hidden;
+            display: none; background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+            border: 1.5px solid #34d399; border-radius: var(--radius-md);
+            padding: 1rem 1.05rem; margin-bottom: 1.1rem;
         }
 
-        .congrats-banner.show {
-            display: flex;
-            align-items: center;
-            gap: 0.85rem;
-            animation: congratsPop 0.55s cubic-bezier(0.16, 1, 0.3, 1);
-        }
+        .congrats-banner.show { display: flex; align-items: center; gap: 0.85rem; animation: congratsPop 0.55s cubic-bezier(0.16, 1, 0.3, 1); }
 
         @keyframes congratsPop {
-            0% {
-                opacity: 0;
-                transform: scale(0.92) translateY(10px);
-            }
-            65% {
-                transform: scale(1.02) translateY(-2px);
-            }
-            100% {
-                opacity: 1;
-                transform: scale(1) translateY(0);
-            }
+            0% { opacity: 0; transform: scale(0.92) translateY(10px); }
+            65% { transform: scale(1.02) translateY(-2px); }
+            100% { opacity: 1; transform: scale(1) translateY(0); }
         }
 
         .congrats-badge-icon {
-            width: 44px;
-            height: 44px;
-            border-radius: 50%;
+            width: 44px; height: 44px; border-radius: 50%;
             background: linear-gradient(135deg, #10b981 0%, #059669 100%);
-            color: #ffffff;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.2rem;
-            flex-shrink: 0;
-            box-shadow: 0 8px 18px rgba(16, 185, 129, 0.35);
-            animation: trophyBounce 1.4s ease infinite;
+            color: #ffffff; display: flex; align-items: center; justify-content: center;
+            font-size: 1.2rem; flex-shrink: 0;
         }
 
-        @keyframes trophyBounce {
-            0%, 100% { transform: translateY(0) rotate(0deg); }
-            25% { transform: translateY(-4px) rotate(-6deg); }
-            50% { transform: translateY(0) rotate(0deg); }
-            75% { transform: translateY(-3px) rotate(6deg); }
-        }
+        .congrats-title { font-size: 0.92rem; font-weight: 800; color: #065f46; margin-bottom: 0.15rem; }
+        .congrats-sub { font-size: 0.76rem; color: #047857; font-weight: 600; line-height: 1.4; word-break: break-word; }
 
-        .congrats-title {
-            font-size: 0.92rem;
-            font-weight: 800;
-            color: #065f46;
-            margin-bottom: 0.15rem;
-        }
+        .publish-actions-row { display: flex; gap: 0.6rem; flex-wrap: wrap; }
+        .publish-actions-row .btn-main-publish { flex: 1; min-width: 180px; padding: 0.75rem 1.15rem; font-size: 0.85rem; }
 
-        .congrats-sub {
-            font-size: 0.76rem;
-            color: #047857;
-            font-weight: 600;
-            line-height: 1.4;
-            word-break: break-word;
-        }
+        .section-divider { height: 1px; background: #f1f5f9; margin: 1.1rem 0 0.95rem 0; }
+        .sub-section-label { font-size: 0.73rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; color: var(--text-muted); margin-bottom: 0.55rem; }
+        .export-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.6rem; }
 
-        /* Action Buttons Group */
-        .publish-actions-row {
-            display: flex;
-            gap: 0.6rem;
-            flex-wrap: wrap;
-        }
+        .site-snapshot-card { border: 1px solid var(--border-subtle); border-radius: var(--radius-md); overflow: hidden; background: #ffffff; margin-bottom: 1rem; }
+        .snapshot-hero { padding: 1.15rem; color: #ffffff; background: linear-gradient(135deg, #0f172a 0%, #334155 100%); }
+        .snapshot-tag { display: inline-block; font-size: 0.64rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.04em; padding: 0.22rem 0.6rem; border-radius: 50px; background: rgba(255, 255, 255, 0.18); margin-bottom: 0.5rem; }
+        .snapshot-title { font-size: 1.02rem; font-weight: 800; line-height: 1.3; margin-bottom: 0.35rem; word-break: break-word; }
+        .snapshot-desc { font-size: 0.78rem; color: rgba(255, 255, 255, 0.88); line-height: 1.5; word-break: break-word; }
+        .snapshot-body { padding: 0.95rem 1.1rem; }
+        .meta-row { font-size: 0.75rem; color: var(--text-muted); font-weight: 600; line-height: 1.5; word-break: break-word; }
+        .meta-row strong { color: var(--text-main); }
 
-        .publish-actions-row .btn-main-publish {
-            flex: 1;
-            min-width: 180px;
-            padding: 0.75rem 1.15rem;
-            font-size: 0.85rem;
-        }
-
-        .section-divider {
-            height: 1px;
-            background: #f1f5f9;
-            margin: 1.1rem 0 0.95rem 0;
-        }
-
-        .sub-section-label {
-            font-size: 0.73rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-            color: var(--text-muted);
-            margin-bottom: 0.55rem;
-        }
-
-        .export-grid {
-            display: grid;
-            grid-template-columns: repeat(2, minmax(0, 1fr));
-            gap: 0.6rem;
-        }
-
-        /* Right Column: Mini Site Card Preview */
-        .site-snapshot-card {
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-md);
-            overflow: hidden;
-            background: #ffffff;
-            margin-bottom: 1rem;
-        }
-
-        .snapshot-hero {
-            padding: 1.15rem;
-            color: #ffffff;
-            background: linear-gradient(135deg, #0f172a 0%, #334155 100%);
-        }
-
-        .snapshot-tag {
-            display: inline-block;
-            font-size: 0.64rem;
-            font-weight: 800;
-            text-transform: uppercase;
-            letter-spacing: 0.04em;
-            padding: 0.22rem 0.6rem;
-            border-radius: 50px;
-            background: rgba(255, 255, 255, 0.18);
-            margin-bottom: 0.5rem;
-        }
-
-        .snapshot-title {
-            font-size: 1.02rem;
-            font-weight: 800;
-            line-height: 1.3;
-            margin-bottom: 0.35rem;
-            word-break: break-word;
-        }
-
-        .snapshot-desc {
-            font-size: 0.78rem;
-            color: rgba(255, 255, 255, 0.88);
-            line-height: 1.5;
-            word-break: break-word;
-        }
-
-        .snapshot-body {
-            padding: 0.95rem 1.1rem;
-        }
-
-        .meta-row {
-            font-size: 0.75rem;
-            color: var(--text-muted);
-            font-weight: 600;
-            line-height: 1.5;
-            word-break: break-word;
-        }
-
-        .meta-row strong {
-            color: var(--text-main);
-        }
-
-        .tip-box {
-            background: #f8fafc;
-            border: 1px solid #eef2f6;
-            border-radius: var(--radius-sm);
-            padding: 0.75rem 0.9rem;
-            font-size: 0.75rem;
-            color: var(--text-muted);
-            line-height: 1.55;
-        }
-
-        .tip-box strong {
-            color: var(--text-main);
-        }
+        .tip-box { background: #f8fafc; border: 1px solid #eef2f6; border-radius: var(--radius-sm); padding: 0.75rem 0.9rem; font-size: 0.75rem; color: var(--text-muted); line-height: 1.55; }
+        .tip-box strong { color: var(--text-main); }
 
         .empty-state-alert {
-            background: #fffbeb;
-            border: 1px solid #fcd34d;
-            color: #92400e;
-            padding: 0.8rem 1rem;
-            border-radius: var(--radius-md);
-            font-size: 0.78rem;
-            font-weight: 600;
-            margin-bottom: 1rem;
-            display: none;
+            background: #fffbeb; border: 1px solid #fcd34d; color: #92400e;
+            padding: 0.8rem 1rem; border-radius: var(--radius-md); font-size: 0.78rem;
+            font-weight: 600; margin-bottom: 1rem; display: none;
         }
+        .empty-state-alert.visible { display: flex; align-items: center; justify-content: space-between; gap: 0.75rem; flex-wrap: wrap; }
 
-        .empty-state-alert.visible {
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.75rem;
-            flex-wrap: wrap;
-        }
-
-        /* Pop-up Modal Kode HTML */
         .modal-backdrop {
-            position: fixed;
-            inset: 0;
-            background: rgba(15, 23, 42, 0.62);
-            backdrop-filter: blur(4px);
-            display: none;
-            align-items: center;
-            justify-content: center;
-            padding: 0.85rem;
-            z-index: 120;
+            position: fixed; inset: 0; background: rgba(15, 23, 42, 0.62);
+            backdrop-filter: blur(4px); display: none; align-items: center;
+            justify-content: center; padding: 0.85rem; z-index: 120;
         }
-
-        .modal-backdrop.active {
-            display: flex;
-            animation: fadeInBackdrop 0.2s ease;
-        }
-
-        @keyframes fadeInBackdrop {
-            from { opacity: 0; }
-            to { opacity: 1; }
-        }
+        .modal-backdrop.active { display: flex; }
 
         .code-modal-card {
-            background: #ffffff;
-            border-radius: var(--radius-lg);
-            width: 100%;
-            max-width: 720px;
-            max-height: 88dvh;
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-            box-shadow: 0 25px 60px rgba(15, 23, 42, 0.35);
-            animation: modalScaleIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+            background: #ffffff; border-radius: var(--radius-lg); width: 100%;
+            max-width: 720px; max-height: 88dvh; display: flex; flex-direction: column; overflow: hidden;
         }
-
-        @keyframes modalScaleIn {
-            from { opacity: 0; transform: scale(0.95) translateY(8px); }
-            to { opacity: 1; transform: scale(1) translateY(0); }
-        }
-
-        .code-modal-header {
-            padding: 0.9rem 1.15rem;
-            border-bottom: 1px solid var(--border-subtle);
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.75rem;
-        }
-
-        .code-modal-title {
-            font-size: 0.9rem;
-            font-weight: 800;
-            display: flex;
-            align-items: center;
-            gap: 0.45rem;
-        }
-
-        .code-modal-body {
-            padding: 0.9rem 1.15rem;
-            overflow: auto;
-            flex: 1;
-            background: #0f172a;
-        }
-
+        .code-modal-header { padding: 0.9rem 1.15rem; border-bottom: 1px solid var(--border-subtle); display: flex; align-items: center; justify-content: space-between; }
+        .code-modal-title { font-size: 0.9rem; font-weight: 800; display: flex; align-items: center; gap: 0.45rem; }
+        .code-modal-body { padding: 0.9rem 1.15rem; overflow: auto; flex: 1; background: #0f172a; }
         .html-code-textarea {
-            width: 100%;
-            min-height: 300px;
-            height: 100%;
-            background: #0f172a;
-            color: #e2e8f0;
-            border: 1px solid #1e293b;
-            border-radius: var(--radius-sm);
-            padding: 0.85rem;
-            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
-            font-size: 0.74rem;
-            line-height: 1.55;
-            resize: vertical;
+            width: 100%; min-height: 300px; height: 100%; background: #0f172a;
+            color: #e2e8f0; border: 1px solid #1e293b; border-radius: var(--radius-sm);
+            padding: 0.85rem; font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.74rem; line-height: 1.55; resize: vertical;
         }
-
-        .html-code-textarea:focus {
-            outline: 1.5px solid #3b82f6;
-        }
-
-        .code-modal-footer {
-            padding: 0.8rem 1.15rem;
-            border-top: 1px solid var(--border-subtle);
-            background: #f8fafc;
-            display: flex;
-            align-items: center;
-            justify-content: flex-end;
-            gap: 0.55rem;
-            flex-wrap: wrap;
-        }
+        .code-modal-footer { padding: 0.8rem 1.15rem; border-top: 1px solid var(--border-subtle); background: #f8fafc; display: flex; justify-content: flex-end; gap: 0.55rem; }
 
         .toast-msg {
-            position: fixed;
-            bottom: 20px;
-            left: 50%;
-            transform: translateX(-50%) translateY(20px);
-            background: #0f172a;
-            color: #ffffff;
-            padding: 0.58rem 1.05rem;
-            border-radius: 50px;
-            font-size: 0.78rem;
-            font-weight: 700;
-            opacity: 0;
-            pointer-events: none;
-            transition: var(--transition);
-            z-index: 150;
-            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.22);
-            max-width: calc(100vw - 2rem);
-            text-align: center;
+            position: fixed; bottom: 20px; left: 50%;
+            transform: translateX(-50%) translateY(20px); background: #0f172a;
+            color: #ffffff; padding: 0.58rem 1.05rem; border-radius: 50px;
+            font-size: 0.78rem; font-weight: 700; opacity: 0; pointer-events: none;
+            transition: var(--transition); z-index: 150; max-width: calc(100vw - 2rem); text-align: center;
         }
-
-        .toast-msg.show {
-            opacity: 1;
-            transform: translateX(-50%) translateY(0);
-        }
+        .toast-msg.show { opacity: 1; transform: translateX(-50%) translateY(0); }
 
         @media (max-width: 860px) {
-            .publish-container {
-                grid-template-columns: 1fr;
-                margin-top: 1.15rem;
-            }
+            .publish-container { grid-template-columns: 1fr; margin-top: 1.15rem; }
         }
-
         @media (max-width: 540px) {
-            .export-grid {
-                grid-template-columns: 1fr;
-            }
-            .top-bar .btn span {
-                display: none;
-            }
-            .live-domain-row .btn {
-                width: 100%;
-            }
-            .publish-actions-row .btn {
-                width: 100%;
-            }
-            .congrats-banner.show {
-                flex-direction: column;
-                text-align: center;
-            }
+            .form-row-2, .export-grid { grid-template-columns: 1fr; }
+            .top-bar .btn span { display: none; }
+            .live-domain-row .btn, .publish-actions-row .btn { width: 100%; }
+            .congrats-banner.show { flex-direction: column; text-align: center; }
         }
     </style>
 </head>
@@ -739,39 +309,90 @@
 
     <header class="top-bar">
         <div class="top-left">
-            <a href="create.html" id="backToEditorLink" class="back-link">
-                <i class="fas fa-arrow-left"></i> Edit di /create
+            <a href="./" id="backToEditorLink" class="back-link">
+                <i class="fas fa-arrow-left"></i> Edit Builder
             </a>
             <div class="page-heading-wrap">
                 <h1>Publikasikan Website</h1>
-                <span id="headerSeoSubtitle">Menunggu data dari /create</span>
+                <span id="headerSeoSubtitle">Menunggu data dari builder</span>
             </div>
         </div>
         <button type="button" class="btn btn-outline" id="previewTabBtn">
-            <i class="fas fa-external-link-alt"></i> <span>Buka Pratinjau</span>
+            <i class="fas fa-external-link-alt"></i> <span>Pratinjau Lokal</span>
         </button>
     </header>
 
     <main class="publish-container">
-        <!-- Kolom Kiri: Link Utama, Checklist & Publish -->
         <section class="card">
             <div class="card-title">
-                <span class="card-title-left"><i class="fas fa-rocket"></i> Status & Publikasi</span>
+                <span class="card-title-left"><i class="fas fa-rocket"></i> Target Hosting & Publikasi</span>
                 <span class="status-pill draft" id="publishStatusPill">
                     <i class="fas fa-clock"></i> Siap Dipublish
                 </span>
             </div>
 
             <div class="empty-state-alert" id="noStorageAlert">
-                <span><i class="fas fa-info-circle"></i> Belum ada data diterima dari /create. Tekan Publish di /create untuk mengirim data.</span>
-                <a href="create.html" class="btn btn-primary" style="padding: 0.38rem 0.75rem; font-size: 0.74rem;">Buka /create</a>
+                <span><i class="fas fa-info-circle"></i> Belum ada data diterima. Tekan Publish di builder untuk mengirim data.</span>
+                <a href="./" class="btn btn-primary" style="padding: 0.38rem 0.75rem; font-size: 0.74rem;">Buka Builder</a>
             </div>
 
-            <!-- Link Utama (Baru tampil setelah website terpublish) -->
+            <!-- Pilihan Metode Hosting Asli -->
+            <div class="provider-tabs" role="tablist">
+                <button type="button" class="provider-tab active" data-provider="cloudflare">
+                    <i class="fas fa-bolt"></i> Cloudflare Worker
+                </button>
+                <button type="button" class="provider-tab" data-provider="github">
+                    <i class="fab fa-github"></i> GitHub API
+                </button>
+            </div>
+
+            <!-- Form Cloudflare Worker -->
+            <div class="form-box" id="formCloudflare">
+                <div class="form-group">
+                    <label class="form-label" for="cfWorkerUrl">Endpoint Cloudflare Worker (POST JSON)</label>
+                    <input type="url" id="cfWorkerUrl" class="form-input" placeholder="https://publish-api.sitenexs.site/publish">
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="cfApiKey">Bearer Token / Secret (Opsional)</label>
+                    <input type="password" id="cfApiKey" class="form-input" placeholder="Token otorisasi Worker jika diaktifkan" autocomplete="off">
+                </div>
+            </div>
+
+            <!-- Form GitHub Contents API -->
+            <div class="form-box" id="formGithub" style="display: none;">
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label class="form-label" for="ghOwner">Owner / Username GitHub</label>
+                        <input type="text" id="ghOwner" class="form-input" placeholder="contoh: sitenexs">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="ghRepo">Nama Repository</label>
+                        <input type="text" id="ghRepo" class="form-input" placeholder="contoh: published-sites">
+                    </div>
+                </div>
+                <div class="form-row-2">
+                    <div class="form-group">
+                        <label class="form-label" for="ghBranch">Branch</label>
+                        <input type="text" id="ghBranch" class="form-input" value="main">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="ghBasePath">Folder Tujuan di Repo</label>
+                        <input type="text" id="ghBasePath" class="form-input" value="sites" placeholder="contoh: sites">
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label class="form-label" for="ghToken">GitHub Personal Access Token (Contents: Read & Write)</label>
+                    <input type="password" id="ghToken" class="form-input" placeholder="github_pat_..." autocomplete="off">
+                </div>
+            </div>
+
+            <div class="error-banner" id="errorBanner"></div>
+
+            <!-- Link Utama (Tampil setelah berhasil di-host) -->
             <div class="priority-link-card" id="priorityLinkCard">
                 <div class="priority-link-top">
-                    <span class="priority-badge"><i class="fas fa-check-circle"></i> Link Website Aktif</span>
-                    <span style="font-size: 0.7rem; font-weight: 700; color: var(--success-dark);">SSL Aktif</span>
+                    <span class="priority-badge"><i class="fas fa-check-circle"></i> Link Website Terpublikasi</span>
+                    <span style="font-size: 0.7rem; font-weight: 700; color: var(--success-dark);" id="publishedTargetBadge">Aktif</span>
                 </div>
                 <div class="live-domain-row">
                     <div class="domain-url-display">
@@ -784,7 +405,6 @@
                 </div>
             </div>
 
-            <!-- Centang Alamat Domain & Kelengkapan Rapih -->
             <ul class="checklist" id="readinessChecklist">
                 <li>
                     <div class="checklist-left">
@@ -811,7 +431,7 @@
 
             <div class="deploy-progress-box" id="deployProgressBox">
                 <div style="display: flex; justify-content: space-between; font-weight: 700; gap: 0.5rem;">
-                    <span id="deployStepLabel">Menyiapkan aset halaman...</span>
+                    <span id="deployStepLabel">Menyiapkan HTML...</span>
                     <span id="deployPercentLabel">0%</span>
                 </div>
                 <div class="progress-track">
@@ -819,14 +439,13 @@
                 </div>
             </div>
 
-            <!-- Animasi Selamat Saat Sudah Dipublish -->
             <div class="congrats-banner" id="congratsBanner">
                 <div class="congrats-badge-icon">
                     <i class="fas fa-award"></i>
                 </div>
                 <div>
-                    <div class="congrats-title">Selamat! Website Anda Sudah Dipublish</div>
-                    <div class="congrats-sub" id="congratsSubText">Tautan website Anda sudah aktif dan siap dibagikan.</div>
+                    <div class="congrats-title">Website Berhasil Di-host!</div>
+                    <div class="congrats-sub" id="congratsSubText">Tautan website Anda sudah dikirim dan siap diakses.</div>
                 </div>
             </div>
 
@@ -834,13 +453,13 @@
                 <button type="button" class="btn btn-success btn-main-publish" id="startPublishBtn">
                     <i class="fas fa-cloud-upload-alt"></i> Publish Website Sekarang
                 </button>
-                <button type="button" class="btn btn-outline" id="visitPublishedBtn" style="display: none;">
+                <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline" id="visitPublishedBtn" style="display: none;">
                     <i class="fas fa-globe"></i> Buka Link
-                </button>
+                </a>
             </div>
 
             <div class="section-divider"></div>
-            <div class="sub-section-label">Ekspor & Kode HTML</div>
+            <div class="sub-section-label">Ekspor Manual & Kode HTML</div>
 
             <div class="export-grid">
                 <button type="button" class="btn btn-outline" id="downloadHtmlBtn">
@@ -852,7 +471,6 @@
             </div>
         </section>
 
-        <!-- Kolom Kanan: Ringkasan Konten -->
         <aside class="card">
             <div class="card-title">
                 <span class="card-title-left"><i class="fas fa-file-alt"></i> Ringkasan Konten</span>
@@ -862,7 +480,7 @@
                 <div class="snapshot-hero" id="snapshotHero">
                     <span class="snapshot-tag" id="snapTag">Halaman</span>
                     <div class="snapshot-title" id="snapTitle">Judul belum diatur</div>
-                    <p class="snapshot-desc" id="snapDesc">Deskripsi akan tampil setelah data dikirim dari /create.</p>
+                    <p class="snapshot-desc" id="snapDesc">Deskripsi akan tampil setelah data dikirim dari builder.</p>
                 </div>
                 <div class="snapshot-body">
                     <div class="meta-row">
@@ -875,18 +493,15 @@
             </div>
 
             <div class="tip-box">
-                <strong>Info Publikasi:</strong> Link website akan muncul setelah Anda menekan <strong>Publish Website Sekarang</strong> hingga proses selesai.
+                <strong>Catatan Keamanan:</strong> Hindari menanamkan Personal Access Token di file publik repository GitHub. Untuk produksi wildcard <code>*.sitenexs.site</code>, gunakan <strong>Cloudflare Worker</strong> agar token/KV tetap aman di sisi server/edge.
             </div>
         </aside>
     </main>
 
-    <!-- Pop-up Modal Seluruh Kode HTML -->
     <div class="modal-backdrop" id="htmlCodeModal">
         <div class="code-modal-card">
             <div class="code-modal-header">
-                <span class="code-modal-title">
-                    <i class="fas fa-code" style="color: var(--primary);"></i> Seluruh Kode HTML Website
-                </span>
+                <span class="code-modal-title"><i class="fas fa-code" style="color: var(--primary);"></i> Seluruh Kode HTML Website</span>
                 <button type="button" class="btn btn-outline" id="closeCodeModalBtn" style="padding: 0.35rem 0.65rem;">
                     <i class="fas fa-times"></i>
                 </button>
@@ -908,6 +523,7 @@
     <script>
         const STORAGE_KEY = 'sitenexs_web_builder_state_v3';
         const PUBLISH_SIGNAL_KEY = 'sitenexs_publish_payload';
+        const HOST_CONFIG_KEY = 'sitenexs_host_config_v1';
 
         const EMPTY_STATE = {
             domainName: '',
@@ -925,12 +541,29 @@
         let currentState = { ...EMPTY_STATE };
         let hasIncomingData = false;
         let isPublished = false;
+        let publishedUrlValue = '';
+        let activeProvider = 'cloudflare';
 
         function showToast(text) {
             const toast = document.getElementById('toastMsg');
             toast.textContent = text;
             toast.classList.add('show');
-            setTimeout(() => toast.classList.remove('show'), 2200);
+            setTimeout(() => toast.classList.remove('show'), 2400);
+        }
+
+        function showError(msg) {
+            const el = document.getElementById('errorBanner');
+            el.textContent = msg;
+            el.classList.add('show');
+            const pill = document.getElementById('publishStatusPill');
+            pill.className = 'status-pill error';
+            pill.innerHTML = '<i class="fas fa-exclamation-circle"></i> Gagal Publish';
+        }
+
+        function clearError() {
+            const el = document.getElementById('errorBanner');
+            el.textContent = '';
+            el.classList.remove('show');
         }
 
         function escapeHtml(str) {
@@ -939,6 +572,15 @@
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;')
                 .replace(/"/g, '&quot;');
+        }
+
+        function toBase64Utf8(str) {
+            const bytes = new TextEncoder().encode(str);
+            let bin = '';
+            for (let i = 0; i < bytes.length; i++) {
+                bin += String.fromCharCode(bytes[i]);
+            }
+            return btoa(bin);
         }
 
         function normalizeIncomingPayload(rawData) {
@@ -977,25 +619,29 @@
             return { cleanDomain: cleanDomain || 'website', ext, host, fullUrl };
         }
 
-        function syncPublishedLinkVisibility() {
-            const dom = getDomainInfo(currentState);
+        function syncPublishedLinkVisibility(urlToShow) {
             const linkCard = document.getElementById('priorityLinkCard');
             const snapLinkRow = document.getElementById('snapActiveLinkRow');
             const urlTextEl = document.getElementById('fullWebsiteUrl');
             const snapLinkEl = document.getElementById('snapActiveLink');
+            const visitBtn = document.getElementById('visitPublishedBtn');
 
-            if (isPublished && dom.fullUrl) {
-                urlTextEl.textContent = dom.fullUrl;
-                snapLinkEl.textContent = dom.fullUrl;
+            if (isPublished && urlToShow) {
+                publishedUrlValue = urlToShow;
+                urlTextEl.textContent = urlToShow;
+                snapLinkEl.textContent = urlToShow;
+                visitBtn.href = urlToShow;
+                visitBtn.style.display = 'inline-flex';
                 linkCard.classList.add('revealed');
                 snapLinkRow.style.display = 'block';
-                document.getElementById('congratsSubText').textContent = `Website Anda aktif di ${dom.fullUrl} dan siap dibagikan.`;
+                document.getElementById('congratsSubText').textContent = `Website aktif di ${urlToShow}.`;
             } else {
+                publishedUrlValue = '';
                 urlTextEl.textContent = '';
                 snapLinkEl.textContent = '';
+                visitBtn.style.display = 'none';
                 linkCard.classList.remove('revealed');
                 snapLinkRow.style.display = 'none';
-                document.getElementById('congratsSubText').textContent = 'Website Anda sudah dipublish dan siap dibagikan.';
             }
         }
 
@@ -1008,10 +654,9 @@
             const dom = getDomainInfo(state);
 
             document.getElementById('noStorageAlert').classList.toggle('visible', !hasIncomingData);
-
             document.getElementById('headerSeoSubtitle').textContent = dom.host
                 ? `Domain: ${dom.host}`
-                : 'Menunggu data dari /create';
+                : 'Menunggu data dari builder';
 
             document.getElementById('chkDomainText').textContent = dom.host || 'Belum diatur';
             document.getElementById('chkSeoText').textContent = state.seoTitle || state.brand || 'Belum diatur';
@@ -1029,14 +674,38 @@
                 `linear-gradient(135deg, #0f172a 0%, ${activePage.themeColor || '#2563eb'} 100%)`;
             document.getElementById('snapTag').textContent = activePage.tag || 'Halaman';
             document.getElementById('snapTitle').textContent = activePage.title || 'Judul belum diatur';
-            document.getElementById('snapDesc').textContent = activePage.desc || 'Deskripsi akan tampil setelah data dikirim dari /create.';
+            document.getElementById('snapDesc').textContent = activePage.desc || 'Deskripsi akan tampil setelah data dikirim dari builder.';
             document.getElementById('snapSeoTitle').textContent = state.seoTitle || state.brand || '-';
-
-            syncPublishedLinkVisibility();
         }
 
         function loadInitialData() {
-            // 1. Cek hash URL (#publish-data=...)
+            // 1. Cek query string (?state=... atau parameter satuan)
+            const sp = new URLSearchParams(window.location.search);
+            if (sp.has('state') || sp.has('domain_name') || sp.has('domain')) {
+                try {
+                    let parsedFromQuery = {};
+                    if (sp.get('state')) {
+                        parsedFromQuery = JSON.parse(sp.get('state'));
+                    }
+                    const merged = {
+                        ...parsedFromQuery,
+                        domainName: sp.get('domain_name') ?? parsedFromQuery.domainName ?? parsedFromQuery.domain ?? '',
+                        domainExt: sp.get('ext') ?? parsedFromQuery.domainExt ?? '.sitenexs.site',
+                        seoTitle: sp.get('seo_title') ?? parsedFromQuery.seoTitle ?? '',
+                        brand: sp.get('brand') ?? parsedFromQuery.brand ?? ''
+                    };
+                    const normalized = normalizeIncomingPayload(merged);
+                    if (normalized) {
+                        localStorage.setItem(PUBLISH_SIGNAL_KEY, JSON.stringify(normalized));
+                        localStorage.setItem(STORAGE_KEY, JSON.stringify(normalized));
+                        return { state: normalized, found: true };
+                    }
+                } catch (err) {
+                    console.warn('Gagal membaca query state:', err);
+                }
+            }
+
+            // 2. Cek hash URL (#publish-data=...)
             try {
                 if (window.location.hash && window.location.hash.includes('publish-data=')) {
                     const encoded = window.location.hash.split('publish-data=')[1];
@@ -1050,22 +719,6 @@
                 }
             } catch (err) {
                 console.warn('Gagal membaca hash publish-data:', err);
-            }
-
-            // 2. Cek window.name
-            try {
-                if (window.name && window.name.startsWith('SITENEXS_PUBLISH:')) {
-                    const rawName = window.name.slice('SITENEXS_PUBLISH:'.length);
-                    const parsed = JSON.parse(rawName);
-                    const normalized = normalizeIncomingPayload(parsed);
-                    if (normalized) {
-                        localStorage.setItem(PUBLISH_SIGNAL_KEY, JSON.stringify(normalized));
-                        localStorage.setItem(STORAGE_KEY, JSON.stringify(normalized));
-                        return { state: normalized, found: true };
-                    }
-                }
-            } catch (err) {
-                console.warn('Gagal membaca window.name:', err);
             }
 
             // 3. Cek localStorage
@@ -1088,34 +741,50 @@
             return { state: { ...EMPTY_STATE }, found: false };
         }
 
-        // Listener saat /create mengirim data publish melalui postMessage atau storage
-        window.addEventListener('message', (event) => {
-            const payload = event.data;
-            if (!payload || typeof payload !== 'object') return;
-            if (payload.type === 'SITENEXS_PUBLISH' || payload.action === 'publish' || payload.sitePages) {
-                const normalized = normalizeIncomingPayload(payload.data || payload);
-                if (normalized) {
-                    localStorage.setItem(PUBLISH_SIGNAL_KEY, JSON.stringify(normalized));
-                    localStorage.setItem(STORAGE_KEY, JSON.stringify(normalized));
-                    renderPublishView(normalized, true);
-                    showToast('Data publish diterima dari /create!');
-                }
-            }
+        function saveHostConfig() {
+            const cfg = {
+                activeProvider,
+                cfWorkerUrl: document.getElementById('cfWorkerUrl').value.trim(),
+                ghOwner: document.getElementById('ghOwner').value.trim(),
+                ghRepo: document.getElementById('ghRepo').value.trim(),
+                ghBranch: document.getElementById('ghBranch').value.trim() || 'main',
+                ghBasePath: document.getElementById('ghBasePath').value.trim() || 'sites'
+            };
+            try {
+                localStorage.setItem(HOST_CONFIG_KEY, JSON.stringify(cfg));
+            } catch (e) {}
+        }
+
+        function loadHostConfig() {
+            try {
+                const raw = localStorage.getItem(HOST_CONFIG_KEY);
+                if (!raw) return;
+                const cfg = JSON.parse(raw);
+                if (cfg.cfWorkerUrl) document.getElementById('cfWorkerUrl').value = cfg.cfWorkerUrl;
+                if (cfg.ghOwner) document.getElementById('ghOwner').value = cfg.ghOwner;
+                if (cfg.ghRepo) document.getElementById('ghRepo').value = cfg.ghRepo;
+                if (cfg.ghBranch) document.getElementById('ghBranch').value = cfg.ghBranch;
+                if (cfg.ghBasePath) document.getElementById('ghBasePath').value = cfg.ghBasePath;
+                if (cfg.activeProvider) switchProvider(cfg.activeProvider, false);
+            } catch (e) {}
+        }
+
+        function switchProvider(provider, persist = true) {
+            activeProvider = provider;
+            document.querySelectorAll('.provider-tab').forEach(tab => {
+                tab.classList.toggle('active', tab.dataset.provider === provider);
+            });
+            document.getElementById('formCloudflare').style.display = provider === 'cloudflare' ? 'flex' : 'none';
+            document.getElementById('formGithub').style.display = provider === 'github' ? 'flex' : 'none';
+            if (persist) saveHostConfig();
+        }
+
+        document.querySelectorAll('.provider-tab').forEach(tab => {
+            tab.addEventListener('click', () => switchProvider(tab.dataset.provider, true));
         });
 
-        window.addEventListener('storage', (event) => {
-            if (event.key === PUBLISH_SIGNAL_KEY || event.key === STORAGE_KEY) {
-                if (!event.newValue) return;
-                try {
-                    const normalized = normalizeIncomingPayload(JSON.parse(event.newValue));
-                    if (normalized) {
-                        renderPublishView(normalized, true);
-                        showToast('Data terbaru dari /create dimuat!');
-                    }
-                } catch (err) {
-                    console.warn('Gagal sinkronisasi storage:', err);
-                }
-            }
+        ['cfWorkerUrl', 'ghOwner', 'ghRepo', 'ghBranch', 'ghBasePath'].forEach(id => {
+            document.getElementById(id).addEventListener('change', saveHostConfig);
         });
 
         function resolveButtonHref(page, pages) {
@@ -1193,7 +862,7 @@
                         </a>
                     </div>
                     <footer class="site-footer">
-                        &copy; 2026 ${escapeHtml(currentState.brand || '')} • Dibuat dengan Sitenexs
+                        &copy; 2026 ${escapeHtml(currentState.brand || '')}
                     </footer>
                 </section>`;
             }).join('\n');
@@ -1268,6 +937,146 @@
 </html>`;
         }
 
+        async function publishToCloudflareWorker(dom, htmlContent) {
+            const endpoint = document.getElementById('cfWorkerUrl').value.trim();
+            const token = document.getElementById('cfApiKey').value.trim();
+            if (!endpoint) {
+                throw new Error('Isi Endpoint Cloudflare Worker terlebih dahulu.');
+            }
+
+            const headers = { 'Content-Type': 'application/json' };
+            if (token) headers['Authorization'] = `Bearer ${token}`;
+
+            const res = await fetch(endpoint, {
+                method: 'POST',
+                headers,
+                body: JSON.stringify({
+                    domain_name: dom.cleanDomain,
+                    ext: dom.ext,
+                    domain: dom.host,
+                    seo_title: currentState.seoTitle || currentState.brand || dom.cleanDomain,
+                    html: htmlContent,
+                    state: currentState
+                })
+            });
+
+            if (!res.ok) {
+                const errText = await res.text().catch(() => '');
+                throw new Error(`Cloudflare Worker merespons ${res.status}${errText ? ': ' + errText.slice(0, 140) : ''}`);
+            }
+
+            let data = {};
+            try { data = await res.json(); } catch (_) {}
+            return {
+                url: data.url || dom.fullUrl,
+                badge: 'Cloudflare Live'
+            };
+        }
+
+        async function publishToGithubRepo(dom, htmlContent) {
+            const owner = document.getElementById('ghOwner').value.trim();
+            const repo = document.getElementById('ghRepo').value.trim();
+            const branch = (document.getElementById('ghBranch').value.trim() || 'main');
+            const baseFolder = (document.getElementById('ghBasePath').value.trim() || 'sites').replace(/^\/+|\/+$/g, '');
+            const token = document.getElementById('ghToken').value.trim();
+
+            if (!owner || !repo || !token) {
+                throw new Error('Isi Owner GitHub, Nama Repository, dan Personal Access Token.');
+            }
+
+            const filePath = `${baseFolder}/${dom.cleanDomain}/index.html`.replace(/\/+/g, '/');
+            const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${filePath}`;
+            const ghHeaders = {
+                'Authorization': `Bearer ${token}`,
+                'Accept': 'application/vnd.github+json',
+                'Content-Type': 'application/json'
+            };
+
+            let existingSha = '';
+            const checkRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, { headers: ghHeaders });
+            if (checkRes.ok) {
+                const existing = await checkRes.json();
+                existingSha = existing.sha || '';
+            }
+
+            const putBody = {
+                message: `Publish ${dom.host}`,
+                content: toBase64Utf8(htmlContent),
+                branch
+            };
+            if (existingSha) putBody.sha = existingSha;
+
+            const putRes = await fetch(apiUrl, {
+                method: 'PUT',
+                headers: ghHeaders,
+                body: JSON.stringify(putBody)
+            });
+
+            if (!putRes.ok) {
+                const errJson = await putRes.json().catch(() => ({}));
+                throw new Error(`GitHub API gagal (${putRes.status}): ${errJson.message || 'Periksa izin token'}`);
+            }
+
+            const pagesUrl = `https://${owner}.github.io/${repo}/${filePath.replace(/index\.html$/, '')}`;
+            return {
+                url: pagesUrl,
+                badge: 'GitHub Pages'
+            };
+        }
+
+        function setProgress(pct, label) {
+            document.getElementById('progressFill').style.width = pct + '%';
+            document.getElementById('deployPercentLabel').textContent = pct + '%';
+            document.getElementById('deployStepLabel').textContent = label;
+        }
+
+        document.getElementById('startPublishBtn').addEventListener('click', async () => {
+            clearError();
+            const dom = getDomainInfo(currentState);
+            if (!currentState.domainName || !dom.cleanDomain) {
+                showError('Nama domain belum diatur. Kembali ke builder untuk mengisi domain.');
+                return;
+            }
+
+            const btn = document.getElementById('startPublishBtn');
+            const progressBox = document.getElementById('deployProgressBox');
+            const congratsBanner = document.getElementById('congratsBanner');
+
+            btn.disabled = true;
+            congratsBanner.classList.remove('show');
+            progressBox.classList.add('active');
+            setProgress(20, 'Menyusun dokumen HTML...');
+
+            try {
+                saveHostConfig();
+                const htmlContent = generateExportedHtml();
+                setProgress(55, activeProvider === 'cloudflare'
+                    ? `Mengirim ke Cloudflare Worker (${dom.host})...`
+                    : `Mengunggah ke GitHub (${dom.cleanDomain}/index.html)...`);
+
+                const result = activeProvider === 'cloudflare'
+                    ? await publishToCloudflareWorker(dom, htmlContent)
+                    : await publishToGithubRepo(dom, htmlContent);
+
+                setProgress(100, 'Berhasil dipublikasikan!');
+                isPublished = true;
+                document.getElementById('publishedTargetBadge').textContent = result.badge;
+                syncPublishedLinkVisibility(result.url);
+
+                const pill = document.getElementById('publishStatusPill');
+                pill.className = 'status-pill live';
+                pill.innerHTML = '<i class="fas fa-check-circle"></i> Live / Aktif';
+
+                btn.innerHTML = '<i class="fas fa-sync-alt"></i> Publish Ulang';
+                congratsBanner.classList.add('show');
+                showToast('Website berhasil dipublikasikan!');
+            } catch (err) {
+                showError(err && err.message ? err.message : 'Terjadi kesalahan saat mempublikasikan website.');
+            } finally {
+                btn.disabled = false;
+            }
+        });
+
         function openLiveBlobPreview() {
             const blob = new Blob([generateExportedHtml()], { type: 'text/html;charset=utf-8' });
             const url = URL.createObjectURL(blob);
@@ -1275,36 +1084,28 @@
         }
 
         document.getElementById('previewTabBtn').addEventListener('click', openLiveBlobPreview);
-        document.getElementById('visitPublishedBtn').addEventListener('click', openLiveBlobPreview);
 
         document.getElementById('copyLinkBtn').addEventListener('click', () => {
-            const dom = getDomainInfo(currentState);
-            if (!isPublished || !dom.fullUrl) {
-                showToast('Publish website terlebih dahulu untuk mendapatkan link');
+            if (!isPublished || !publishedUrlValue) {
+                showToast('Publish website terlebih dahulu');
                 return;
             }
-            navigator.clipboard.writeText(dom.fullUrl);
+            navigator.clipboard.writeText(publishedUrlValue);
             showToast('Link website disalin!');
         });
 
         const htmlCodeModal = document.getElementById('htmlCodeModal');
         const fullHtmlCodeArea = document.getElementById('fullHtmlCodeArea');
 
-        function openHtmlCodePopup() {
+        document.getElementById('copyHtmlCodeBtn').addEventListener('click', () => {
             fullHtmlCodeArea.value = generateExportedHtml();
             htmlCodeModal.classList.add('active');
-        }
+        });
 
-        function closeHtmlCodePopup() {
-            htmlCodeModal.classList.remove('active');
-        }
-
-        document.getElementById('copyHtmlCodeBtn').addEventListener('click', openHtmlCodePopup);
+        function closeHtmlCodePopup() { htmlCodeModal.classList.remove('active'); }
         document.getElementById('closeCodeModalBtn').addEventListener('click', closeHtmlCodePopup);
         document.getElementById('cancelCodeModalBtn').addEventListener('click', closeHtmlCodePopup);
-        htmlCodeModal.addEventListener('click', (e) => {
-            if (e.target === htmlCodeModal) closeHtmlCodePopup();
-        });
+        htmlCodeModal.addEventListener('click', (e) => { if (e.target === htmlCodeModal) closeHtmlCodePopup(); });
 
         document.getElementById('confirmCopyCodeBtn').addEventListener('click', () => {
             fullHtmlCodeArea.select();
@@ -1324,53 +1125,7 @@
             showToast(`File ${dom.cleanDomain}-website.html diunduh!`);
         });
 
-        const startPublishBtn = document.getElementById('startPublishBtn');
-        const deployProgressBox = document.getElementById('deployProgressBox');
-        const deployStepLabel = document.getElementById('deployStepLabel');
-        const deployPercentLabel = document.getElementById('deployPercentLabel');
-        const progressFill = document.getElementById('progressFill');
-        const congratsBanner = document.getElementById('congratsBanner');
-
-        startPublishBtn.addEventListener('click', () => {
-            const dom = getDomainInfo(currentState);
-            const pagesCount = Array.isArray(currentState.sitePages) ? currentState.sitePages.length : 0;
-
-            startPublishBtn.disabled = true;
-            congratsBanner.classList.remove('show');
-            progressFill.style.width = '0%';
-            deployProgressBox.classList.add('active');
-
-            const steps = [
-                { pct: 25, label: dom.host ? `Memverifikasi domain ${dom.host}...` : 'Memverifikasi konfigurasi...' },
-                { pct: 60, label: `Menyusun ${pagesCount} halaman & aset...` },
-                { pct: 88, label: 'Mengaktifkan SSL & optimasi SEO...' },
-                { pct: 100, label: 'Website berhasil dipublikasikan!' }
-            ];
-
-            let idx = 0;
-            const timer = setInterval(() => {
-                const current = steps[idx];
-                progressFill.style.width = current.pct + '%';
-                deployPercentLabel.textContent = current.pct + '%';
-                deployStepLabel.textContent = current.label;
-                idx++;
-
-                if (idx >= steps.length) {
-                    clearInterval(timer);
-                    isPublished = true;
-                    syncPublishedLinkVisibility();
-                    startPublishBtn.disabled = false;
-                    startPublishBtn.innerHTML = '<i class="fas fa-sync-alt"></i> Publish Ulang';
-                    const pill = document.getElementById('publishStatusPill');
-                    pill.className = 'status-pill live';
-                    pill.innerHTML = '<i class="fas fa-check-circle"></i> Live / Aktif';
-                    document.getElementById('visitPublishedBtn').style.display = 'inline-flex';
-                    congratsBanner.classList.add('show');
-                    showToast(dom.host ? `Selamat! ${dom.host} sudah aktif!` : 'Selamat! Website sudah aktif!');
-                }
-            }, 420);
-        });
-
+        loadHostConfig();
         const initial = loadInitialData();
         renderPublishView(initial.state, initial.found);
     </script>
