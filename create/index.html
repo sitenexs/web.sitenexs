@@ -347,7 +347,6 @@
 
         .phone-viewport::-webkit-scrollbar { display: none; }
 
-        /* DESKTOP MODE RESPONSIVE */
         .phone-mockup.desktop-mode {
             width: 1040px;
             height: 620px;
@@ -377,7 +376,6 @@
         .phone-mockup.desktop-mode .desktop-browser-chrome { display: block; }
         .phone-mockup.desktop-mode .phone-screen { border-radius: 11px; height: 100%; box-shadow: none; }
 
-        /* EXTERNAL DOCK */
         .external-dock-wrapper {
             position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%);
             width: calc(100% - 16px); max-width: 640px; z-index: 120;
@@ -504,7 +502,6 @@
             border: 2px solid #ffffff; box-shadow: 0 0 0 1px rgba(0, 0, 0, 0.15);
         }
 
-        /* FEATURE PICKER GRID */
         .feature-catalog-grid {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
@@ -645,7 +642,6 @@
             gap: 0.3rem; cursor: pointer; border: none; font-family: inherit;
         }
 
-        /* 12 VARIASI BENTUK PROFIL / HERO */
         .sp-hero { padding: 1.4rem 0.95rem 1.15rem 0.95rem; background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%); display: flex; flex-direction: column; gap: 0.9rem; position: relative; }
         .sp-hero-text-box { min-width: 0; max-width: 100%; }
         .phone-mockup.desktop-mode .sp-hero { padding: 2.35rem 2rem; }
@@ -803,7 +799,6 @@
             align-items: center; justify-content: center; gap: 0.35rem;
         }
 
-        /* BLOK FITUR TAMBAHAN DI KANVAS */
         .extra-feature-block {
             padding: 1.25rem 0.95rem;
             border-top: 1px solid #f1f5f9;
@@ -1224,7 +1219,6 @@
 
     <div class="external-sheet-backdrop" id="sheetBackdrop" onclick="closeAllSheets()"></div>
 
-    <!-- SHEET PILIH DESAIN -->
     <div class="external-bottom-sheet" id="sheetDesign">
         <div class="sheet-header">
             <span class="sheet-title">
@@ -1240,7 +1234,6 @@
         <div class="design-grid-options" id="designGridOptions"></div>
     </div>
 
-    <!-- SHEET BENTUK PROFIL -->
     <div class="external-bottom-sheet" id="sheetProfileShape">
         <div class="sheet-header">
             <span class="sheet-title">
@@ -1301,7 +1294,6 @@
         </div>
     </div>
 
-    <!-- SHEET TAMBAH FITUR WEBSITE -->
     <div class="external-bottom-sheet" id="sheetFeatures">
         <div class="sheet-header">
             <span class="sheet-title">
@@ -1357,7 +1349,6 @@
         </div>
     </div>
 
-    <!-- SHEET WARNA TEMA -->
     <div class="external-bottom-sheet" id="sheetColor">
         <div class="sheet-header">
             <span class="sheet-title">
@@ -1382,7 +1373,6 @@
         </div>
     </div>
 
-    <!-- SHEET DOMAIN -->
     <div class="external-bottom-sheet" id="sheetDomain">
         <div class="sheet-header">
             <span class="sheet-title"><i class="fas fa-globe" style="color: var(--primary);"></i> Alamat Domain & SEO</span>
@@ -1406,7 +1396,6 @@
         </div>
     </div>
 
-    <!-- SHEET PENGATURAN TOMBOL -->
     <div class="external-bottom-sheet" id="sheetButtonAction">
         <div class="sheet-header">
             <span class="sheet-title">
@@ -1476,7 +1465,6 @@
         </button>
     </div>
 
-    <!-- DOCK BAWAH -->
     <div class="external-dock-wrapper">
         <div class="external-dock">
             <button type="button" class="dock-btn" data-target="sheetDesign" onclick="toggleSheet('sheetDesign')">
@@ -1503,7 +1491,6 @@
         </div>
     </div>
 
-    <!-- MODAL SESUAIKAN FOTO -->
     <div class="modal-backdrop" id="imageAdjustModal">
         <div class="modal-card">
             <h3 style="font-size: 1.05rem; font-weight: 800; margin-bottom: 0.2rem;">Sesuaikan Foto</h3>
@@ -1555,7 +1542,7 @@
                 brand: 'Kopi Nusantara',
                 tag: 'Kedai Kopi & Roastery',
                 title: 'Nikmati Seduhan Kopi Terbaik Setiap Hari',
-                desc: 'Biji kopi pilihan langsung dari petani lokal.',
+                desc: 'Biji kopi pilihan langsung dari petani lokal, disangrai segar dan disajikan hangat untuk menemani aktivitas Anda.',
                 cta: 'Pesan via WhatsApp',
                 img: 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=80',
                 sec: 'Menu Favorit Kami',
@@ -1580,9 +1567,6 @@
 
         const DEFAULT_BLOCK_ORDER = ['blockNav', 'pvHeroSection', 'pvSectionBlock', 'kontak-preview'];
 
-        /* =========================================================
-           HELPER BERSIHKAN TEKS CONTENTEDITABLE
-        ========================================================= */
         function cleanEditableText(val, allowMultiline = false) {
             if (typeof val !== 'string') return '';
             const normalized = val
@@ -1785,6 +1769,19 @@
             return page;
         }
 
+        function exposePreviewGlobals() {
+            window.sitePages = sitePages;
+            window.currentPageId = currentPageId;
+            window.getCurrentPage = getCurrentPage;
+            window.saveCurrentDOMToPageState = saveCurrentDOMToPageState;
+            window.readEditableById = readEditableById;
+            window.cleanEditableText = cleanEditableText;
+            window.escapeHtml = escapeHtml;
+            window.buildMapEmbedSrc = buildMapEmbedSrc;
+            window.resolveButtonHref = resolveButtonHref;
+            window.createDefaultButtonsConfig = createDefaultButtonsConfig;
+        }
+
         function syncOpenGraphMetaTags() {
             const page = getCurrentPage();
             const brand = readEditableById('pvBrand') || 'Website';
@@ -1856,6 +1853,7 @@
             page.heroImg = document.getElementById('pvHeroImg').src;
             page.sec = readEditableById('pvSecHeading');
             page.items = JSON.parse(JSON.stringify(siteItems));
+            exposePreviewGlobals();
             syncOpenGraphMetaTags();
         }
 
@@ -1917,6 +1915,7 @@
             renderBlankPagePicker(page);
             syncSeoTitleFromWebsiteContent(false);
             triggerPageSwitchAnimation();
+            exposePreviewGlobals();
             persistToLocalStorage(true);
         };
 
@@ -2001,6 +2000,7 @@
             page.extraFeatures.push(presets[type]);
             renderExtraFeatures();
             closeAllSheets();
+            exposePreviewGlobals();
             persistToLocalStorage(true);
 
             setTimeout(() => {
@@ -2013,6 +2013,7 @@
             const page = getCurrentPage();
             page.extraFeatures = page.extraFeatures.filter(f => f.id !== featId);
             renderExtraFeatures();
+            exposePreviewGlobals();
             persistToLocalStorage(true);
         };
 
@@ -2025,6 +2026,7 @@
             const [item] = page.extraFeatures.splice(idx, 1);
             page.extraFeatures.splice(targetIdx, 0, item);
             renderExtraFeatures();
+            exposePreviewGlobals();
             persistToLocalStorage(true);
         };
 
@@ -2033,6 +2035,7 @@
             const feat = page.extraFeatures.find(f => f.id === featId);
             if (!feat) return;
             feat[field] = cleanEditableText(value, field === 'subtitle');
+            exposePreviewGlobals();
             scheduleTextAutoSave();
         };
 
@@ -2041,6 +2044,7 @@
             const feat = page.extraFeatures.find(f => f.id === featId);
             if (!feat || !Array.isArray(feat[listKey]) || !feat[listKey][itemIdx]) return;
             feat[listKey][itemIdx][field] = cleanEditableText(value, field === 'quote' || field === 'desc');
+            exposePreviewGlobals();
             scheduleTextAutoSave();
         };
 
@@ -2053,6 +2057,7 @@
                 feat.mapQuery = query.trim();
                 feat.address = query.trim();
                 renderExtraFeatures();
+                exposePreviewGlobals();
                 persistToLocalStorage(true);
             }
         };
@@ -2068,6 +2073,7 @@
             if (!feat || !Array.isArray(feat.photos)) return;
             feat.photos.push('https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=600&q=80');
             renderExtraFeatures();
+            exposePreviewGlobals();
             persistToLocalStorage(true);
         };
 
@@ -2077,6 +2083,7 @@
             if (!feat || !Array.isArray(feat.photos)) return;
             feat.photos.splice(photoIdx, 1);
             renderExtraFeatures();
+            exposePreviewGlobals();
             persistToLocalStorage(true);
         };
 
@@ -2306,6 +2313,7 @@
 
         function persistToLocalStorage(recordUndo = true) {
             if (isRestoringState) return;
+            exposePreviewGlobals();
             const currentSnapshot = JSON.stringify(buildFullBuilderState());
             if (recordUndo && lastCommittedSnapshot && lastCommittedSnapshot !== currentSnapshot) {
                 undoStack.push(lastCommittedSnapshot);
@@ -2321,6 +2329,7 @@
 
         function scheduleTextAutoSave() {
             if (isRestoringState) return;
+            exposePreviewGlobals();
             const immediateState = JSON.stringify(buildFullBuilderState());
             try {
                 localStorage.setItem(STORAGE_KEY, immediateState);
@@ -2403,7 +2412,9 @@
             document.getElementById('pvContactDesc').textContent = cleanEditableText(state.contactDesc || 'Klik tombol di bawah untuk terhubung langsung dengan kami.', true);
             updateBrandInitial(cleanBrand);
 
-            sitePages = Array.isArray(state.sitePages) && state.sitePages.length > 0 ? state.sitePages : sitePages;
+            if (Array.isArray(state.sitePages) && state.sitePages.length > 0) {
+                sitePages.splice(0, sitePages.length, ...state.sitePages);
+            }
             currentPageId = sitePages.some(p => p.id === state.currentPageId) ? state.currentPageId : sitePages[0].id;
 
             const activePage = getCurrentPage();
@@ -2433,6 +2444,7 @@
             sheetGoalBtns.forEach(b => b.classList.toggle('active', b.dataset.goal === activeDesignGoalFilter));
             renderDesignChoices();
 
+            exposePreviewGlobals();
             isRestoringState = false;
             const serialized = JSON.stringify(buildFullBuilderState());
             lastCommittedSnapshot = serialized;
@@ -2470,7 +2482,7 @@
             }
 
             const freshTpl = TEMPLATES.find(t => t.id === paramTpl) || TEMPLATES[0];
-            sitePages = [{
+            sitePages.splice(0, sitePages.length, {
                 id: 'home',
                 name: 'Beranda',
                 slug: 'home',
@@ -2488,7 +2500,7 @@
                 extraFeatures: createDefaultTemplateFeatures(freshTpl, initialDomain),
                 buttons: createDefaultButtonsConfig(freshTpl.cta),
                 blockOrder: [...DEFAULT_BLOCK_ORDER]
-            }];
+            });
             currentPageId = 'home';
 
             document.getElementById('pvContactTitle').textContent = 'Tertarik & Ingin Bertanya?';
@@ -2504,6 +2516,7 @@
             updateActivePageBadges();
             syncDomainUI(false, false);
             syncSeoTitleFromWebsiteContent(true);
+            exposePreviewGlobals();
             isRestoringState = false;
 
             lastCommittedSnapshot = JSON.stringify(buildFullBuilderState());
@@ -2597,6 +2610,7 @@
             syncDomainUI(false, false);
             syncSeoTitleFromWebsiteContent(false);
             triggerPageSwitchAnimation();
+            exposePreviewGlobals();
             persistToLocalStorage(false);
         };
 
@@ -2739,6 +2753,7 @@
             btnCfg.actionType = 'page';
             btnCfg.targetPageId = newId;
             inputNewPageTitle.value = '';
+            exposePreviewGlobals();
             persistToLocalStorage(true);
             switchActivePage(newId);
             closeAllSheets();
@@ -3348,9 +3363,11 @@
             return btnCfg.customUrl || '#kontak';
         }
 
-        /* Fungsi openRealBrowserPreview() didefinisikan di ./preview.js */
-
-        document.getElementById('openRealBrowserBtn').addEventListener('click', openRealBrowserPreview);
+        document.getElementById('openRealBrowserBtn').addEventListener('click', () => {
+            if (typeof window.openRealBrowserPreview === 'function') {
+                window.openRealBrowserPreview();
+            }
+        });
 
         const desktopViewBtn = document.getElementById('desktopViewBtn');
         const mobileViewBtn = document.getElementById('mobileViewBtn');
@@ -3388,6 +3405,7 @@
         });
 
         (function initBuilder() {
+            exposePreviewGlobals();
             let savedRaw = null;
             try { savedRaw = localStorage.getItem(STORAGE_KEY); } catch (_) {}
             if (savedRaw) {
@@ -3405,6 +3423,7 @@
             updateActivePageBadges();
             syncDomainUI(false, false);
             syncSeoTitleFromWebsiteContent(true);
+            exposePreviewGlobals();
             isRestoringState = false;
 
             lastCommittedSnapshot = JSON.stringify(buildFullBuilderState());
