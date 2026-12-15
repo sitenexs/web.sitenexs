@@ -1351,8 +1351,8 @@
             </nav>
 
             <div class="nav-actions">
-                <a href="sign-in.html" class="btn btn-outline">Masuk</a>
-                <a href="register.html" class="btn btn-primary"><i class="fas fa-magic"></i> Buat Web Gratis</a>
+                <a href="/create" class="btn btn-outline">Buka Editor</a>
+                <a href="/create?goal=bisnis&domain_name=tokokopi&ext=.sitenexs.site&template=kafe" class="btn btn-primary"><i class="fas fa-magic"></i> Buat Web Gratis</a>
             </div>
 
             <button class="hamburger" id="hamburgerBtn" aria-label="Menu Navigasi" aria-expanded="false">
@@ -1365,7 +1365,7 @@
     <div class="sidebar-overlay" id="sidebarOverlay"></div>
     <aside class="mobile-sidebar" id="mobileSidebar" aria-label="Menu Mobile">
         <div class="sidebar-header">
-            <a href="index.html" class="logo" style="font-size: 1.05rem;">
+            <a href="https://web.sitenexs.com" class="logo" style="font-size: 1.05rem;">
                 <img src="https://sitenexs.com/assets/logo/logo.png" alt="Sitenexs Logo" class="logo-img" style="height: 30px; width: 30px;" onerror="this.style.display='none'">
                 <span class="logo-text">Sitenexs</span>
             </a>
@@ -1383,8 +1383,8 @@
         </ul>
 
         <div class="sidebar-actions">
-            <a href="register.html" class="btn btn-primary"><i class="fas fa-magic"></i> Buat Website Gratis</a>
-            <a href="sign-in.html" class="btn btn-outline"><i class="fas fa-sign-in-alt"></i> Masuk Akun</a>
+            <a href="/create" class="btn btn-primary"><i class="fas fa-magic"></i> Buat Website di /create</a>
+            <a href="/create?goal=portofolio&domain_name=rahmaportofolio&ext=.sitenexs.site&template=kreator" class="btn btn-outline"><i class="fas fa-user-tie"></i> Coba Web Portofolio</a>
         </div>
     </aside>
 
@@ -1397,7 +1397,7 @@
                 </div>
                 <h1 class="hero-title">Buat Website Gratis, Edit Desain & <span>Langsung Online</span></h1>
                 <p class="hero-desc">
-                    Pilih dulu website untuk <strong>Bisnis</strong> atau <strong>Portofolio</strong>, masukkan nama tanpa spasi, pilih ekstensi domain di sebelah kanan, lalu edit konten dan publish seketika!
+                    Pilih dulu website untuk <strong>Bisnis</strong> atau <strong>Portofolio</strong>, masukkan nama tanpa spasi, pilih ekstensi domain di sebelah kanan, lalu edit konten dan publish seketika di <strong>/create</strong>!
                 </p>
 
                 <!-- Pilihan Bisnis / Portofolio + Input Nama & Ekstensi Domain di Sebelah Kanan -->
@@ -1414,7 +1414,7 @@
                         </div>
                     </div>
 
-                    <form action="register.html" method="GET" class="subdomain-box" id="domainForm">
+                    <form action="/create" method="GET" class="subdomain-box" id="domainForm">
                         <input type="hidden" name="goal" id="goalInput" value="bisnis">
                         <input type="text" name="domain_name" id="domainNameInput" class="subdomain-input" placeholder="namabisnisanda" aria-label="Nama Bisnis atau Portofolio tanpa spasi" autocomplete="off" required>
 
@@ -1463,7 +1463,7 @@
             </div>
 
             <div class="hero-image-wrapper">
-                <div class="hero-card-mockup">
+                <a href="/create" class="hero-card-mockup" style="display: block;" title="Buka Editor /create">
                     <div class="mockup-header">
                         <span class="dot dot-red"></span>
                         <span class="dot dot-yellow"></span>
@@ -1472,10 +1472,10 @@
                             <i class="fas fa-lock" style="color: #10b981; font-size: 0.7rem; flex-shrink: 0;"></i>
                             <span id="mockupDomainPreview">tokokopi.sitenexs.site</span>
                         </div>
-                        <span class="mockup-status"><i class="fas fa-circle" style="font-size: 0.45rem;"></i> Published</span>
+                        <span class="mockup-status"><i class="fas fa-mobile-alt" style="font-size: 0.65rem;"></i> /create</span>
                     </div>
                     <div class="mockup-body">
-                        <img id="mockupPreviewImg" src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80" alt="Editor Website Gratis Sitenexs">
+                        <img id="mockupPreviewImg" src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=80" alt="Editor Website Gratis Sitenexs">
                         <div class="floating-editor-badge">
                             <div class="floating-editor-info">
                                 <div style="width: 34px; height: 34px; border-radius: 8px; background: var(--primary-light); color: var(--primary); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
@@ -1483,13 +1483,13 @@
                                 </div>
                                 <div style="text-align: left; min-width: 0;">
                                     <div id="mockupGoalLabel" class="floating-editor-title">Mode Web Bisnis Aktif</div>
-                                    <div class="floating-editor-sub">Ganti teks & upload gambar sekali klik</div>
+                                    <div class="floating-editor-sub">Ketuk untuk edit langsung di mockup HP /create</div>
                                 </div>
                             </div>
                             <span class="floating-seo-tag">SEO Ready ✓</span>
                         </div>
                     </div>
-                </div>
+                </a>
             </div>
         </div>
     </section>
@@ -1500,7 +1500,7 @@
             <div class="section-header">
                 <div class="section-subtitle">Cara Kerja Mudah</div>
                 <h2 class="section-title">Dari Ide Menjadi Website Aktif dalam 4 Langkah</h2>
-                <p class="section-desc">Tidak perlu sewa hosting atau mengerti bahasa pemrograman. Semua proses dilakukan langsung dari browser Anda.</p>
+                <p class="section-desc">Tidak perlu sewa hosting atau mengerti bahasa pemrograman. Semua proses dilakukan langsung di browser melalui halaman <strong>/create</strong>.</p>
             </div>
 
             <div class="steps-grid">
@@ -1514,22 +1514,22 @@
                 <div class="step-card">
                     <span class="step-number">02</span>
                     <div class="step-icon"><i class="fas fa-layer-group"></i></div>
-                    <h3 class="step-title">Pilih Template Desain</h3>
-                    <p class="step-desc">Pilih template desain profesional yang sesuai untuk kebutuhan bisnis, katalog produk, maupun portofolio pribadi.</p>
+                    <h3 class="step-title">Pilih Desain & Bentuk Profil</h3>
+                    <p class="step-desc">Di halaman <strong>/create</strong>, pilih template desain, bentuk profil (Kartu Klasik, Profil Bulat, atau Banner Full), serta warna tema.</p>
                 </div>
 
                 <div class="step-card">
                     <span class="step-number">03</span>
                     <div class="step-icon"><i class="fas fa-images"></i></div>
-                    <h3 class="step-title">Ganti Teks & Gambar</h3>
-                    <p class="step-desc">Sesuaikan judul, deskripsi, karya atau produk, serta unggah gambar Anda langsung di editor visual.</p>
+                    <h3 class="step-title">Ketuk Teks & Gambar</h3>
+                    <p class="step-desc">Ketuk langsung teks atau foto di pratinjau untuk mengubah judul, harga, deskripsi, atau menambah/menghapus item.</p>
                 </div>
 
                 <div class="step-card">
                     <span class="step-number">04</span>
                     <div class="step-icon"><i class="fas fa-rocket"></i></div>
-                    <h3 class="step-title">Publish & Masuk Google</h3>
-                    <p class="step-desc">Klik tombol Publish. Website langsung aktif di domain pilihan Anda dan otomatis terbaca oleh mesin pencari Google.</p>
+                    <h3 class="step-title">Publish & Bagikan Link</h3>
+                    <p class="step-desc">Klik tombol Publish di header untuk mengaktifkan domain Anda dan menyalin tautan website siap pakai.</p>
                 </div>
             </div>
         </div>
@@ -1551,12 +1551,12 @@
                         <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=600&q=80" alt="Template Bisnis & Kuliner" class="template-img">
                     </div>
                     <div class="template-body">
-                        <span class="template-tag">Web Bisnis</span>
-                        <h3 class="template-title">Kedai Kopi & Katalog UMKM</h3>
-                        <p class="template-desc">Dilengkapi daftar produk/menu, harga, jam operasional, lokasi, dan tombol pesan langsung via WhatsApp.</p>
+                        <span class="template-tag">Web Bisnis • Kafe</span>
+                        <h3 class="template-title">Kedai Kopi & Katalog Menu</h3>
+                        <p class="template-desc">Dilengkapi daftar menu/produk, harga, deskripsi bahan, dan tombol pesan langsung via WhatsApp.</p>
                         <div class="template-actions">
-                            <a href="register.html?goal=bisnis&template=kafe" class="btn btn-primary" style="flex: 1;"><i class="fas fa-edit"></i> Gunakan Desain</a>
-                            <a href="#preview-bisnis" class="btn btn-outline" aria-label="Pratinjau"><i class="fas fa-eye"></i></a>
+                            <a href="/create?goal=bisnis&template=kafe" class="btn btn-primary" style="flex: 1;"><i class="fas fa-edit"></i> Gunakan Desain</a>
+                            <a href="/create?goal=bisnis&template=kafe" class="btn btn-outline" aria-label="Pratinjau di /create"><i class="fas fa-eye"></i></a>
                         </div>
                     </div>
                 </div>
@@ -1567,12 +1567,12 @@
                         <img src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=600&q=80" alt="Template Portofolio Kreatif" class="template-img">
                     </div>
                     <div class="template-body">
-                        <span class="template-tag">Web Portofolio</span>
-                        <h3 class="template-title">Portofolio Kreator & Freelancer</h3>
-                        <p class="template-desc">Tampilkan profil singkat, keahlian, galeri proyek terbaik, riwayat pengalaman, dan kontak kerja sama.</p>
+                        <span class="template-tag">Web Portofolio • Kreator</span>
+                        <h3 class="template-title">Portofolio Kreator & UI/UX</h3>
+                        <p class="template-desc">Tampilkan profil singkat, keahlian desain, daftar proyek pilihan, dan tombol kontak kerja sama.</p>
                         <div class="template-actions">
-                            <a href="register.html?goal=portofolio&template=kreator" class="btn btn-primary" style="flex: 1;"><i class="fas fa-edit"></i> Gunakan Desain</a>
-                            <a href="#preview-portofolio" class="btn btn-outline" aria-label="Pratinjau"><i class="fas fa-eye"></i></a>
+                            <a href="/create?goal=portofolio&template=kreator" class="btn btn-primary" style="flex: 1;"><i class="fas fa-edit"></i> Gunakan Desain</a>
+                            <a href="/create?goal=portofolio&template=kreator" class="btn btn-outline" aria-label="Pratinjau di /create"><i class="fas fa-eye"></i></a>
                         </div>
                     </div>
                 </div>
@@ -1583,12 +1583,12 @@
                         <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=600&q=80" alt="Template Profil Bisnis & Jasa" class="template-img">
                     </div>
                     <div class="template-body">
-                        <span class="template-tag">Web Bisnis & Jasa</span>
-                        <h3 class="template-title">Profil Usaha & Layanan Jasa</h3>
-                        <p class="template-desc">Desain bersih dan terpercaya untuk menampilkan layanan jasa, testimoni klien, serta formulir konsultasi.</p>
+                        <span class="template-tag">Web Bisnis • Jasa</span>
+                        <h3 class="template-title">Company Profile & Layanan Jasa</h3>
+                        <p class="template-desc">Desain bersih dan terpercaya untuk menampilkan paket layanan, deskripsi keunggulan, dan konsultasi.</p>
                         <div class="template-actions">
-                            <a href="register.html?goal=bisnis&template=jasa" class="btn btn-primary" style="flex: 1;"><i class="fas fa-edit"></i> Gunakan Desain</a>
-                            <a href="#preview-jasa" class="btn btn-outline" aria-label="Pratinjau"><i class="fas fa-eye"></i></a>
+                            <a href="/create?goal=bisnis&template=jasa" class="btn btn-primary" style="flex: 1;"><i class="fas fa-edit"></i> Gunakan Desain</a>
+                            <a href="/create?goal=bisnis&template=jasa" class="btn btn-outline" aria-label="Pratinjau di /create"><i class="fas fa-eye"></i></a>
                         </div>
                     </div>
                 </div>
@@ -1615,19 +1615,19 @@
                 <div class="feature-item">
                     <div class="feature-icon-circle"><i class="fab fa-google"></i></div>
                     <h3>Ramah Indeks Pencarian Google</h3>
-                    <p>Dilengkapi pengaturan Judul SEO, Meta Deskripsi, dan Sitemap XML otomatis agar halaman Anda cepat terindeks di Google Search.</p>
+                    <p>Dilengkapi pengaturan Judul SEO Google dan struktur halaman yang rapi agar website mudah ditemukan di hasil pencarian.</p>
                 </div>
 
                 <div class="feature-item">
                     <div class="feature-icon-circle"><i class="fas fa-wand-magic-sparkles"></i></div>
-                    <h3>Edit Teks & Gambar Kapan Saja</h3>
-                    <p>Perlu update harga, ganti foto produk, atau tambah proyek portofolio? Cukup login kembali dan ubah langsung di editor.</p>
+                    <h3>Edit Teks & Gambar Langsung</h3>
+                    <p>Ketuk teks atau gambar di layar pratinjau untuk mengubah isi, mengganti foto produk/karya, atau menambah item baru.</p>
                 </div>
 
                 <div class="feature-item">
                     <div class="feature-icon-circle"><i class="fas fa-mobile-screen-button"></i></div>
-                    <h3>100% Responsif di Semua Layar</h3>
-                    <p>Tampilan website otomatis menyesuaikan ukuran layar HP, tablet, maupun laptop pengunjung tanpa perlu pengaturan tambahan.</p>
+                    <h3>Pratinjau HP & Desktop</h3>
+                    <p>Beralih antara tampilan mockup HP dan mode Desktop di editor <strong>/create</strong> untuk memastikan tampilan rapi di semua perangkat.</p>
                 </div>
             </div>
         </div>
@@ -1654,7 +1654,7 @@
                         <li><i class="fas fa-check-circle"></i> Bebas Ganti Teks & Gambar</li>
                         <li><i class="fas fa-check-circle"></i> Siap Terindeks Google</li>
                     </ul>
-                    <a href="register.html?ext=.sitenexs.site" class="btn btn-primary" style="width: 100%;">Pilih Domain Gratis</a>
+                    <a href="/create?ext=.sitenexs.site" class="btn btn-primary" style="width: 100%;">Pilih Domain Gratis</a>
                 </div>
 
                 <div class="pricing-card">
@@ -1667,7 +1667,7 @@
                         <li><i class="fas fa-check-circle"></i> Bebas Ganti Teks & Gambar</li>
                         <li><i class="fas fa-check-circle"></i> Tanpa Badge Sitenexs</li>
                     </ul>
-                    <a href="register.html?ext=.my.id" class="btn btn-outline" style="width: 100%;">Pilih .my.id</a>
+                    <a href="/create?ext=.my.id" class="btn btn-outline" style="width: 100%;">Pilih .my.id</a>
                 </div>
 
                 <div class="pricing-card">
@@ -1680,7 +1680,7 @@
                         <li><i class="fas fa-check-circle"></i> Bebas Ganti Teks & Gambar</li>
                         <li><i class="fas fa-check-circle"></i> Tanpa Badge Sitenexs</li>
                     </ul>
-                    <a href="register.html?ext=.com" class="btn btn-outline" style="width: 100%;">Pilih .com</a>
+                    <a href="/create?ext=.com" class="btn btn-outline" style="width: 100%;">Pilih .com</a>
                 </div>
 
                 <div class="pricing-card">
@@ -1693,7 +1693,7 @@
                         <li><i class="fas fa-check-circle"></i> Bebas Ganti Teks & Gambar</li>
                         <li><i class="fas fa-check-circle"></i> Tanpa Badge Sitenexs</li>
                     </ul>
-                    <a href="register.html?ext=.id" class="btn btn-outline" style="width: 100%;">Pilih .id</a>
+                    <a href="/create?ext=.id" class="btn btn-outline" style="width: 100%;">Pilih .id</a>
                 </div>
             </div>
         </div>
@@ -1704,9 +1704,9 @@
         <div class="container">
             <div class="cta-card">
                 <h2>Siap Buat Website Bisnis atau Portofolio Anda?</h2>
-                <p>Login sekarang, pilih desain template favorit Anda, ganti isi teks serta gambarnya, dan publikasikan website Anda dalam hitungan menit!</p>
-                <a href="register.html" class="btn btn-light">
-                    <i class="fas fa-magic"></i> Buat Website Gratis Sekarang
+                <p>Buka halaman <strong>/create</strong> sekarang, pilih desain template favorit Anda, ganti isi teks serta gambarnya, dan publikasikan website Anda dalam hitungan menit!</p>
+                <a href="/create" class="btn btn-light">
+                    <i class="fas fa-magic"></i> Buat Website Gratis di /create
                 </a>
             </div>
         </div>
@@ -1735,11 +1735,11 @@
                 </div>
 
                 <div class="footer-col">
-                    <h4>Akun Pengguna</h4>
+                    <h4>Mulai Buat Web</h4>
                     <div class="footer-links">
-                        <a href="register.html">Daftar Gratis</a>
-                        <a href="sign-in.html">Masuk Dashboard</a>
-                        <a href="register.html">Klaim Domain</a>
+                        <a href="/create">Buka Builder (/create)</a>
+                        <a href="/create?goal=bisnis&template=kafe">Template Bisnis</a>
+                        <a href="/create?goal=portofolio&template=kreator">Template Portofolio</a>
                         <a href="https://sitenexs.com">Sitenexs Utama</a>
                     </div>
                 </div>
@@ -1747,9 +1747,9 @@
                 <div class="footer-col">
                     <h4>Bantuan</h4>
                     <div class="footer-links">
-                        <a href="#"><i class="fas fa-book"></i> Panduan Penggunaan</a>
-                        <a href="#"><i class="fas fa-envelope"></i> support@sitenexs.com</a>
-                        <a href="#"><i class="fas fa-globe"></i> web.sitenexs.com</a>
+                        <a href="#cara-kerja"><i class="fas fa-book"></i> Panduan Penggunaan</a>
+                        <a href="mailto:support@sitenexs.com"><i class="fas fa-envelope"></i> support@sitenexs.com</a>
+                        <a href="https://web.sitenexs.com"><i class="fas fa-globe"></i> web.sitenexs.com</a>
                     </div>
                 </div>
             </div>
@@ -1821,7 +1821,7 @@
                     mockupPreviewImg.src = 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=800&q=80';
                 } else {
                     mockupGoalLabel.textContent = 'Mode Web Bisnis Aktif';
-                    mockupPreviewImg.src = 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80';
+                    mockupPreviewImg.src = 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=80';
                 }
 
                 updateDomainPreview();
