@@ -8,6 +8,18 @@
     <meta name="robots" content="noindex, nofollow">
     <meta name="theme-color" content="#2563eb">
 
+    <!-- Open Graph & Social Meta Tags (Otomatis sinkron dengan Foto Utama) -->
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Sitenexs">
+    <meta property="og:title" id="ogTitleMeta" content="Kopi Nusantara - Nikmati Seduhan Kopi Terbaik Setiap Hari">
+    <meta property="og:description" id="ogDescMeta" content="Biji kopi pilihan langsung dari petani lokal, disangrai segar dan disajikan hangat untuk menemani aktivitas Anda.">
+    <meta property="og:image" id="ogImageMeta" content="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=80">
+    <meta property="og:url" id="ogUrlMeta" content="https://tokokopi.sitenexs.site">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" id="twTitleMeta" content="Kopi Nusantara - Nikmati Seduhan Kopi Terbaik Setiap Hari">
+    <meta name="twitter:description" id="twDescMeta" content="Biji kopi pilihan langsung dari petani lokal, disangrai segar dan disajikan hangat untuk menemani aktivitas Anda.">
+    <meta name="twitter:image" id="twImageMeta" content="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=80">
+
     <!-- Favicon -->
     <link rel="icon" type="image/png" href="https://sitenexs.com/assets/favicon/favicon.png">
 
@@ -364,7 +376,7 @@
         .phone-mockup.desktop-mode .desktop-browser-chrome { display: block; }
         .phone-mockup.desktop-mode .phone-screen { border-radius: 11px; height: 100%; box-shadow: none; }
 
-        /* EXTERNAL DOCK (7 TOMBOL TERMASUK FITUR) */
+        /* EXTERNAL DOCK */
         .external-dock-wrapper {
             position: fixed; bottom: 12px; left: 50%; transform: translateX(-50%);
             width: calc(100% - 16px); max-width: 640px; z-index: 120;
@@ -551,6 +563,8 @@
         .editable-text {
             cursor: text; border-radius: 6px; outline: 1.5px dashed transparent;
             outline-offset: 2px; transition: outline 0.15s ease, background-color 0.15s ease;
+            overflow-wrap: anywhere;
+            word-break: break-word;
         }
 
         .editable-text:hover { outline: 1.5px dashed rgba(37, 99, 235, 0.55); background-color: rgba(37, 99, 235, 0.05); }
@@ -612,7 +626,7 @@
 
         .phone-mockup.desktop-mode .sp-nav { padding: 0.9rem 2rem; }
 
-        .sp-brand-wrap { display: flex; align-items: center; gap: 0.45rem; min-width: 0; }
+        .sp-brand-wrap { display: flex; align-items: center; gap: 0.45rem; min-width: 0; flex: 1; }
 
         .sp-logo-dot {
             width: 26px; height: 26px; border-radius: 7px; background: var(--site-theme);
@@ -632,8 +646,9 @@
 
         /* 12 VARIASI BENTUK PROFIL / HERO */
         .sp-hero { padding: 1.4rem 0.95rem 1.15rem 0.95rem; background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%); display: flex; flex-direction: column; gap: 0.9rem; position: relative; }
+        .sp-hero-text-box { min-width: 0; max-width: 100%; }
         .phone-mockup.desktop-mode .sp-hero { padding: 2.35rem 2rem; }
-        .phone-mockup.desktop-mode .sp-hero.layout-split { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 2rem; align-items: center; }
+        .phone-mockup.desktop-mode .sp-hero.layout-split { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 2rem; align-items: center; }
 
         .sp-hero.layout-center { text-align: center; align-items: center; }
         .sp-hero.layout-center .editable-img-wrap { width: 96px; height: 96px; border-radius: 50%; border: 3px solid #ffffff; box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14); order: -1; }
@@ -703,7 +718,7 @@
             padding: 1.15rem 0.9rem;
         }
         .phone-mockup.desktop-mode .sp-hero.layout-accent-border {
-            margin: 1.5rem 2rem; padding: 2rem; display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 1.8rem; align-items: center;
+            margin: 1.5rem 2rem; padding: 2rem; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 1.8rem; align-items: center;
         }
         .sp-hero.layout-accent-border .editable-img-wrap { height: 135px; border-radius: 10px; }
         .phone-mockup.desktop-mode .sp-hero.layout-accent-border .editable-img-wrap { height: 230px; }
@@ -739,7 +754,7 @@
             display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
             background: var(--site-theme); color: #ffffff; padding: 0.52rem 0.95rem;
             border-radius: 9px; font-size: 0.77rem; font-weight: 700; text-decoration: none;
-            cursor: pointer; animation: pulseGlow 3.2s infinite ease-in-out 1s;
+            cursor: pointer; max-width: 100%; animation: pulseGlow 3.2s infinite ease-in-out 1s;
         }
 
         .btn-action-gear {
@@ -755,13 +770,13 @@
         .phone-mockup.desktop-mode .sp-section { padding: 2.15rem 2rem; }
         .sp-sec-heading { font-size: 0.95rem; font-weight: 800; margin-bottom: 0.8rem; text-align: center; }
         .phone-mockup.desktop-mode .sp-sec-heading { font-size: 1.2rem; }
-        .sp-cards { display: grid; grid-template-columns: 1fr; gap: 0.75rem; }
+        .sp-cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
         .phone-mockup.desktop-mode .sp-cards { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.1rem; }
 
         .sp-item-card {
             border: 1px solid #e2e8f0; border-radius: 11px; overflow: hidden;
             background: #ffffff; display: flex; flex-direction: column; position: relative;
-            transition: transform 0.18s ease, box-shadow 0.18s ease;
+            min-width: 0; transition: transform 0.18s ease, box-shadow 0.18s ease;
         }
 
         .sp-delete-card-btn {
@@ -774,7 +789,7 @@
         .sp-item-card .editable-img-wrap { border-radius: 0; }
         .sp-item-img { width: 100%; height: 118px; object-fit: cover; background: #f1f5f9; display: block; transition: transform 0.45s ease; }
         .phone-mockup.desktop-mode .sp-item-img { height: 155px; }
-        .sp-item-body { padding: 0.72rem; }
+        .sp-item-body { padding: 0.72rem; min-width: 0; }
         .sp-item-title { font-size: 0.84rem; font-weight: 800; margin-bottom: 0.15rem; color: #0f172a; }
         .sp-item-price { font-size: 0.74rem; font-weight: 700; color: var(--site-theme); margin-bottom: 0.25rem; }
         .sp-item-desc { font-size: 0.74rem; color: #64748b; line-height: 1.4; }
@@ -793,6 +808,7 @@
             border-top: 1px solid #f1f5f9;
             position: relative;
             background: #ffffff;
+            min-width: 0;
         }
 
         .phone-mockup.desktop-mode .extra-feature-block {
@@ -865,10 +881,13 @@
             display: flex;
             flex-direction: column;
             gap: 0.55rem;
+            width: 100%;
         }
 
         .sp-form-input {
             width: 100%;
+            min-width: 0;
+            max-width: 100%;
             padding: 0.5rem 0.7rem;
             border: 1px solid #cbd5e1;
             border-radius: 8px;
@@ -879,12 +898,12 @@
 
         .sp-gallery-grid {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
+            grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 0.55rem;
         }
 
         .phone-mockup.desktop-mode .sp-gallery-grid {
-            grid-template-columns: repeat(3, 1fr);
+            grid-template-columns: repeat(3, minmax(0, 1fr));
             gap: 0.85rem;
         }
 
@@ -893,6 +912,7 @@
             border-radius: 10px;
             overflow: hidden;
             border: 1px solid #e2e8f0;
+            min-width: 0;
         }
 
         .sp-gallery-item img {
@@ -907,12 +927,12 @@
 
         .sp-info-grid {
             display: grid;
-            grid-template-columns: 1fr;
+            grid-template-columns: minmax(0, 1fr);
             gap: 0.6rem;
         }
 
         .phone-mockup.desktop-mode .sp-info-grid {
-            grid-template-columns: repeat(2, 1fr);
+            grid-template-columns: repeat(2, minmax(0, 1fr));
             gap: 0.9rem;
         }
 
@@ -924,6 +944,7 @@
             display: flex;
             align-items: flex-start;
             gap: 0.6rem;
+            min-width: 0;
         }
 
         .sp-info-icon {
@@ -1172,7 +1193,6 @@
                                 </button>
                             </div>
 
-                            <!-- CONTAINER FITUR TAMBAHAN (LOKASI, FORM, EMAIL, FOTO, DLL) -->
                             <div id="pvExtraFeaturesContainer"></div>
 
                             <div style="padding: 0 0.95rem 0.65rem 0.95rem;">
@@ -1482,7 +1502,7 @@
         </div>
     </div>
 
-    <!-- MODAL SESUAIKAN FOTO (OTOMATIS MENGIKUTI BENTUK & RASIO DI WEB) -->
+    <!-- MODAL SESUAIKAN FOTO -->
     <div class="modal-backdrop" id="imageAdjustModal">
         <div class="modal-card">
             <h3 style="font-size: 1.05rem; font-weight: 800; margin-bottom: 0.2rem;">Sesuaikan Foto</h3>
@@ -1519,7 +1539,7 @@
     </div>
 
     <script>
-        const STORAGE_KEY = 'sitenexs_web_builder_state_v8';
+        const STORAGE_KEY = 'sitenexs_web_builder_state_v9';
         const PUBLISH_SIGNAL_KEY = 'sitenexs_publish_payload';
 
         const TEMPLATES = Array.isArray(window.SITENEXS_TEMPLATES) && window.SITENEXS_TEMPLATES.length
@@ -1558,6 +1578,148 @@
         let activeEditingButtonKey = 'hero';
 
         const DEFAULT_BLOCK_ORDER = ['blockNav', 'pvHeroSection', 'pvSectionBlock', 'kontak-preview'];
+
+        /* =========================================================
+           HELPER BERSIHKAN TEKS CONTENTEDITABLE
+        ========================================================= */
+        function cleanEditableText(val, allowMultiline = false) {
+            if (typeof val !== 'string') return '';
+            const normalized = val
+                .replace(/\u00A0/g, ' ')
+                .replace(/\r\n/g, '\n');
+            if (!allowMultiline) {
+                return normalized.replace(/\s*\n+\s*/g, ' ').replace(/\s{2,}/g, ' ').trim();
+            }
+            return normalized.replace(/[ \t]{2,}/g, ' ').trim();
+        }
+
+        function readEditableById(id, allowMultiline = false) {
+            const el = document.getElementById(id);
+            if (!el) return '';
+            return cleanEditableText(el.innerText || el.textContent || '', allowMultiline);
+        }
+
+        function createDefaultTemplateFeatures(tpl, domainSlug = 'websiteanda') {
+            if (Array.isArray(tpl && tpl.extraFeatures) && tpl.extraFeatures.length > 0) {
+                return JSON.parse(JSON.stringify(tpl.extraFeatures));
+            }
+
+            const baseId = Date.now();
+            const isPortofolio = tpl && tpl.goal === 'portofolio';
+            const cleanSlug = (domainSlug || 'websiteanda').toLowerCase().replace(/[^a-z0-9-]/g, '') || 'websiteanda';
+            const galleryPhotos = [
+                (tpl && tpl.img) || 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=600&q=80',
+                ...((tpl && Array.isArray(tpl.items) ? tpl.items.map(it => it.img).filter(Boolean) : [])),
+                'https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?auto=format&fit=crop&w=600&q=80',
+                'https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&fit=crop&w=600&q=80'
+            ].slice(0, 3);
+
+            if (isPortofolio) {
+                return [
+                    {
+                        id: 'feat_highlights_' + (baseId + 1),
+                        type: 'highlights',
+                        heading: 'Keahlian & Layanan Utama',
+                        cards: [
+                            { title: 'Desain & Eksekusi Profesional', desc: 'Mengerjakan setiap proyek dengan detail tinggi dan standar industri.' },
+                            { title: 'Komunikasi & Revisi Cepat', desc: 'Kolaborasi transparan dari tahap konsep hingga hasil akhir siap pakai.' }
+                        ]
+                    },
+                    {
+                        id: 'feat_gallery_' + (baseId + 2),
+                        type: 'gallery',
+                        heading: 'Galeri Karya & Dokumentasi',
+                        photos: galleryPhotos
+                    },
+                    {
+                        id: 'feat_testimonial_' + (baseId + 3),
+                        type: 'testimonial',
+                        heading: 'Testimoni Klien',
+                        reviews: [
+                            { name: 'Nadya Putri', role: 'Founder Brand Lokal', quote: 'Hasil kerjanya melampaui ekspektasi, komunikatif, dan tepat waktu!' },
+                            { name: 'Dimas Pratama', role: 'Creative Director', quote: 'Sangat profesional dan mampu menerjemahkan ide kami dengan sangat baik.' }
+                        ]
+                    },
+                    {
+                        id: 'feat_location_' + (baseId + 4),
+                        type: 'location',
+                        heading: 'Lokasi Studio & Area Layanan',
+                        address: 'Jl. Kemang Raya No. 18, Jakarta Selatan',
+                        hours: 'Senin - Sabtu: 09.00 - 18.00 WIB (Online & Offline)',
+                        mapQuery: 'Kemang Jakarta Selatan'
+                    },
+                    {
+                        id: 'feat_form_' + (baseId + 5),
+                        type: 'form',
+                        heading: 'Form Konsultasi & Kerja Sama',
+                        subtitle: 'Ceritakan kebutuhan proyek Anda, pesan akan langsung masuk ke WhatsApp saya.',
+                        waTarget: '6281234567890',
+                        btnLabel: 'Kirim Brief via WhatsApp'
+                    },
+                    {
+                        id: 'feat_email_' + (baseId + 6),
+                        type: 'email_contact',
+                        heading: 'Email Resmi & Jadwal Kerja',
+                        email: `halo@${cleanSlug}.com`,
+                        phone: '+62 812-3456-7890',
+                        hours: 'Senin - Sabtu: 09.00 - 18.00 WIB',
+                        note: 'Tersedia untuk proyek freelance, kolaborasi brand, dan konsultasi.'
+                    }
+                ];
+            }
+
+            return [
+                {
+                    id: 'feat_highlights_' + (baseId + 1),
+                    type: 'highlights',
+                    heading: 'Mengapa Memilih Kami?',
+                    cards: [
+                        { title: 'Kualitas Terbaik & Terjamin', desc: 'Diproses dengan standar mutu tinggi untuk kepuasan setiap pelanggan.' },
+                        { title: 'Pelayanan Cepat & Ramah', desc: 'Pesanan dan pertanyaan Anda ditangani dengan cepat dan responsif.' }
+                    ]
+                },
+                {
+                    id: 'feat_gallery_' + (baseId + 2),
+                    type: 'gallery',
+                    heading: 'Galeri Foto & Suasana',
+                    photos: galleryPhotos
+                },
+                {
+                    id: 'feat_testimonial_' + (baseId + 3),
+                    type: 'testimonial',
+                    heading: 'Kata Pelanggan Kami',
+                    reviews: [
+                        { name: 'Rina Wijaya', role: 'Pelanggan Tetap', quote: 'Pelayanan sangat ramah, kualitas memuaskan, dan harga sangat bersahabat!' },
+                        { name: 'Budi Santoso', role: 'Pelanggan', quote: 'Sudah langganan di sini, selalu konsisten dan tidak pernah mengecewakan.' }
+                    ]
+                },
+                {
+                    id: 'feat_location_' + (baseId + 4),
+                    type: 'location',
+                    heading: 'Lokasi & Alamat Kami',
+                    address: 'Jl. Sudirman No. 45, Jakarta Pusat',
+                    hours: 'Buka Setiap Hari: 08.00 - 22.00 WIB',
+                    mapQuery: 'Monas Jakarta'
+                },
+                {
+                    id: 'feat_form_' + (baseId + 5),
+                    type: 'form',
+                    heading: 'Form Pemesanan & Reservasi',
+                    subtitle: 'Isi formulir singkat di bawah ini untuk langsung terhubung ke WhatsApp kami.',
+                    waTarget: '6281234567890',
+                    btnLabel: 'Kirim Pesanan via WhatsApp'
+                },
+                {
+                    id: 'feat_email_' + (baseId + 6),
+                    type: 'email_contact',
+                    heading: 'Email & Jam Operasional',
+                    email: `halo@${cleanSlug}.com`,
+                    phone: '+62 812-3456-7890',
+                    hours: 'Setiap Hari: 08.00 - 22.00 WIB',
+                    note: 'Hubungi kami via email atau WhatsApp untuk pemesanan jumlah besar.'
+                }
+            ];
+        }
 
         function createDefaultButtonsConfig(heroCtaText) {
             return {
@@ -1608,7 +1770,7 @@
             heroImg: defaultTplObj.img,
             sec: defaultTplObj.sec,
             items: JSON.parse(JSON.stringify(defaultTplObj.items || [])),
-            extraFeatures: [],
+            extraFeatures: createDefaultTemplateFeatures(defaultTplObj, paramDomain || 'tokokopi'),
             buttons: createDefaultButtonsConfig(defaultTplObj.cta),
             blockOrder: [...DEFAULT_BLOCK_ORDER]
         }];
@@ -1622,10 +1784,43 @@
             return page;
         }
 
+        function syncOpenGraphMetaTags() {
+            const page = getCurrentPage();
+            const brand = readEditableById('pvBrand') || 'Website';
+            const title = cleanEditableText(document.getElementById('seoTitle')?.value || '') || `${brand} - ${readEditableById('pvTitle')}`;
+            const desc = readEditableById('pvDesc', true) || `Website resmi ${brand}`;
+            const heroImgEl = document.getElementById('pvHeroImg');
+            const mainImg = (heroImgEl && heroImgEl.src) || (page && page.heroImg) || 'https://sitenexs.com/assets/favicon/favicon.png';
+
+            const cleanDomain = (document.getElementById('editDomainName')?.value || 'websiteanda').toLowerCase().replace(/[^a-z0-9-]/g, '') || 'websiteanda';
+            const ext = document.getElementById('editDomainExt')?.value || '.sitenexs.site';
+            const pagePath = page && page.id !== 'home' ? `/${page.slug}` : '';
+            const fullUrl = `https://${cleanDomain}${ext}${pagePath}`;
+
+            const ogTitle = document.getElementById('ogTitleMeta');
+            const ogDesc = document.getElementById('ogDescMeta');
+            const ogImage = document.getElementById('ogImageMeta');
+            const ogUrl = document.getElementById('ogUrlMeta');
+            const twTitle = document.getElementById('twTitleMeta');
+            const twDesc = document.getElementById('twDescMeta');
+            const twImage = document.getElementById('twImageMeta');
+
+            if (ogTitle) ogTitle.setAttribute('content', title);
+            if (ogDesc) ogDesc.setAttribute('content', desc);
+            if (ogImage) ogImage.setAttribute('content', mainImg);
+            if (ogUrl) ogUrl.setAttribute('content', fullUrl);
+            if (twTitle) twTitle.setAttribute('content', title);
+            if (twDesc) twDesc.setAttribute('content', desc);
+            if (twImage) twImage.setAttribute('content', mainImg);
+        }
+
         function syncSeoTitleFromWebsiteContent(forceUpdate = false) {
-            if (hasUserEditedSeoTitle && !forceUpdate) return;
-            const brand = (document.getElementById('pvBrand').textContent || '').trim() || formatDomainToBrand(document.getElementById('editDomainName').value) || 'Website';
-            const heroTitle = (document.getElementById('pvTitle').textContent || '').trim();
+            if (hasUserEditedSeoTitle && !forceUpdate) {
+                syncOpenGraphMetaTags();
+                return;
+            }
+            const brand = readEditableById('pvBrand') || formatDomainToBrand(document.getElementById('editDomainName').value) || 'Website';
+            const heroTitle = readEditableById('pvTitle');
             const activePage = getCurrentPage();
             const pageLabel = activePage && activePage.id !== 'home' ? activePage.name : '';
 
@@ -1641,21 +1836,26 @@
             const seoInput = document.getElementById('seoTitle');
             if (seoInput) seoInput.value = computedSeo;
             if (desktopTabTitle) desktopTabTitle.textContent = computedSeo;
+            syncOpenGraphMetaTags();
         }
 
         function saveCurrentDOMToPageState() {
             const page = getCurrentPage();
             if (!page) return;
-            page.tag = document.getElementById('pvTag').textContent;
-            page.title = document.getElementById('pvTitle').textContent;
-            page.desc = document.getElementById('pvDesc').textContent;
-            page.cta = document.getElementById('pvCtaText').textContent;
-            page.buttons.hero.text = document.getElementById('pvCtaText').textContent;
-            page.buttons.nav.text = document.getElementById('pvNavCta').textContent;
-            page.buttons.bottom.text = document.getElementById('pvBottomWaText').textContent;
+            page.tag = readEditableById('pvTag');
+            page.title = readEditableById('pvTitle');
+            page.desc = readEditableById('pvDesc', true);
+            const heroCtaClean = readEditableById('pvCtaText');
+            const navCtaClean = readEditableById('pvNavCta');
+            const bottomCtaClean = readEditableById('pvBottomWaText');
+            page.cta = heroCtaClean;
+            page.buttons.hero.text = heroCtaClean;
+            page.buttons.nav.text = navCtaClean;
+            page.buttons.bottom.text = bottomCtaClean;
             page.heroImg = document.getElementById('pvHeroImg').src;
-            page.sec = document.getElementById('pvSecHeading').textContent;
+            page.sec = readEditableById('pvSecHeading');
             page.items = JSON.parse(JSON.stringify(siteItems));
+            syncOpenGraphMetaTags();
         }
 
         function renderBlankPagePicker(page) {
@@ -1701,6 +1901,7 @@
             page.cta = 'Kembali ke Beranda';
             page.sec = 'Konten Halaman';
             page.items = [];
+            page.extraFeatures = [];
 
             document.getElementById('pvTag').textContent = page.tag;
             document.getElementById('pvTitle').textContent = page.title;
@@ -1711,6 +1912,7 @@
             setHeroLayout('layout-minimal', false);
             siteItems = [];
             renderPreviewCards();
+            renderExtraFeatures();
             renderBlankPagePicker(page);
             syncSeoTitleFromWebsiteContent(false);
             triggerPageSwitchAnimation();
@@ -1733,9 +1935,6 @@
             });
         }
 
-        /* =========================================================
-           FITUR TAMBAHAN WEBSITE (LOKASI, FORM, EMAIL, GALERI, DLL)
-        ========================================================= */
         window.addExtraFeature = function (type) {
             const page = getCurrentPage();
             const id = 'feat_' + Date.now();
@@ -1832,7 +2031,7 @@
             const page = getCurrentPage();
             const feat = page.extraFeatures.find(f => f.id === featId);
             if (!feat) return;
-            feat[field] = value;
+            feat[field] = cleanEditableText(value, field === 'subtitle');
             scheduleTextAutoSave();
         };
 
@@ -1840,7 +2039,7 @@
             const page = getCurrentPage();
             const feat = page.extraFeatures.find(f => f.id === featId);
             if (!feat || !Array.isArray(feat[listKey]) || !feat[listKey][itemIdx]) return;
-            feat[listKey][itemIdx][field] = value;
+            feat[listKey][itemIdx][field] = cleanEditableText(value, field === 'quote' || field === 'desc');
             scheduleTextAutoSave();
         };
 
@@ -1907,12 +2106,12 @@
                     return `
                     <section class="extra-feature-block" id="${f.id}">
                         ${toolbar}
-                        <h2 class="sp-sec-heading editable-text" contenteditable="true" spellcheck="false" oninput="updateExtraFeatureField('${f.id}', 'heading', this.textContent)">${escapeHtml(f.heading)}</h2>
+                        <h2 class="sp-sec-heading editable-text" contenteditable="true" spellcheck="false" oninput="updateExtraFeatureField('${f.id}', 'heading', this.innerText)">${escapeHtml(f.heading)}</h2>
                         <div class="sp-info-box" style="margin-bottom:0.55rem;">
                             <div class="sp-info-icon"><i class="fas fa-map-marker-alt"></i></div>
                             <div style="flex:1; min-width:0;">
-                                <div class="editable-text" contenteditable="true" spellcheck="false" style="font-size:0.8rem; font-weight:800;" oninput="updateExtraFeatureField('${f.id}', 'address', this.textContent)">${escapeHtml(f.address)}</div>
-                                <div class="editable-text" contenteditable="true" spellcheck="false" style="font-size:0.71rem; color:#64748b;" oninput="updateExtraFeatureField('${f.id}', 'hours', this.textContent)">${escapeHtml(f.hours)}</div>
+                                <div class="editable-text" contenteditable="true" spellcheck="false" style="font-size:0.8rem; font-weight:800;" oninput="updateExtraFeatureField('${f.id}', 'address', this.innerText)">${escapeHtml(f.address)}</div>
+                                <div class="editable-text" contenteditable="true" spellcheck="false" style="font-size:0.71rem; color:#64748b;" oninput="updateExtraFeatureField('${f.id}', 'hours', this.innerText)">${escapeHtml(f.hours)}</div>
                             </div>
                             <button type="button" class="sp-cta-small" onclick="updateFeatureMapLocation('${f.id}')"><i class="fas fa-edit"></i> Ubah Peta</button>
                         </div>
@@ -1926,8 +2125,8 @@
                     return `
                     <section class="extra-feature-block" id="${f.id}">
                         ${toolbar}
-                        <h2 class="sp-sec-heading editable-text" contenteditable="true" spellcheck="false" oninput="updateExtraFeatureField('${f.id}', 'heading', this.textContent)">${escapeHtml(f.heading)}</h2>
-                        <p class="editable-text" contenteditable="true" spellcheck="false" style="text-align:center; font-size:0.74rem; color:#64748b; margin-bottom:0.75rem;" oninput="updateExtraFeatureField('${f.id}', 'subtitle', this.textContent)">${escapeHtml(f.subtitle)}</p>
+                        <h2 class="sp-sec-heading editable-text" contenteditable="true" spellcheck="false" oninput="updateExtraFeatureField('${f.id}', 'heading', this.innerText)">${escapeHtml(f.heading)}</h2>
+                        <p class="editable-text" contenteditable="true" spellcheck="false" style="text-align:center; font-size:0.74rem; color:#64748b; margin-bottom:0.75rem;" oninput="updateExtraFeatureField('${f.id}', 'subtitle', this.innerText)">${escapeHtml(f.subtitle)}</p>
                         <div class="sp-form-card">
                             <input type="text" class="sp-form-input" placeholder="Nama Lengkap Anda" readonly>
                             <input type="text" class="sp-form-input" placeholder="Nomor WhatsApp / Email" readonly>
@@ -1938,7 +2137,7 @@
                             </div>
                             <div class="sp-cta-small" style="justify-content:center; padding:0.55rem;">
                                 <i class="fab fa-whatsapp"></i>
-                                <span class="editable-text" contenteditable="true" spellcheck="false" oninput="updateExtraFeatureField('${f.id}', 'btnLabel', this.textContent)">${escapeHtml(f.btnLabel)}</span>
+                                <span class="editable-text" contenteditable="true" spellcheck="false" oninput="updateExtraFeatureField('${f.id}', 'btnLabel', this.innerText)">${escapeHtml(f.btnLabel)}</span>
                             </div>
                         </div>
                     </section>`;
@@ -1948,20 +2147,20 @@
                     return `
                     <section class="extra-feature-block" id="${f.id}">
                         ${toolbar}
-                        <h2 class="sp-sec-heading editable-text" contenteditable="true" spellcheck="false" oninput="updateExtraFeatureField('${f.id}', 'heading', this.textContent)">${escapeHtml(f.heading)}</h2>
+                        <h2 class="sp-sec-heading editable-text" contenteditable="true" spellcheck="false" oninput="updateExtraFeatureField('${f.id}', 'heading', this.innerText)">${escapeHtml(f.heading)}</h2>
                         <div class="sp-info-grid">
                             <div class="sp-info-box">
                                 <div class="sp-info-icon"><i class="fas fa-envelope"></i></div>
                                 <div style="min-width:0;">
                                     <div style="font-size:0.68rem; font-weight:700; color:#64748b;">Alamat Email</div>
-                                    <div class="editable-text" contenteditable="true" spellcheck="false" style="font-size:0.79rem; font-weight:800; word-break:break-all;" oninput="updateExtraFeatureField('${f.id}', 'email', this.textContent)">${escapeHtml(f.email)}</div>
+                                    <div class="editable-text" contenteditable="true" spellcheck="false" style="font-size:0.79rem; font-weight:800; word-break:break-all;" oninput="updateExtraFeatureField('${f.id}', 'email', this.innerText)">${escapeHtml(f.email)}</div>
                                 </div>
                             </div>
                             <div class="sp-info-box">
                                 <div class="sp-info-icon"><i class="fas fa-clock"></i></div>
                                 <div style="min-width:0;">
                                     <div style="font-size:0.68rem; font-weight:700; color:#64748b;">Jam Operasional</div>
-                                    <div class="editable-text" contenteditable="true" spellcheck="false" style="font-size:0.79rem; font-weight:800;" oninput="updateExtraFeatureField('${f.id}', 'hours', this.textContent)">${escapeHtml(f.hours)}</div>
+                                    <div class="editable-text" contenteditable="true" spellcheck="false" style="font-size:0.79rem; font-weight:800;" oninput="updateExtraFeatureField('${f.id}', 'hours', this.innerText)">${escapeHtml(f.hours)}</div>
                                 </div>
                             </div>
                         </div>
@@ -1982,7 +2181,7 @@
                     return `
                     <section class="extra-feature-block" id="${f.id}">
                         ${toolbar}
-                        <h2 class="sp-sec-heading editable-text" contenteditable="true" spellcheck="false" oninput="updateExtraFeatureField('${f.id}', 'heading', this.textContent)">${escapeHtml(f.heading)}</h2>
+                        <h2 class="sp-sec-heading editable-text" contenteditable="true" spellcheck="false" oninput="updateExtraFeatureField('${f.id}', 'heading', this.innerText)">${escapeHtml(f.heading)}</h2>
                         <div class="sp-gallery-grid">${photosHtml}</div>
                         <button type="button" class="sp-add-item-inline" onclick="addGalleryPhotoSlot('${f.id}')">
                             <i class="fas fa-plus"></i> Tambah Foto Galeri
@@ -1994,9 +2193,9 @@
                     const cardsHtml = (f.cards || []).map((c, cIdx) => `
                         <div class="sp-info-box">
                             <div class="sp-info-icon"><i class="fas fa-check"></i></div>
-                            <div>
-                                <div class="editable-text" contenteditable="true" spellcheck="false" style="font-size:0.82rem; font-weight:800;" oninput="updateExtraFeatureNested('${f.id}', 'cards', ${cIdx}, 'title', this.textContent)">${escapeHtml(c.title)}</div>
-                                <div class="editable-text" contenteditable="true" spellcheck="false" style="font-size:0.73rem; color:#64748b;" oninput="updateExtraFeatureNested('${f.id}', 'cards', ${cIdx}, 'desc', this.textContent)">${escapeHtml(c.desc)}</div>
+                            <div style="min-width:0;">
+                                <div class="editable-text" contenteditable="true" spellcheck="false" style="font-size:0.82rem; font-weight:800;" oninput="updateExtraFeatureNested('${f.id}', 'cards', ${cIdx}, 'title', this.innerText)">${escapeHtml(c.title)}</div>
+                                <div class="editable-text" contenteditable="true" spellcheck="false" style="font-size:0.73rem; color:#64748b;" oninput="updateExtraFeatureNested('${f.id}', 'cards', ${cIdx}, 'desc', this.innerText)">${escapeHtml(c.desc)}</div>
                             </div>
                         </div>
                     `).join('');
@@ -2004,7 +2203,7 @@
                     return `
                     <section class="extra-feature-block" id="${f.id}">
                         ${toolbar}
-                        <h2 class="sp-sec-heading editable-text" contenteditable="true" spellcheck="false" oninput="updateExtraFeatureField('${f.id}', 'heading', this.textContent)">${escapeHtml(f.heading)}</h2>
+                        <h2 class="sp-sec-heading editable-text" contenteditable="true" spellcheck="false" oninput="updateExtraFeatureField('${f.id}', 'heading', this.innerText)">${escapeHtml(f.heading)}</h2>
                         <div class="sp-info-grid">${cardsHtml}</div>
                     </section>`;
                 }
@@ -2013,10 +2212,10 @@
                     const revHtml = (f.reviews || []).map((r, rIdx) => `
                         <div class="sp-info-box" style="flex-direction:column; gap:0.35rem;">
                             <div style="color:#f59e0b; font-size:0.72rem;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
-                            <div class="editable-text" contenteditable="true" spellcheck="false" style="font-size:0.75rem; color:#334155; font-style:italic;" oninput="updateExtraFeatureNested('${f.id}', 'reviews', ${rIdx}, 'quote', this.textContent)">"${escapeHtml(r.quote)}"</div>
+                            <div class="editable-text" contenteditable="true" spellcheck="false" style="font-size:0.75rem; color:#334155; font-style:italic;" oninput="updateExtraFeatureNested('${f.id}', 'reviews', ${rIdx}, 'quote', this.innerText)">"${escapeHtml(r.quote)}"</div>
                             <div style="font-size:0.72rem; font-weight:800; color:#0f172a;">
-                                <span class="editable-text" contenteditable="true" spellcheck="false" oninput="updateExtraFeatureNested('${f.id}', 'reviews', ${rIdx}, 'name', this.textContent)">${escapeHtml(r.name)}</span>
-                                • <span class="editable-text" contenteditable="true" spellcheck="false" style="font-weight:600; color:#64748b;" oninput="updateExtraFeatureNested('${f.id}', 'reviews', ${rIdx}, 'role', this.textContent)">${escapeHtml(r.role)}</span>
+                                <span class="editable-text" contenteditable="true" spellcheck="false" oninput="updateExtraFeatureNested('${f.id}', 'reviews', ${rIdx}, 'name', this.innerText)">${escapeHtml(r.name)}</span>
+                                • <span class="editable-text" contenteditable="true" spellcheck="false" style="font-weight:600; color:#64748b;" oninput="updateExtraFeatureNested('${f.id}', 'reviews', ${rIdx}, 'role', this.innerText)">${escapeHtml(r.role)}</span>
                             </div>
                         </div>
                     `).join('');
@@ -2024,7 +2223,7 @@
                     return `
                     <section class="extra-feature-block" id="${f.id}">
                         ${toolbar}
-                        <h2 class="sp-sec-heading editable-text" contenteditable="true" spellcheck="false" oninput="updateExtraFeatureField('${f.id}', 'heading', this.textContent)">${escapeHtml(f.heading)}</h2>
+                        <h2 class="sp-sec-heading editable-text" contenteditable="true" spellcheck="false" oninput="updateExtraFeatureField('${f.id}', 'heading', this.innerText)">${escapeHtml(f.heading)}</h2>
                         <div class="sp-info-grid">${revHtml}</div>
                     </section>`;
                 }
@@ -2045,9 +2244,6 @@
             return labels[type] || 'Fitur Tambahan';
         }
 
-        /* =========================================================
-           UNDO / REDO & LOCAL STORAGE
-        ========================================================= */
         const undoStack = [];
         let lastCommittedSnapshot = null;
         let typingSnapshotTimer = null;
@@ -2061,19 +2257,30 @@
             const hiddenIds = Array.from(document.querySelectorAll('.feature-hidden[id]'))
                 .map(el => el.id)
                 .filter(id => !['blankPageStarter', 'pvHeroSection', 'pvSectionBlock', 'kontak-preview'].includes(id));
-            const brandName = (document.getElementById('pvBrand').textContent || '').trim() || 'Website';
+            const brandName = readEditableById('pvBrand') || 'Website';
+            const activePage = getCurrentPage();
+            const mainOgImage = (document.getElementById('pvHeroImg')?.src) || (activePage && activePage.heroImg) || '';
+            const seoTitleVal = cleanEditableText(document.getElementById('seoTitle')?.value || '') || brandName;
+            const descVal = readEditableById('pvDesc', true);
+
             return {
                 activeDesignGoalFilter,
                 hasUserEditedBrand,
                 hasUserEditedSeoTitle,
                 domainName: document.getElementById('editDomainName').value,
                 domainExt: document.getElementById('editDomainExt').value,
-                seoTitle: document.getElementById('seoTitle').value,
+                seoTitle: seoTitleVal,
+                ogMeta: {
+                    title: seoTitleVal,
+                    description: descVal,
+                    image: mainOgImage,
+                    type: 'website'
+                },
                 brand: brandName,
-                navCta: document.getElementById('pvNavCta').textContent,
-                contactTitle: document.getElementById('pvContactTitle').textContent,
-                contactDesc: document.getElementById('pvContactDesc').textContent,
-                bottomWaText: document.getElementById('pvBottomWaText').textContent,
+                navCta: readEditableById('pvNavCta'),
+                contactTitle: readEditableById('pvContactTitle'),
+                contactDesc: readEditableById('pvContactDesc', true),
+                bottomWaText: readEditableById('pvBottomWaText'),
                 footerBrandLink: 'https://sitenexs.com',
                 footerText: `© 2026 ${brandName} • Dibuat dengan sitenexs.com`,
                 footerHtml: `&copy; 2026 ${escapeHtml(brandName)} • Dibuat dengan <a href="https://sitenexs.com" target="_blank" rel="noopener noreferrer">sitenexs.com</a>`,
@@ -2142,17 +2349,17 @@
 
             const navTextEl = document.getElementById('pvNavCta');
             const navIconEl = document.getElementById('pvNavCtaIcon');
-            navTextEl.textContent = btns.nav.text || 'Hubungi';
+            navTextEl.textContent = cleanEditableText(btns.nav.text) || 'Hubungi';
             applyIconForAction(navIconEl, btns.nav.actionType, 'nav');
 
             const heroTextEl = document.getElementById('pvCtaText');
             const heroIconEl = document.getElementById('pvCtaIcon');
-            heroTextEl.textContent = btns.hero.text || 'Pesan via WhatsApp';
+            heroTextEl.textContent = cleanEditableText(btns.hero.text) || 'Pesan via WhatsApp';
             applyIconForAction(heroIconEl, btns.hero.actionType, 'hero');
 
             const bottomTextEl = document.getElementById('pvBottomWaText');
             const bottomIconEl = document.getElementById('pvBottomCtaIcon');
-            bottomTextEl.textContent = btns.bottom.text || 'Chat Sekarang';
+            bottomTextEl.textContent = cleanEditableText(btns.bottom.text) || 'Chat Sekarang';
             applyIconForAction(bottomIconEl, btns.bottom.actionType, 'bottom');
         }
 
@@ -2189,10 +2396,11 @@
                 if (el) el.classList.add('feature-hidden');
             });
 
-            document.getElementById('pvBrand').textContent = state.brand || 'Kopi Nusantara';
-            document.getElementById('pvContactTitle').textContent = state.contactTitle || 'Tertarik & Ingin Bertanya?';
-            document.getElementById('pvContactDesc').textContent = state.contactDesc || 'Klik tombol di bawah untuk terhubung langsung dengan kami.';
-            updateBrandInitial(state.brand || 'Kopi Nusantara');
+            const cleanBrand = cleanEditableText(state.brand || 'Kopi Nusantara');
+            document.getElementById('pvBrand').textContent = cleanBrand;
+            document.getElementById('pvContactTitle').textContent = cleanEditableText(state.contactTitle || 'Tertarik & Ingin Bertanya?');
+            document.getElementById('pvContactDesc').textContent = cleanEditableText(state.contactDesc || 'Klik tombol di bawah untuk terhubung langsung dengan kami.', true);
+            updateBrandInitial(cleanBrand);
 
             sitePages = Array.isArray(state.sitePages) && state.sitePages.length > 0 ? state.sitePages : sitePages;
             currentPageId = sitePages.some(p => p.id === state.currentPageId) ? state.currentPageId : sitePages[0].id;
@@ -2201,11 +2409,11 @@
             setThemeColor(activePage.themeColor || '#d97706', false);
             setHeroLayout(activePage.layout || 'layout-split', false);
 
-            document.getElementById('pvTag').textContent = activePage.tag;
-            document.getElementById('pvTitle').textContent = activePage.title;
-            document.getElementById('pvDesc').textContent = activePage.desc;
+            document.getElementById('pvTag').textContent = cleanEditableText(activePage.tag);
+            document.getElementById('pvTitle').textContent = cleanEditableText(activePage.title);
+            document.getElementById('pvDesc').textContent = cleanEditableText(activePage.desc, true);
             document.getElementById('pvHeroImg').src = activePage.heroImg;
-            document.getElementById('pvSecHeading').textContent = activePage.sec;
+            document.getElementById('pvSecHeading').textContent = cleanEditableText(activePage.sec);
 
             siteItems = JSON.parse(JSON.stringify(activePage.items || []));
             renderPreviewCards();
@@ -2217,6 +2425,7 @@
             updateActivePageBadges();
             syncDomainUI(false, false);
             if (!state.seoTitle) syncSeoTitleFromWebsiteContent(true);
+            else syncOpenGraphMetaTags();
 
             const pageTpl = TEMPLATES.find(t => t.id === activePage.templateId);
             if (pageTpl) activeDesignGoalFilter = pageTpl.goal;
@@ -2275,7 +2484,7 @@
                 heroImg: freshTpl.img,
                 sec: freshTpl.sec,
                 items: JSON.parse(JSON.stringify(freshTpl.items || [])),
-                extraFeatures: [],
+                extraFeatures: createDefaultTemplateFeatures(freshTpl, initialDomain),
                 buttons: createDefaultButtonsConfig(freshTpl.cta),
                 blockOrder: [...DEFAULT_BLOCK_ORDER]
             }];
@@ -2302,15 +2511,19 @@
         };
 
         function attachEmptyHideBehavior(el) {
-            el.addEventListener('focus', () => { el.dataset.beforeEdit = el.textContent.trim(); });
+            const isMultiline = el.classList.contains('sp-desc') || el.id === 'pvContactDesc';
+            el.addEventListener('focus', () => { el.dataset.beforeEdit = cleanEditableText(el.innerText, isMultiline); });
             el.addEventListener('input', () => {
                 if (el.id === 'pvTitle' || el.id === 'pvBrand') {
                     syncSeoTitleFromWebsiteContent(false);
+                } else if (el.id === 'pvDesc') {
+                    syncOpenGraphMetaTags();
                 }
                 scheduleTextAutoSave();
             });
             el.addEventListener('blur', () => {
-                const currentText = el.textContent.trim();
+                const currentText = cleanEditableText(el.innerText, isMultiline);
+                el.textContent = currentText;
                 const prevText = el.dataset.beforeEdit || '';
                 if (currentText === '' && prevText !== '') {
                     if (el.id === 'pvCtaText') document.getElementById('pvHeroActionBtn').classList.add('feature-hidden');
@@ -2453,7 +2666,7 @@
         document.querySelectorAll('.action-type-card').forEach(card => card.addEventListener('click', () => setButtonActionType(card.dataset.action, true)));
 
         inputBtnText.addEventListener('input', () => {
-            const val = inputBtnText.value;
+            const val = cleanEditableText(inputBtnText.value);
             const btnCfg = getActiveButtonConfig();
             btnCfg.text = val;
             if (activeEditingButtonKey === 'hero') getCurrentPage().cta = val;
@@ -2469,10 +2682,11 @@
         Object.entries(BUTTON_DOM_MAP).forEach(([key, info]) => {
             const textEl = info.textEl();
             textEl.addEventListener('input', () => {
+                const cleaned = cleanEditableText(textEl.innerText);
                 const page = getCurrentPage();
-                page.buttons[key].text = textEl.textContent;
-                if (key === 'hero') page.cta = textEl.textContent;
-                if (activeEditingButtonKey === key) inputBtnText.value = textEl.textContent;
+                page.buttons[key].text = cleaned;
+                if (key === 'hero') page.cta = cleaned;
+                if (activeEditingButtonKey === key) inputBtnText.value = cleaned;
                 scheduleTextAutoSave();
             });
         });
@@ -2577,7 +2791,8 @@
                 syncSeoTitleFromWebsiteContent(false);
             }
 
-            if (desktopTabTitle) desktopTabTitle.textContent = document.getElementById('seoTitle').value || document.getElementById('pvBrand').textContent;
+            if (desktopTabTitle) desktopTabTitle.textContent = document.getElementById('seoTitle').value || readEditableById('pvBrand');
+            syncOpenGraphMetaTags();
             if (shouldSave) scheduleTextAutoSave();
         }
 
@@ -2587,12 +2802,10 @@
         document.getElementById('seoTitle').addEventListener('input', () => {
             hasUserEditedSeoTitle = true;
             if (desktopTabTitle) desktopTabTitle.textContent = document.getElementById('seoTitle').value;
+            syncOpenGraphMetaTags();
             scheduleTextAutoSave();
         });
 
-        /* =========================================================
-           RESPONSIVE MOCKUP SCALER (HP & DESKTOP SEMUA PERANGKAT)
-        ========================================================= */
         const phoneMockup = document.getElementById('phoneMockup');
         const phoneStageScaler = document.getElementById('phoneStageScaler');
 
@@ -2702,7 +2915,7 @@
 
             if (page.id === 'home') {
                 const customBrand = useCustomDomainBrand && paramDomain ? formatDomainToBrand(paramDomain) : '';
-                const finalBrand = customBrand || (hasUserEditedBrand ? document.getElementById('pvBrand').textContent : tpl.brand);
+                const finalBrand = customBrand || (hasUserEditedBrand ? readEditableById('pvBrand') : tpl.brand);
                 document.getElementById('pvBrand').textContent = finalBrand;
                 updateBrandInitial(finalBrand);
             }
@@ -2719,7 +2932,11 @@
             setThemeColor(tpl.color, false);
 
             siteItems = JSON.parse(JSON.stringify(tpl.items || []));
+            const activeDomainSlug = (document.getElementById('editDomainName').value || initialDomain).trim();
+            page.extraFeatures = createDefaultTemplateFeatures(tpl, activeDomainSlug);
+
             renderPreviewCards();
+            renderExtraFeatures();
             saveCurrentDOMToPageState();
             syncSeoTitleFromWebsiteContent(false);
             triggerPageSwitchAnimation();
@@ -2771,7 +2988,7 @@
         themeColorCards.forEach(card => card.addEventListener('click', () => setThemeColor(card.dataset.color, true)));
 
         function updateBrandInitial(text) {
-            const trimmed = (text || '').trim();
+            const trimmed = cleanEditableText(text);
             document.getElementById('pvLogoInitial').textContent = trimmed ? trimmed.charAt(0).toUpperCase() : 'S';
             document.getElementById('pvFooterBrand').textContent = trimmed || 'Website';
         }
@@ -2779,7 +2996,7 @@
         const pvBrandEl = document.getElementById('pvBrand');
         pvBrandEl.addEventListener('input', () => {
             hasUserEditedBrand = true;
-            updateBrandInitial(pvBrandEl.textContent);
+            updateBrandInitial(pvBrandEl.innerText);
             syncSeoTitleFromWebsiteContent(false);
         });
 
@@ -2796,9 +3013,6 @@
             });
         });
 
-        /* =========================================================
-           IMAGE CROPPER SESUAI TAMPILAN DI WEB (AUTO RATIO & MASK)
-        ========================================================= */
         const imageAdjustModal = document.getElementById('imageAdjustModal');
         const cropCanvas = document.getElementById('cropCanvas');
         const cropCtx = cropCanvas.getContext('2d');
@@ -2965,7 +3179,7 @@
         window.addEventListener('mousemove', e => moveCropDrag(e.clientX, e.clientY));
         window.addEventListener('mouseup', () => { cropState.isDragging = false; });
         cropCanvas.addEventListener('touchstart', e => { if (e.touches.length === 1) startCropDrag(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
-        cropCanvas.addEventListener('touchmove', e => { if (e.touches.length === 1 && cropState.isDragging) moveCropDrag(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
+        cropCanvas.addEventListener('touchmove', e => { if (e.touches.length === 1) moveCropDrag(e.touches[0].clientX, e.touches[0].clientY); }, { passive: true });
         cropCanvas.addEventListener('touchend', () => { cropState.isDragging = false; });
 
         document.getElementById('cancelCropBtn').addEventListener('click', () => {
@@ -3004,6 +3218,7 @@
             if (cropState.targetType === 'hero') {
                 document.getElementById('pvHeroImg').src = finalDataUrl;
                 getCurrentPage().heroImg = finalDataUrl;
+                syncOpenGraphMetaTags();
                 persistToLocalStorage(true);
             } else if (cropState.targetType === 'item' && cropState.itemIndex !== null) {
                 siteItems[cropState.itemIndex].img = finalDataUrl;
@@ -3075,22 +3290,25 @@
                         <div class="img-tap-overlay"><span class="img-tap-badge"><i class="fas fa-camera"></i> Ganti & Sesuaikan</span></div>
                     </div>
                     <div class="sp-item-body">
-                        ${item.title !== '' ? `<div class="sp-item-title editable-text" contenteditable="true" spellcheck="false" onfocus="this.dataset.prev=this.textContent" oninput="siteItems[${idx}].title = this.textContent; scheduleTextAutoSave();" onblur="handleCardFieldBlur(${idx}, 'title', this)">${escapeHtml(item.title)}</div>` : ''}
-                        ${item.price !== '' ? `<div class="sp-item-price editable-text" contenteditable="true" spellcheck="false" onfocus="this.dataset.prev=this.textContent" oninput="siteItems[${idx}].price = this.textContent; scheduleTextAutoSave();" onblur="handleCardFieldBlur(${idx}, 'price', this)">${escapeHtml(item.price)}</div>` : ''}
-                        ${item.desc !== '' ? `<p class="sp-item-desc editable-text" contenteditable="true" spellcheck="false" onfocus="this.dataset.prev=this.textContent" oninput="siteItems[${idx}].desc = this.textContent; scheduleTextAutoSave();" onblur="handleCardFieldBlur(${idx}, 'desc', this)">${escapeHtml(item.desc)}</p>` : ''}
+                        ${item.title !== '' ? `<div class="sp-item-title editable-text" contenteditable="true" spellcheck="false" onfocus="this.dataset.prev=this.innerText" oninput="siteItems[${idx}].title = cleanEditableText(this.innerText); scheduleTextAutoSave();" onblur="handleCardFieldBlur(${idx}, 'title', this)">${escapeHtml(item.title)}</div>` : ''}
+                        ${item.price !== '' ? `<div class="sp-item-price editable-text" contenteditable="true" spellcheck="false" onfocus="this.dataset.prev=this.innerText" oninput="siteItems[${idx}].price = cleanEditableText(this.innerText); scheduleTextAutoSave();" onblur="handleCardFieldBlur(${idx}, 'price', this)">${escapeHtml(item.price)}</div>` : ''}
+                        ${item.desc !== '' ? `<p class="sp-item-desc editable-text" contenteditable="true" spellcheck="false" onfocus="this.dataset.prev=this.innerText" oninput="siteItems[${idx}].desc = cleanEditableText(this.innerText, true); scheduleTextAutoSave();" onblur="handleCardFieldBlur(${idx}, 'desc', this)">${escapeHtml(item.desc)}</p>` : ''}
                     </div>
                 </div>
             `).join('');
         }
 
         window.handleCardFieldBlur = function (idx, field, el) {
-            const val = el.textContent.trim();
-            const prev = (el.dataset.prev || '').trim();
+            const isMultiline = field === 'desc';
+            const val = cleanEditableText(el.innerText, isMultiline);
+            el.textContent = val;
+            const prev = cleanEditableText(el.dataset.prev || '', isMultiline);
             if (val === '' && prev !== '') {
                 siteItems[idx][field] = '';
                 renderPreviewCards();
                 persistToLocalStorage(true);
             } else {
+                siteItems[idx][field] = val;
                 persistToLocalStorage(true);
             }
         };
@@ -3130,15 +3348,23 @@
         }
 
         /* =========================================================
-           PRATINJAU BROWSER ASLI 100% SAMA DENGAN MOCKUP
+           PRATINJAU BROWSER ASLI DIPERBAIKI AGAR TIDAK KELEBARAN & RAPI
         ========================================================= */
         window.openRealBrowserPreview = function () {
             saveCurrentDOMToPageState();
-            const brandName = document.getElementById('pvBrand').textContent.trim() || 'Website';
+            const activePage = getCurrentPage();
+            const isDesktopPreview = phoneMockup.classList.contains('desktop-mode');
+            const brandName = readEditableById('pvBrand') || 'Website';
             const brandInitial = brandName.charAt(0).toUpperCase();
-            const seoTitle = document.getElementById('seoTitle').value.trim() || `${brandName}`;
-            const contactTitle = document.getElementById('pvContactTitle').textContent;
-            const contactDesc = document.getElementById('pvContactDesc').textContent;
+            const seoTitle = cleanEditableText(document.getElementById('seoTitle').value) || brandName;
+            const ogDescText = cleanEditableText((activePage && activePage.desc) || readEditableById('pvDesc', true) || seoTitle, true);
+            const ogMainImage = (activePage && activePage.heroImg) || document.getElementById('pvHeroImg').src;
+            const cleanDomain = (document.getElementById('editDomainName').value || 'websiteanda').toLowerCase().replace(/[^a-z0-9-]/g, '') || 'websiteanda';
+            const ext = document.getElementById('editDomainExt').value || '.sitenexs.site';
+            const canonicalUrl = `https://${cleanDomain}${ext}`;
+
+            const contactTitle = readEditableById('pvContactTitle');
+            const contactDesc = readEditableById('pvContactDesc', true);
 
             const isNavHidden = document.getElementById('blockNav').classList.contains('feature-hidden');
             const isNavBtnHidden = document.getElementById('pvNavActionBtn').classList.contains('feature-hidden');
@@ -3149,6 +3375,9 @@
             const pagesHtml = sitePages.map(p => {
                 const theme = p.themeColor || '#d97706';
                 const btns = p.buttons || createDefaultButtonsConfig(p.cta);
+                const navText = cleanEditableText(btns.nav.text);
+                const heroText = cleanEditableText(btns.hero.text);
+                const bottomText = cleanEditableText(btns.bottom.text);
                 const navHref = resolveButtonHref(btns.nav);
                 const heroHref = resolveButtonHref(btns.hero);
                 const bottomHref = resolveButtonHref(btns.bottom);
@@ -3158,65 +3387,70 @@
 
                 const cardsHtml = (p.items || []).map(item => `
                     <div class="sp-item-card">
-                        ${item.img ? `<img class="sp-item-img" src="${item.img}" alt="${escapeHtml(item.title)}">` : ''}
+                        ${item.img ? `<div class="sp-item-img-wrap"><img class="sp-item-img" src="${item.img}" alt="${escapeHtml(cleanEditableText(item.title))}"></div>` : ''}
                         <div class="sp-item-body">
-                            ${item.title ? `<div class="sp-item-title">${escapeHtml(item.title)}</div>` : ''}
-                            ${item.price ? `<div class="sp-item-price" style="color:${theme};">${escapeHtml(item.price)}</div>` : ''}
-                            ${item.desc ? `<p class="sp-item-desc">${escapeHtml(item.desc)}</p>` : ''}
+                            ${item.title ? `<div class="sp-item-title">${escapeHtml(cleanEditableText(item.title))}</div>` : ''}
+                            ${item.price ? `<div class="sp-item-price" style="color:${theme};">${escapeHtml(cleanEditableText(item.price))}</div>` : ''}
+                            ${item.desc ? `<p class="sp-item-desc">${escapeHtml(cleanEditableText(item.desc, true))}</p>` : ''}
                         </div>
                     </div>
                 `).join('');
 
                 const extraFeaturesHtml = (p.extraFeatures || []).map(f => {
                     if (f.type === 'location') {
+                        const addr = cleanEditableText(f.address);
+                        const hrs = cleanEditableText(f.hours);
                         return `
-                        <section class="sp-section">
-                            <h2 class="sp-sec-heading">${escapeHtml(f.heading)}</h2>
-                            <div class="sp-info-box" style="margin-bottom:0.75rem;">
+                        <section class="extra-feature-block">
+                            <h2 class="sp-sec-heading">${escapeHtml(cleanEditableText(f.heading))}</h2>
+                            <div class="sp-info-box" style="margin-bottom:0.55rem;">
                                 <div class="sp-info-icon" style="background:${theme};"><i class="fas fa-map-marker-alt"></i></div>
-                                <div>
-                                    <div style="font-weight:800; font-size:0.9rem;">${escapeHtml(f.address)}</div>
-                                    <div style="font-size:0.8rem; color:#64748b;">${escapeHtml(f.hours)}</div>
+                                <div style="flex:1; min-width:0;">
+                                    <div style="font-size:0.8rem; font-weight:800; overflow-wrap:anywhere;">${escapeHtml(addr)}</div>
+                                    <div style="font-size:0.71rem; color:#64748b; overflow-wrap:anywhere;">${escapeHtml(hrs)}</div>
                                 </div>
+                                <a href="https://maps.google.com/?q=${encodeURIComponent(f.mapQuery || addr)}" target="_blank" rel="noopener" class="sp-cta-small" style="background:${theme};"><i class="fas fa-directions"></i> Rute</a>
                             </div>
                             <div class="sp-map-frame">
-                                <iframe loading="lazy" src="${buildMapEmbedSrc(f.mapQuery || f.address)}"></iframe>
+                                <iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="${buildMapEmbedSrc(f.mapQuery || addr)}"></iframe>
                             </div>
                         </section>`;
                     }
                     if (f.type === 'form') {
                         const cleanTarget = (f.waTarget || '6281234567890').replace(/[^0-9]/g, '');
                         return `
-                        <section class="sp-section">
-                            <h2 class="sp-sec-heading">${escapeHtml(f.heading)}</h2>
-                            <p style="text-align:center; font-size:0.84rem; color:#64748b; margin-bottom:0.9rem;">${escapeHtml(f.subtitle)}</p>
+                        <section class="extra-feature-block">
+                            <h2 class="sp-sec-heading">${escapeHtml(cleanEditableText(f.heading))}</h2>
+                            <p style="text-align:center; font-size:0.74rem; color:#64748b; margin-bottom:0.75rem; overflow-wrap:anywhere;">${escapeHtml(cleanEditableText(f.subtitle, true))}</p>
                             <form class="sp-form-card" onsubmit="sendFormToWa(event, '${cleanTarget}')">
                                 <input type="text" name="nama" class="sp-form-input" placeholder="Nama Lengkap Anda" required>
                                 <input type="text" name="kontak" class="sp-form-input" placeholder="Nomor WhatsApp / Email" required>
-                                <textarea name="pesan" class="sp-form-input" rows="3" placeholder="Tulis pesan atau detail pesanan..." required></textarea>
-                                <button type="submit" class="sp-hero-btn" style="background:${theme}; border:none; width:100%;">
-                                    <i class="fab fa-whatsapp"></i> ${escapeHtml(f.btnLabel)}
+                                <textarea name="pesan" class="sp-form-input" rows="2" placeholder="Tulis pesan atau detail pesanan..." required></textarea>
+                                <button type="submit" class="sp-cta-small" style="background:${theme}; justify-content:center; padding:0.55rem; width:100%;">
+                                    <i class="fab fa-whatsapp"></i> ${escapeHtml(cleanEditableText(f.btnLabel))}
                                 </button>
                             </form>
                         </section>`;
                     }
                     if (f.type === 'email_contact') {
+                        const emailVal = cleanEditableText(f.email);
+                        const hoursVal = cleanEditableText(f.hours);
                         return `
-                        <section class="sp-section">
-                            <h2 class="sp-sec-heading">${escapeHtml(f.heading)}</h2>
+                        <section class="extra-feature-block">
+                            <h2 class="sp-sec-heading">${escapeHtml(cleanEditableText(f.heading))}</h2>
                             <div class="sp-info-grid">
-                                <a href="mailto:${escapeHtml(f.email)}" class="sp-info-box" style="text-decoration:none; color:inherit;">
+                                <a href="mailto:${escapeHtml(emailVal)}" class="sp-info-box" style="text-decoration:none; color:inherit;">
                                     <div class="sp-info-icon" style="background:${theme};"><i class="fas fa-envelope"></i></div>
-                                    <div>
-                                        <div style="font-size:0.75rem; font-weight:700; color:#64748b;">Alamat Email</div>
-                                        <div style="font-size:0.88rem; font-weight:800;">${escapeHtml(f.email)}</div>
+                                    <div style="min-width:0;">
+                                        <div style="font-size:0.68rem; font-weight:700; color:#64748b;">Alamat Email</div>
+                                        <div style="font-size:0.79rem; font-weight:800; overflow-wrap:anywhere;">${escapeHtml(emailVal)}</div>
                                     </div>
                                 </a>
                                 <div class="sp-info-box">
                                     <div class="sp-info-icon" style="background:${theme};"><i class="fas fa-clock"></i></div>
-                                    <div>
-                                        <div style="font-size:0.75rem; font-weight:700; color:#64748b;">Jam Operasional</div>
-                                        <div style="font-size:0.88rem; font-weight:800;">${escapeHtml(f.hours)}</div>
+                                    <div style="min-width:0;">
+                                        <div style="font-size:0.68rem; font-weight:700; color:#64748b;">Jam Operasional</div>
+                                        <div style="font-size:0.79rem; font-weight:800; overflow-wrap:anywhere;">${escapeHtml(hoursVal)}</div>
                                     </div>
                                 </div>
                             </div>
@@ -3224,8 +3458,8 @@
                     }
                     if (f.type === 'gallery') {
                         return `
-                        <section class="sp-section">
-                            <h2 class="sp-sec-heading">${escapeHtml(f.heading)}</h2>
+                        <section class="extra-feature-block">
+                            <h2 class="sp-sec-heading">${escapeHtml(cleanEditableText(f.heading))}</h2>
                             <div class="sp-gallery-grid">
                                 ${(f.photos || []).map(url => `<div class="sp-gallery-item"><img src="${url}" alt="Galeri"></div>`).join('')}
                             </div>
@@ -3233,15 +3467,15 @@
                     }
                     if (f.type === 'highlights') {
                         return `
-                        <section class="sp-section">
-                            <h2 class="sp-sec-heading">${escapeHtml(f.heading)}</h2>
+                        <section class="extra-feature-block">
+                            <h2 class="sp-sec-heading">${escapeHtml(cleanEditableText(f.heading))}</h2>
                             <div class="sp-info-grid">
                                 ${(f.cards || []).map(c => `
                                     <div class="sp-info-box">
                                         <div class="sp-info-icon" style="background:${theme};"><i class="fas fa-check"></i></div>
-                                        <div>
-                                            <div style="font-weight:800; font-size:0.9rem;">${escapeHtml(c.title)}</div>
-                                            <div style="font-size:0.8rem; color:#64748b;">${escapeHtml(c.desc)}</div>
+                                        <div style="min-width:0;">
+                                            <div style="font-size:0.82rem; font-weight:800; overflow-wrap:anywhere;">${escapeHtml(cleanEditableText(c.title))}</div>
+                                            <div style="font-size:0.73rem; color:#64748b; overflow-wrap:anywhere;">${escapeHtml(cleanEditableText(c.desc, true))}</div>
                                         </div>
                                     </div>
                                 `).join('')}
@@ -3250,14 +3484,14 @@
                     }
                     if (f.type === 'testimonial') {
                         return `
-                        <section class="sp-section">
-                            <h2 class="sp-sec-heading">${escapeHtml(f.heading)}</h2>
+                        <section class="extra-feature-block">
+                            <h2 class="sp-sec-heading">${escapeHtml(cleanEditableText(f.heading))}</h2>
                             <div class="sp-info-grid">
                                 ${(f.reviews || []).map(r => `
-                                    <div class="sp-info-box" style="flex-direction:column; gap:0.4rem;">
-                                        <div style="color:#f59e0b; font-size:0.78rem;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
-                                        <div style="font-size:0.84rem; color:#334155; font-style:italic;">"${escapeHtml(r.quote)}"</div>
-                                        <div style="font-size:0.8rem; font-weight:800;">${escapeHtml(r.name)} <span style="font-weight:600; color:#64748b;">• ${escapeHtml(r.role)}</span></div>
+                                    <div class="sp-info-box" style="flex-direction:column; gap:0.35rem;">
+                                        <div style="color:#f59e0b; font-size:0.72rem;"><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i><i class="fas fa-star"></i></div>
+                                        <div style="font-size:0.75rem; color:#334155; font-style:italic; overflow-wrap:anywhere;">"${escapeHtml(cleanEditableText(r.quote, true))}"</div>
+                                        <div style="font-size:0.72rem; font-weight:800; color:#0f172a; overflow-wrap:anywhere;">${escapeHtml(cleanEditableText(r.name))} • <span style="font-weight:600; color:#64748b;">${escapeHtml(cleanEditableText(r.role))}</span></div>
                                     </div>
                                 `).join('')}
                             </div>
@@ -3266,47 +3500,89 @@
                     return '';
                 }).join('');
 
+                const tagText = cleanEditableText(p.tag);
+                const titleText = cleanEditableText(p.title);
+                const descText = cleanEditableText(p.desc, true);
+                const secText = cleanEditableText(p.sec);
+
                 return `
-                <div class="pv-page" id="page-${p.id}" style="display:${p.id === currentPageId ? 'flex' : 'none'}; flex-direction:column; min-height:100dvh; --site-theme:${theme};">
+                <div class="pv-page site-preview-canvas" id="page-${p.id}" style="display:${p.id === currentPageId ? 'flex' : 'none'}; --site-theme:${theme};">
                     ${!isNavHidden ? `
                     <nav class="sp-nav">
                         <div class="sp-brand-wrap">
                             <div class="sp-logo-dot" style="background:${theme};">${escapeHtml(brandInitial)}</div>
                             <div class="sp-brand">${escapeHtml(brandName)}</div>
                         </div>
-                        ${!isNavBtnHidden && btns.nav.text ? `<a class="sp-cta-small" style="background:${theme};" href="${escapeHtml(navHref)}" ${navTargetAttr}>${escapeHtml(btns.nav.text)}</a>` : ''}
+                        ${!isNavBtnHidden && navText ? `<a class="sp-cta-small" style="background:${theme};" href="${escapeHtml(navHref)}" ${navTargetAttr}>${escapeHtml(navText)}</a>` : ''}
                     </nav>` : ''}
 
-                    <div class="container-wrap">
-                        <section class="sp-hero ${escapeHtml(p.layout || 'layout-split')}">
-                            <div class="sp-hero-text-box">
-                                ${p.tag ? `<span class="sp-tag" style="color:${p.layout === 'layout-banner' ? '#fff' : theme};">${escapeHtml(p.tag)}</span>` : ''}
-                                <h1 class="sp-title">${escapeHtml(p.title || '')}</h1>
-                                <p class="sp-desc">${escapeHtml(p.desc || '')}</p>
-                                ${!isHeroBtnHidden && btns.hero.text ? `<a class="sp-hero-btn" style="background:${theme};" href="${escapeHtml(heroHref)}" ${heroTargetAttr}>${btns.hero.actionType === 'wa' ? '<i class="fab fa-whatsapp"></i>' : (btns.hero.actionType === 'url' ? '<i class="fas fa-link"></i>' : '')} ${escapeHtml(btns.hero.text)}</a>` : ''}
-                            </div>
-                            ${p.heroImg && p.layout !== 'layout-minimal' ? `<div class="hero-media-box"><img class="sp-hero-img" src="${p.heroImg}" alt="${escapeHtml(p.title)}"></div>` : ''}
-                        </section>
+                    <section class="sp-hero ${escapeHtml(p.layout || 'layout-split')}">
+                        <div class="sp-hero-text-box">
+                            ${tagText ? `<span class="sp-tag" style="color:${p.layout === 'layout-banner' ? '#fff' : theme};">${escapeHtml(tagText)}</span>` : ''}
+                            <h1 class="sp-title">${escapeHtml(titleText)}</h1>
+                            <p class="sp-desc">${escapeHtml(descText)}</p>
+                            ${!isHeroBtnHidden && heroText ? `<a class="sp-hero-btn" style="background:${theme};" href="${escapeHtml(heroHref)}" ${heroTargetAttr}>${btns.hero.actionType === 'wa' ? '<i class="fab fa-whatsapp"></i>' : (btns.hero.actionType === 'url' ? '<i class="fas fa-link"></i>' : '')} <span>${escapeHtml(heroText)}</span></a>` : ''}
+                        </div>
+                        ${p.heroImg && p.layout !== 'layout-minimal' ? `<div class="hero-media-box"><img class="sp-hero-img" src="${p.heroImg}" alt="${escapeHtml(titleText)}"></div>` : ''}
+                    </section>
 
-                        ${(p.sec || (p.items && p.items.length)) ? `
-                        <section class="sp-section">
-                            <h2 class="sp-sec-heading">${escapeHtml(p.sec || '')}</h2>
-                            <div class="sp-cards">${cardsHtml}</div>
-                        </section>` : ''}
+                    ${(secText || (p.items && p.items.length)) ? `
+                    <section class="sp-section">
+                        <h2 class="sp-sec-heading">${escapeHtml(secText)}</h2>
+                        <div class="sp-cards">${cardsHtml}</div>
+                    </section>` : ''}
 
-                        ${extraFeaturesHtml}
+                    ${extraFeaturesHtml}
 
-                        ${!isContactHidden ? `
-                        <section id="kontak" class="sp-contact-strip">
-                            <div style="font-size:1.05rem; font-weight:800; margin-bottom:0.25rem;">${escapeHtml(contactTitle)}</div>
-                            <div style="font-size:0.86rem; color:#64748b; margin-bottom:0.85rem;">${escapeHtml(contactDesc)}</div>
-                            ${!isBottomBtnHidden && btns.bottom.text ? `<a class="sp-cta-small" style="background:${theme}; padding:0.55rem 1.1rem; font-size:0.82rem;" href="${escapeHtml(bottomHref)}" ${bottomTargetAttr}>${btns.bottom.actionType === 'wa' ? '<i class="fab fa-whatsapp"></i>' : ''} ${escapeHtml(btns.bottom.text)}</a>` : ''}
-                        </section>` : ''}
-                    </div>
+                    ${!isContactHidden ? `
+                    <section id="kontak" class="sp-contact-strip">
+                        <div style="font-size:0.82rem; font-weight:800; margin-bottom:0.2rem; overflow-wrap:anywhere;">${escapeHtml(contactTitle)}</div>
+                        <div style="font-size:0.72rem; color:#64748b; margin-bottom:0.55rem; overflow-wrap:anywhere;">${escapeHtml(contactDesc)}</div>
+                        ${!isBottomBtnHidden && bottomText ? `<a class="sp-cta-small" style="background:${theme};" href="${escapeHtml(bottomHref)}" ${bottomTargetAttr}>${btns.bottom.actionType === 'wa' ? '<i class="fab fa-whatsapp"></i>' : ''} <span>${escapeHtml(bottomText)}</span></a>` : ''}
+                    </section>` : ''}
 
                     <footer class="sp-footer">&copy; 2026 ${escapeHtml(brandName)} • Dibuat dengan <a href="https://sitenexs.com" target="_blank" rel="noopener noreferrer">sitenexs.com</a></footer>
                 </div>`;
             }).join('');
+
+            const desktopResponsiveCss = isDesktopPreview ? `
+                @media (min-width: 768px) {
+                    .sp-nav { padding: 0.9rem 2rem; }
+                    .sp-brand { font-size: 1rem; }
+                    .sp-hero { padding: 2.35rem 2rem; }
+                    .sp-hero.layout-split { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 2rem; align-items: center; }
+                    .sp-hero.layout-center .hero-media-box { width: 132px; height: 132px; }
+                    .sp-hero.layout-banner .sp-hero-img { height: 270px; }
+                    .sp-hero.layout-banner .sp-hero-text-box { padding: 1.5rem 2rem 2rem 2rem; margin-top: -4rem; }
+                    .sp-hero.layout-square .hero-media-box { width: 144px; height: 144px; }
+                    .sp-hero.layout-side-left { gap: 2rem; }
+                    .sp-hero.layout-side-left .hero-media-box { width: 290px; height: 260px; }
+                    .sp-hero.layout-oval .hero-media-box { width: 122px; height: 162px; }
+                    .sp-hero.layout-cover-avatar { padding-top: 4.5rem; }
+                    .sp-hero.layout-cover-avatar::before { height: 110px; }
+                    .sp-hero.layout-cover-avatar .hero-media-box { width: 124px; height: 124px; }
+                    .sp-hero.layout-glass-card { margin: 1.5rem 2rem; padding: 2.2rem; }
+                    .sp-hero.layout-glass-card .hero-media-box { width: 124px; height: 124px; }
+                    .sp-hero.layout-accent-border { margin: 1.5rem 2rem; padding: 2rem; display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr); gap: 1.8rem; align-items: center; }
+                    .sp-hero.layout-accent-border .hero-media-box { height: 230px; }
+                    .sp-hero.layout-side-right { gap: 2rem; }
+                    .sp-hero.layout-side-right .hero-media-box { width: 290px; height: 260px; }
+                    .sp-hero.layout-polaroid .hero-media-box { width: 195px; height: 195px; }
+                    .sp-title { font-size: 2rem; }
+                    .sp-desc { font-size: 0.92rem; }
+                    .sp-hero-img { height: 260px; }
+                    .sp-section { padding: 2.15rem 2rem; }
+                    .sp-sec-heading { font-size: 1.2rem; }
+                    .sp-cards { grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1.1rem; }
+                    .sp-item-img { height: 155px; }
+                    .extra-feature-block { padding: 1.9rem 2rem; }
+                    .sp-map-frame { height: 240px; }
+                    .sp-gallery-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 0.85rem; }
+                    .sp-gallery-item img { height: 155px; }
+                    .sp-info-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem; }
+                    .sp-contact-strip { margin: 1.25rem 2rem 1.8rem 2rem; padding: 1.65rem; }
+                }
+            ` : '';
 
             const htmlOutput = `<!DOCTYPE html>
 <html lang="id">
@@ -3314,96 +3590,195 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>${escapeHtml(seoTitle)}</title>
+    <meta name="description" content="${escapeHtml(ogDescText)}">
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="${escapeHtml(seoTitle)}">
+    <meta property="og:description" content="${escapeHtml(ogDescText)}">
+    <meta property="og:image" content="${escapeHtml(ogMainImage)}">
+    <meta property="og:url" content="${escapeHtml(canonicalUrl)}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="${escapeHtml(seoTitle)}">
+    <meta name="twitter:description" content="${escapeHtml(ogDescText)}">
+    <meta name="twitter:image" content="${escapeHtml(ogMainImage)}">
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        * { box-sizing: border-box; margin: 0; padding: 0; }
-        body { font-family:'Plus Jakarta Sans',sans-serif; color:#0f172a; background:#ffffff; line-height:1.5; }
-        .container-wrap { width:100%; max-width:1020px; margin:0 auto; flex:1; }
-        .sp-nav { display:flex; align-items:center; justify-content:space-between; padding:0.9rem 1.5rem; border-bottom:1px solid #f1f5f9; position:sticky; top:0; background:rgba(255,255,255,0.96); backdrop-filter:blur(8px); z-index:20; }
-        .sp-brand-wrap { display:flex; align-items:center; gap:0.55rem; }
-        .sp-logo-dot { width:30px; height:30px; border-radius:8px; color:#fff; font-weight:800; display:flex; align-items:center; justify-content:center; font-size:0.85rem; }
-        .sp-brand { font-weight:800; font-size:1.02rem; }
-        .sp-cta-small { display:inline-flex; align-items:center; justify-content:center; gap:0.4rem; color:#ffffff; text-decoration:none; padding:0.48rem 0.95rem; border-radius:8px; font-weight:700; font-size:0.8rem; }
-        .sp-hero-btn { display:inline-flex; align-items:center; justify-content:center; gap:0.5rem; color:#ffffff; text-decoration:none; padding:0.68rem 1.25rem; border-radius:10px; font-weight:700; font-size:0.9rem; cursor:pointer; }
-
-        /* 12 MODEL PROFIL IDENTIK DENGAN MOCKUP */
-        .sp-hero { padding:2.2rem 1.5rem; background:linear-gradient(180deg, #f8fafc 0%, #ffffff 100%); display:flex; flex-direction:column; gap:1.4rem; position:relative; }
-        @media (min-width: 720px) {
-            .sp-hero.layout-split { display:grid; grid-template-columns:1.1fr 0.9fr; gap:2.2rem; align-items:center; }
-            .sp-hero.layout-side-left { flex-direction:row; align-items:center; gap:2.2rem; }
-            .sp-hero.layout-side-left .hero-media-box { order:-1; width:300px; height:270px; flex-shrink:0; }
-            .sp-hero.layout-side-right { flex-direction:row; align-items:center; gap:2.2rem; }
-            .sp-hero.layout-side-right .hero-media-box { width:300px; height:270px; flex-shrink:0; }
-            .sp-hero.layout-accent-border { display:grid; grid-template-columns:1.1fr 0.9fr; gap:2rem; align-items:center; }
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        html, body {
+            width: 100%;
+            max-width: 100vw;
+            overflow-x: hidden;
         }
-        .sp-hero.layout-center { text-align:center; align-items:center; }
-        .sp-hero.layout-center .hero-media-box { width:136px; height:136px; border-radius:50%; overflow:hidden; border:4px solid #fff; box-shadow:0 8px 22px rgba(15,23,42,0.14); order:-1; }
-        .sp-hero.layout-center .sp-hero-img { height:100%; border-radius:50%; }
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: #0f172a;
+            background: ${isDesktopPreview ? '#ffffff' : '#e2e8f0'};
+            line-height: 1.5;
+            min-height: 100dvh;
+            display: flex;
+            justify-content: center;
+        }
+        .site-preview-canvas {
+            --site-theme: #d97706;
+            color: #0f172a;
+            background: #ffffff;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            min-height: 100dvh;
+            width: 100%;
+            max-width: ${isDesktopPreview ? '1040px' : '430px'};
+            box-shadow: ${isDesktopPreview ? 'none' : '0 0 36px rgba(15, 23, 42, 0.14)'};
+            overflow-x: hidden;
+        }
 
-        .sp-hero.layout-banner { padding:0; background:#0f172a; color:#fff; border-radius:0 0 18px 18px; overflow:hidden; }
-        .sp-hero.layout-banner .hero-media-box { width:100%; order:-1; }
-        .sp-hero.layout-banner .sp-hero-img { height:280px; opacity:0.5; border-radius:0; }
-        .sp-hero.layout-banner .sp-hero-text-box { padding:1.5rem 1.75rem 2rem 1.75rem; margin-top:-4.2rem; position:relative; z-index:2; }
-        .sp-hero.layout-banner .sp-title { color:#fff; }
-        .sp-hero.layout-banner .sp-desc { color:#e2e8f0; }
+        .sp-nav {
+            padding: 0.72rem 0.95rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #f1f5f9;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            gap: 0.5rem;
+            width: 100%;
+        }
+        .sp-brand-wrap { display: flex; align-items: center; gap: 0.45rem; min-width: 0; flex: 1; }
+        .sp-logo-dot {
+            width: 26px; height: 26px; border-radius: 7px; background: var(--site-theme);
+            color: #ffffff; font-weight: 800; font-size: 0.76rem; display: flex;
+            align-items: center; justify-content: center; flex-shrink: 0;
+        }
+        .sp-brand { font-weight: 800; font-size: 0.88rem; color: #0f172a; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+        .sp-cta-small {
+            background: var(--site-theme); color: #ffffff; padding: 0.35rem 0.68rem;
+            border-radius: 7px; font-size: 0.7rem; font-weight: 700; white-space: nowrap;
+            flex-shrink: 0; text-decoration: none; display: inline-flex; align-items: center;
+            gap: 0.3rem; cursor: pointer; border: none; font-family: inherit; max-width: 100%;
+        }
+        .sp-hero-btn {
+            display: inline-flex; align-items: center; justify-content: center; gap: 0.45rem;
+            background: var(--site-theme); color: #ffffff; padding: 0.52rem 0.95rem;
+            border-radius: 9px; font-size: 0.77rem; font-weight: 700; text-decoration: none;
+            cursor: pointer; max-width: 100%;
+        }
+        .sp-hero-btn span { overflow-wrap: anywhere; }
 
-        .sp-hero.layout-square { text-align:center; align-items:center; }
-        .sp-hero.layout-square .hero-media-box { width:146px; height:146px; border-radius:24px; border:3px solid var(--site-theme); overflow:hidden; order:-1; }
-        .sp-hero.layout-square .sp-hero-img { height:100%; border-radius:20px; }
+        .sp-hero { padding: 1.4rem 0.95rem 1.15rem 0.95rem; background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%); display: flex; flex-direction: column; gap: 0.9rem; position: relative; width: 100%; }
+        .sp-hero-text-box { min-width: 0; max-width: 100%; }
+        .hero-media-box { position: relative; overflow: hidden; border-radius: 12px; max-width: 100%; }
+        .sp-hero-img { width: 100%; height: 155px; object-fit: cover; display: block; }
 
-        .sp-hero.layout-minimal { text-align:center; align-items:center; padding:2.5rem 1.5rem; }
+        .sp-hero.layout-center { text-align: center; align-items: center; }
+        .sp-hero.layout-center .hero-media-box { width: 96px; height: 96px; border-radius: 50%; border: 3px solid #ffffff; box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14); order: -1; }
+        .sp-hero.layout-center .sp-hero-img { height: 100%; border-radius: 50%; }
 
-        .sp-hero.layout-oval { text-align:center; align-items:center; }
-        .sp-hero.layout-oval .hero-media-box { width:126px; height:168px; border-radius:999px; border:3px solid var(--site-theme); overflow:hidden; order:-1; }
-        .sp-hero.layout-oval .sp-hero-img { height:100%; border-radius:999px; }
+        .sp-hero.layout-banner { position: relative; padding: 0; background: #0f172a; color: #ffffff; }
+        .sp-hero.layout-banner .hero-media-box { border-radius: 0; order: -1; width: 100%; }
+        .sp-hero.layout-banner .sp-hero-img { height: 185px; border-radius: 0; opacity: 0.52; }
+        .sp-hero.layout-banner .sp-hero-text-box { padding: 1.1rem 0.95rem 1.35rem 0.95rem; margin-top: -2.7rem; position: relative; z-index: 2; }
+        .sp-hero.layout-banner .sp-title { color: #ffffff; }
+        .sp-hero.layout-banner .sp-desc { color: #e2e8f0; }
 
-        .sp-hero.layout-cover-avatar { text-align:center; align-items:center; padding-top:4.5rem; }
-        .sp-hero.layout-cover-avatar::before { content:''; position:absolute; top:0; left:0; right:0; height:112px; background:linear-gradient(135deg, var(--site-theme) 0%, #0f172a 100%); z-index:0; }
-        .sp-hero.layout-cover-avatar .hero-media-box { width:126px; height:126px; border-radius:50%; border:4px solid #fff; overflow:hidden; order:-1; position:relative; z-index:1; box-shadow:0 8px 20px rgba(15,23,42,0.18); }
-        .sp-hero.layout-cover-avatar .sp-hero-img { height:100%; border-radius:50%; }
-        .sp-hero.layout-cover-avatar .sp-hero-text-box { position:relative; z-index:1; }
+        .sp-hero.layout-square { text-align: center; align-items: center; }
+        .sp-hero.layout-square .hero-media-box { width: 112px; height: 112px; border-radius: 22px; border: 3px solid var(--site-theme); order: -1; }
+        .sp-hero.layout-square .sp-hero-img { height: 100%; border-radius: 19px; }
 
-        .sp-hero.layout-glass-card { margin:1.5rem; border-radius:24px; background:linear-gradient(145deg,#f8fafc,#eff6ff); border:1.5px solid #dbeafe; box-shadow:0 12px 26px rgba(15,23,42,0.08); text-align:center; align-items:center; padding:2.2rem 1.5rem; }
-        .sp-hero.layout-glass-card .hero-media-box { width:124px; height:124px; border-radius:50%; border:3px solid var(--site-theme); overflow:hidden; order:-1; }
-        .sp-hero.layout-glass-card .sp-hero-img { height:100%; border-radius:50%; }
+        .sp-hero.layout-side-left { flex-direction: row; align-items: center; gap: 0.85rem; }
+        .sp-hero.layout-side-left .hero-media-box { order: -1; width: 105px; height: 135px; flex-shrink: 0; border-radius: 14px; }
+        .sp-hero.layout-side-left .sp-hero-img { height: 100%; }
 
-        .sp-hero.layout-accent-border { border-left:6px solid var(--site-theme); background:#f8fafc; margin:1.5rem; border-radius:0 16px 16px 0; }
+        .sp-hero.layout-minimal { text-align: center; align-items: center; padding: 1.65rem 1.15rem; }
+        .sp-hero.layout-minimal .hero-media-box { display: none; }
 
-        .sp-hero.layout-polaroid { text-align:center; align-items:center; background:#f8fafc; }
-        .sp-hero.layout-polaroid .hero-media-box { width:200px; height:200px; padding:10px 10px 28px 10px; background:#fff; border-radius:10px; box-shadow:0 12px 28px rgba(15,23,42,0.16); border:1px solid #e2e8f0; transform:rotate(-2deg); order:-1; }
-        .sp-hero.layout-polaroid .sp-hero-img { height:100%; border-radius:4px; }
+        .sp-hero.layout-oval { text-align: center; align-items: center; }
+        .sp-hero.layout-oval .hero-media-box { width: 92px; height: 124px; border-radius: 999px; border: 3px solid var(--site-theme); box-shadow: 0 10px 22px rgba(15, 23, 42, 0.14); order: -1; }
+        .sp-hero.layout-oval .sp-hero-img { height: 100%; border-radius: 999px; }
 
-        .sp-hero-img { width:100%; height:265px; object-fit:cover; border-radius:14px; display:block; }
-        .sp-tag { display:inline-block; font-size:0.74rem; font-weight:800; text-transform:uppercase; letter-spacing:0.05em; background:rgba(37,99,235,0.09); padding:0.26rem 0.72rem; border-radius:50px; margin-bottom:0.6rem; }
-        .sp-hero.layout-banner .sp-tag { background:var(--site-theme); }
-        .sp-title { font-size:clamp(1.55rem, 3.6vw, 2.25rem); font-weight:800; line-height:1.22; margin-bottom:0.6rem; }
-        .sp-desc { font-size:0.95rem; color:#475569; margin-bottom:1.2rem; line-height:1.6; }
+        .sp-hero.layout-cover-avatar { text-align: center; align-items: center; padding-top: 3.1rem; }
+        .sp-hero.layout-cover-avatar::before {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 74px;
+            background: linear-gradient(135deg, var(--site-theme) 0%, #0f172a 100%);
+            opacity: 0.92; z-index: 0;
+        }
+        .sp-hero.layout-cover-avatar .hero-media-box {
+            width: 88px; height: 88px; border-radius: 50%; border: 4px solid #ffffff;
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.18); order: -1; position: relative; z-index: 1;
+        }
+        .sp-hero.layout-cover-avatar .sp-hero-img { height: 100%; border-radius: 50%; }
+        .sp-hero.layout-cover-avatar .sp-hero-text-box { position: relative; z-index: 1; }
 
-        .sp-section { padding:2.1rem 1.5rem; border-top:1px solid #f1f5f9; }
-        .sp-sec-heading { font-size:1.25rem; font-weight:800; margin-bottom:1.15rem; text-align:center; }
-        .sp-cards { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:1.1rem; }
-        .sp-item-card { border:1px solid #e2e8f0; border-radius:12px; overflow:hidden; background:#fff; }
-        .sp-item-img { width:100%; height:165px; object-fit:cover; display:block; }
-        .sp-item-body { padding:0.9rem; }
-        .sp-item-title { font-weight:800; font-size:0.96rem; margin-bottom:0.2rem; }
-        .sp-item-price { font-weight:700; font-size:0.85rem; margin-bottom:0.35rem; }
-        .sp-item-desc { font-size:0.84rem; color:#64748b; line-height:1.45; }
+        .sp-hero.layout-glass-card {
+            margin: 0.85rem 0.75rem 0.5rem 0.75rem; width: auto; border-radius: 20px;
+            background: linear-gradient(145deg, #f8fafc 0%, #eff6ff 100%);
+            border: 1.5px solid #dbeafe; box-shadow: 0 12px 26px rgba(15, 23, 42, 0.08);
+            text-align: center; align-items: center; padding: 1.25rem 0.9rem;
+        }
+        .sp-hero.layout-glass-card .hero-media-box { width: 88px; height: 88px; border-radius: 50%; border: 3px solid var(--site-theme); order: -1; }
+        .sp-hero.layout-glass-card .sp-hero-img { height: 100%; border-radius: 50%; }
 
-        .sp-map-frame { width:100%; height:260px; border:1px solid #e2e8f0; border-radius:12px; overflow:hidden; }
-        .sp-map-frame iframe { width:100%; height:100%; border:0; display:block; }
-        .sp-form-card { max-width:560px; margin:0 auto; background:#f8fafc; border:1px solid #e2e8f0; border-radius:14px; padding:1.25rem; display:flex; flex-direction:column; gap:0.75rem; }
-        .sp-form-input { width:100%; padding:0.65rem 0.85rem; border:1px solid #cbd5e1; border-radius:9px; font-family:inherit; font-size:0.88rem; }
-        .sp-gallery-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); gap:0.9rem; }
-        .sp-gallery-item { border-radius:12px; overflow:hidden; border:1px solid #e2e8f0; }
-        .sp-gallery-item img { width:100%; height:180px; object-fit:cover; display:block; }
-        .sp-info-grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); gap:0.95rem; }
-        .sp-info-box { background:#f8fafc; border:1px solid #e2e8f0; border-radius:12px; padding:0.95rem; display:flex; align-items:flex-start; gap:0.75rem; }
-        .sp-info-icon { width:36px; height:36px; border-radius:9px; color:#fff; display:flex; align-items:center; justify-content:center; flex-shrink:0; }
+        .sp-hero.layout-accent-border {
+            border-left: 5px solid var(--site-theme);
+            background: #f8fafc;
+            margin: 0.75rem 0.75rem 0.4rem 0.75rem;
+            width: auto;
+            border-radius: 0 14px 14px 0;
+            padding: 1.15rem 0.9rem;
+        }
+        .sp-hero.layout-accent-border .hero-media-box { height: 135px; border-radius: 10px; }
 
-        .sp-contact-strip { margin:1.25rem 1.5rem 2rem 1.5rem; padding:1.75rem 1.25rem; text-align:center; background:#f8fafc; border:1px solid #e2e8f0; border-radius:14px; }
-        .sp-footer { text-align:center; padding:1.35rem; background:#0f172a; color:#94a3b8; font-size:0.8rem; margin-top:auto; }
-        .sp-footer a { color:#ffffff; font-weight:700; text-decoration:underline; }
+        .sp-hero.layout-side-right { flex-direction: row; align-items: center; gap: 0.85rem; }
+        .sp-hero.layout-side-right .hero-media-box { width: 105px; height: 135px; flex-shrink: 0; border-radius: 14px; }
+        .sp-hero.layout-side-right .sp-hero-img { height: 100%; }
+
+        .sp-hero.layout-polaroid { text-align: center; align-items: center; background: #f8fafc; }
+        .sp-hero.layout-polaroid .hero-media-box {
+            width: 155px; height: 155px; padding: 7px 7px 22px 7px; background: #ffffff;
+            border-radius: 8px; box-shadow: 0 10px 24px rgba(15, 23, 42, 0.16);
+            border: 1px solid #e2e8f0; transform: rotate(-2deg); order: -1;
+        }
+        .sp-hero.layout-polaroid .sp-hero-img { height: 100%; border-radius: 4px; }
+
+        .sp-tag {
+            display: inline-block; font-size: 0.64rem; font-weight: 800; text-transform: uppercase;
+            letter-spacing: 0.05em; color: var(--site-theme); background: rgba(37, 99, 235, 0.1);
+            padding: 0.22rem 0.6rem; border-radius: 50px; margin-bottom: 0.45rem; max-width: 100%;
+            overflow-wrap: anywhere;
+        }
+        .sp-hero.layout-banner .sp-tag { background: var(--site-theme); color: #ffffff; }
+        .sp-title { font-size: 1.18rem; font-weight: 800; line-height: 1.22; margin-bottom: 0.42rem; color: #0f172a; overflow-wrap: anywhere; }
+        .sp-desc { font-size: 0.77rem; color: #475569; margin-bottom: 0.8rem; line-height: 1.5; overflow-wrap: anywhere; white-space: pre-line; }
+
+        .sp-section { padding: 1.4rem 0.95rem 1.2rem 0.95rem; border-top: 1px solid #f1f5f9; width: 100%; }
+        .sp-sec-heading { font-size: 0.95rem; font-weight: 800; margin-bottom: 0.8rem; text-align: center; overflow-wrap: anywhere; }
+        .sp-cards { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.75rem; }
+        .sp-item-card { border: 1px solid #e2e8f0; border-radius: 11px; overflow: hidden; background: #ffffff; display: flex; flex-direction: column; min-width: 0; }
+        .sp-item-img { width: 100%; height: 118px; object-fit: cover; background: #f1f5f9; display: block; }
+        .sp-item-body { padding: 0.72rem; min-width: 0; }
+        .sp-item-title { font-size: 0.84rem; font-weight: 800; margin-bottom: 0.15rem; color: #0f172a; overflow-wrap: anywhere; }
+        .sp-item-price { font-size: 0.74rem; font-weight: 700; color: var(--site-theme); margin-bottom: 0.25rem; overflow-wrap: anywhere; }
+        .sp-item-desc { font-size: 0.74rem; color: #64748b; line-height: 1.4; overflow-wrap: anywhere; white-space: pre-line; }
+
+        .extra-feature-block { padding: 1.25rem 0.95rem; border-top: 1px solid #f1f5f9; background: #ffffff; width: 100%; min-width: 0; }
+        .sp-map-frame { width: 100%; height: 170px; border: 1px solid #e2e8f0; border-radius: 12px; overflow: hidden; background: #f1f5f9; margin-top: 0.55rem; }
+        .sp-map-frame iframe { width: 100%; height: 100%; border: 0; display: block; }
+        .sp-form-card { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 0.9rem; display: flex; flex-direction: column; gap: 0.55rem; width: 100%; }
+        .sp-form-input { width: 100%; min-width: 0; max-width: 100%; padding: 0.5rem 0.7rem; border: 1px solid #cbd5e1; border-radius: 8px; font-family: inherit; font-size: 0.75rem; background: #ffffff; }
+        .sp-gallery-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.55rem; }
+        .sp-gallery-item { border-radius: 10px; overflow: hidden; border: 1px solid #e2e8f0; min-width: 0; }
+        .sp-gallery-item img { width: 100%; height: 108px; object-fit: cover; display: block; }
+        .sp-info-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
+        .sp-info-box { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 11px; padding: 0.75rem; display: flex; align-items: flex-start; gap: 0.6rem; min-width: 0; }
+        .sp-info-icon { width: 32px; height: 32px; border-radius: 8px; color: #ffffff; display: flex; align-items: center; justify-content: center; font-size: 0.8rem; flex-shrink: 0; }
+
+        .sp-contact-strip { margin: 0.6rem 0.95rem 1.05rem 0.95rem; padding: 1.15rem 0.85rem 0.85rem 0.85rem; border-radius: 11px; background: #f8fafc; border: 1px solid #e2e8f0; text-align: center; }
+        .sp-footer { background: #0f172a; color: #94a3b8; text-align: center; padding: 1rem; font-size: 0.68rem; margin-top: auto; width: 100%; overflow-wrap: anywhere; }
+        .sp-footer a { color: #ffffff; font-weight: 700; text-decoration: underline; }
+
+        ${desktopResponsiveCss}
     </style>
 </head>
 <body>
