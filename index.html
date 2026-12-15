@@ -95,108 +95,6 @@
             padding: 0 clamp(1rem, 4vw, 1.5rem);
         }
 
-        /* Hosted Site Viewer (Aktif saat ada situs ter-hosting) */
-        .hosted-viewer-section {
-            display: none;
-            padding-top: 5.5rem;
-            padding-bottom: 2.5rem;
-            background: linear-gradient(180deg, #eff6ff 0%, var(--bg-body) 100%);
-            border-bottom: 1px solid var(--border-subtle);
-        }
-
-        .hosted-viewer-section.active {
-            display: block;
-        }
-
-        .hosted-viewer-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-lg);
-            box-shadow: var(--shadow-card);
-            overflow: hidden;
-        }
-
-        .hosted-viewer-bar {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            justify-content: space-between;
-            gap: 0.75rem;
-            padding: 0.9rem 1.25rem;
-            background: #ffffff;
-            border-bottom: 1px solid var(--border-subtle);
-        }
-
-        .hosted-status-group {
-            display: flex;
-            align-items: center;
-            gap: 0.65rem;
-            min-width: 0;
-            flex: 1 1 auto;
-        }
-
-        .hosted-live-pill {
-            display: inline-flex;
-            align-items: center;
-            gap: 0.4rem;
-            background: #d1fae5;
-            color: #047857;
-            font-size: 0.74rem;
-            font-weight: 800;
-            padding: 0.25rem 0.7rem;
-            border-radius: 50px;
-            white-space: nowrap;
-        }
-
-        .hosted-live-dot {
-            width: 8px;
-            height: 8px;
-            border-radius: 50%;
-            background: #10b981;
-        }
-
-        .hosted-domain-text {
-            font-size: 0.9rem;
-            font-weight: 800;
-            color: var(--text-main);
-            overflow: hidden;
-            text-overflow: ellipsis;
-            white-space: nowrap;
-        }
-
-        .hosted-viewer-actions {
-            display: flex;
-            flex-wrap: wrap;
-            align-items: center;
-            gap: 0.5rem;
-        }
-
-        .btn-sm {
-            min-height: 36px;
-            padding: 0.4rem 0.85rem;
-            font-size: 0.8rem;
-            border-radius: 0.6rem;
-        }
-
-        .hosted-frame-wrap {
-            width: 100%;
-            background: #f1f5f9;
-        }
-
-        .hosted-site-iframe {
-            width: 100%;
-            min-height: 75vh;
-            border: 0;
-            display: block;
-            background: #ffffff;
-        }
-
-        .hosted-fallback-box {
-            padding: 2rem 1.5rem;
-            text-align: center;
-            color: var(--text-muted);
-        }
-
         /* Navbar */
         header {
             position: fixed;
@@ -315,6 +213,13 @@
             font-family: inherit;
             min-height: 44px;
             touch-action: manipulation;
+        }
+
+        .btn-sm {
+            min-height: 38px;
+            padding: 0.45rem 0.85rem;
+            font-size: 0.8rem;
+            border-radius: 0.6rem;
         }
 
         .btn-outline {
@@ -866,6 +771,186 @@
             flex-shrink: 0;
         }
 
+        /* Direktori Link Ter-publish dari Cloudflare */
+        .published-directory-section {
+            padding: clamp(3rem, 6vw, 4.75rem) 0;
+            background-color: #ffffff;
+            border-top: 1px solid var(--border-subtle);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .directory-toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.85rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .directory-filters {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+        }
+
+        .dir-filter-btn {
+            border: 1px solid var(--border-subtle);
+            background: #f8fafc;
+            color: var(--text-muted);
+            font-family: inherit;
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 0.45rem 0.9rem;
+            border-radius: 50px;
+            cursor: pointer;
+            min-height: 36px;
+            transition: var(--transition);
+        }
+
+        .dir-filter-btn:hover,
+        .dir-filter-btn.active {
+            background: var(--primary-light);
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .directory-search-wrap {
+            position: relative;
+            flex: 1 1 260px;
+            max-width: 360px;
+        }
+
+        .directory-search-wrap i {
+            position: absolute;
+            left: 0.85rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            font-size: 0.82rem;
+            pointer-events: none;
+        }
+
+        .directory-search-input {
+            width: 100%;
+            min-height: 40px;
+            padding: 0.45rem 0.85rem 0.45rem 2.25rem;
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            font-family: inherit;
+            font-size: 0.85rem;
+            color: var(--text-main);
+            background: #ffffff;
+            outline: none;
+            transition: var(--transition);
+        }
+
+        .directory-search-input:focus {
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px var(--primary-glow);
+        }
+
+        .published-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 285px), 1fr));
+            gap: clamp(1.1rem, 2.2vw, 1.65rem);
+        }
+
+        .published-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: 1.35rem;
+            box-shadow: var(--shadow-card);
+            display: flex;
+            flex-direction: column;
+            gap: 0.7rem;
+            transition: var(--transition);
+            min-width: 0;
+        }
+
+        .published-card:hover {
+            transform: translateY(-4px);
+            border-color: rgba(37, 99, 235, 0.35);
+            box-shadow: 0 18px 34px -10px rgba(37, 99, 235, 0.12);
+        }
+
+        .published-card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+        }
+
+        .published-goal-tag {
+            font-size: 0.72rem;
+            font-weight: 800;
+            color: var(--primary);
+            background: var(--primary-light);
+            padding: 0.22rem 0.65rem;
+            border-radius: 50px;
+            text-transform: capitalize;
+        }
+
+        .published-live-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            font-size: 0.7rem;
+            font-weight: 800;
+            color: #047857;
+            background: #d1fae5;
+            padding: 0.2rem 0.6rem;
+            border-radius: 50px;
+            white-space: nowrap;
+        }
+
+        .published-site-title {
+            font-size: 1.08rem;
+            font-weight: 800;
+            color: var(--text-main);
+            line-height: 1.3;
+            word-break: break-word;
+        }
+
+        .published-site-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 0.84rem;
+            font-weight: 700;
+            color: var(--primary);
+            word-break: break-all;
+        }
+
+        .published-site-link:hover {
+            text-decoration: underline;
+        }
+
+        .published-site-desc {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            line-height: 1.5;
+            flex-grow: 1;
+        }
+
+        .published-card-actions {
+            display: flex;
+            gap: 0.5rem;
+            padding-top: 0.35rem;
+        }
+
+        .published-empty {
+            grid-column: 1 / -1;
+            text-align: center;
+            padding: 2.25rem 1rem;
+            background: #f8fafc;
+            border: 1px dashed var(--border-subtle);
+            border-radius: var(--radius-lg);
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
         /* Sections General */
         .section {
             padding: clamp(3.5rem, 7vw, 6rem) 0;
@@ -1390,6 +1475,9 @@
             .subdomain-btn {
                 width: 100%;
             }
+            .directory-search-wrap {
+                max-width: 100%;
+            }
             .footer-grid {
                 grid-template-columns: minmax(0, 1fr);
                 gap: 1.75rem;
@@ -1446,9 +1534,9 @@
 
             <nav class="nav-menu" aria-label="Navigasi Utama">
                 <a href="#beranda" class="nav-link active">Beranda</a>
+                <a href="#terpublish" class="nav-link">Web Ter-publish</a>
                 <a href="#cara-kerja" class="nav-link">Cara Kerja</a>
                 <a href="#template" class="nav-link">Pilih Desain</a>
-                <a href="#fitur" class="nav-link">Fitur SEO</a>
                 <a href="#paket" class="nav-link">Pilihan Domain</a>
             </nav>
 
@@ -1478,10 +1566,10 @@
 
         <ul class="sidebar-menu">
             <li><a href="#beranda" class="sidebar-link active"><i class="fas fa-home"></i> Beranda</a></li>
+            <li><a href="#terpublish" class="sidebar-link"><i class="fas fa-globe"></i> Web Ter-publish</a></li>
             <li><a href="#cara-kerja" class="sidebar-link"><i class="fas fa-list-ol"></i> Cara Kerja</a></li>
             <li><a href="#template" class="sidebar-link"><i class="fas fa-palette"></i> Pilih Desain</a></li>
-            <li><a href="#fitur" class="sidebar-link"><i class="fab fa-google"></i> Fitur & SEO</a></li>
-            <li><a href="#paket" class="sidebar-link"><i class="fas fa-globe"></i> Pilihan Domain</a></li>
+            <li><a href="#paket" class="sidebar-link"><i class="fas fa-tags"></i> Pilihan Domain</a></li>
         </ul>
 
         <div class="sidebar-actions">
@@ -1489,36 +1577,6 @@
             <a href="/create?goal=portofolio&domain_name=rahmaportofolio&ext=.sitenexs.site&template=kreator" class="btn btn-outline"><i class="fas fa-user-tie"></i> Coba Web Portofolio</a>
         </div>
     </aside>
-
-    <!-- Penampil Halaman yang Aktif Sudah Di-Hosting -->
-    <section id="hostedSiteViewer" class="hosted-viewer-section" aria-label="Halaman Aktif Ter-hosting">
-        <div class="container">
-            <div class="hosted-viewer-card">
-                <div class="hosted-viewer-bar">
-                    <div class="hosted-status-group">
-                        <span class="hosted-live-pill">
-                            <span class="hosted-live-dot"></span> AKTIF TER-HOSTING
-                        </span>
-                        <span id="hostedDomainLabel" class="hosted-domain-text">situsanda.sitenexs.site</span>
-                    </div>
-                    <div class="hosted-viewer-actions">
-                        <a id="hostedOpenExternalBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
-                            <i class="fas fa-external-link-alt"></i> Buka Penuh
-                        </a>
-                        <a id="hostedEditBtn" href="/create" class="btn btn-primary btn-sm">
-                            <i class="fas fa-edit"></i> Edit di /create
-                        </a>
-                        <button type="button" id="hostedCloseBtn" class="btn btn-outline btn-sm" title="Tutup penampil situs aktif">
-                            <i class="fas fa-times"></i> Tutup
-                        </button>
-                    </div>
-                </div>
-                <div id="hostedFrameWrap" class="hosted-frame-wrap">
-                    <iframe id="hostedSiteIframe" class="hosted-site-iframe" title="Pratinjau Halaman Ter-hosting" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
-                </div>
-            </div>
-        </div>
-    </section>
 
     <!-- Hero Section -->
     <section id="beranda" class="hero">
@@ -1622,6 +1680,34 @@
                         </div>
                     </div>
                 </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Direktori Semua Link Website yang Sudah Di-publish (Langsung dari Cloudflare) -->
+    <section id="terpublish" class="published-directory-section">
+        <div class="container">
+            <div class="section-header" style="margin-bottom: 2rem;">
+                <div class="section-subtitle">Cloudflare Live Directory</div>
+                <h2 class="section-title">Website yang Sudah Di-publish</h2>
+                <p class="section-desc">Daftar link website yang tersimpan dan aktif dipublikasikan di Cloudflare untuk dilihat langsung oleh pengunjung.</p>
+            </div>
+
+            <div class="directory-toolbar">
+                <div class="directory-filters" role="group" aria-label="Filter Web Ter-publish">
+                    <button type="button" class="dir-filter-btn active" data-filter="all">Semua</button>
+                    <button type="button" class="dir-filter-btn" data-filter="bisnis">Bisnis</button>
+                    <button type="button" class="dir-filter-btn" data-filter="portofolio">Portofolio</button>
+                </div>
+
+                <div class="directory-search-wrap">
+                    <i class="fas fa-search"></i>
+                    <input type="search" id="publishedSearchInput" class="directory-search-input" placeholder="Cari nama atau link website..." aria-label="Cari nama atau link website ter-publish">
+                </div>
+            </div>
+
+            <div class="published-grid" id="publishedSitesGrid">
+                <div class="published-empty">Memuat daftar website ter-publish dari Cloudflare...</div>
             </div>
         </div>
     </section>
@@ -1860,6 +1946,7 @@
                     <h4>Platform</h4>
                     <div class="footer-links">
                         <a href="#beranda">Beranda</a>
+                        <a href="#terpublish">Web Ter-publish</a>
                         <a href="#cara-kerja">Cara Kerja</a>
                         <a href="#template">Katalog Desain</a>
                         <a href="#paket">Pilihan Domain</a>
@@ -1892,8 +1979,11 @@
         </div>
     </footer>
 
-    <!-- JavaScript untuk Kontrol Sidebar, Tujuan Web (Bisnis/Portofolio), Domain & Situs Aktif Ter-hosting -->
+    <!-- JavaScript untuk Kontrol Sidebar, Tujuan Web, Domain & Ambil Situs Ter-publish Langsung dari Cloudflare -->
     <script>
+        // Ganti URL ini jika API Cloudflare Worker Anda berada di domain/path berbeda
+        const CLOUDFLARE_PUBLISHED_API = '/api/published-sites';
+
         const hamburgerBtn = document.getElementById('hamburgerBtn');
         const sidebarClose = document.getElementById('sidebarClose');
         const mobileSidebar = document.getElementById('mobileSidebar');
@@ -1960,7 +2050,6 @@
             });
         });
 
-        // Bersihkan spasi & karakter non-domain secara langsung saat mengetik
         function sanitizeDomainInput(rawValue) {
             return rawValue
                 .toLowerCase()
@@ -2011,98 +2100,134 @@
             domainNameInput.value = cleanName;
         });
 
-        // Menampilkan halaman situs yang aktif sudah di-hosting
-        const hostedSiteViewer = document.getElementById('hostedSiteViewer');
-        const hostedDomainLabel = document.getElementById('hostedDomainLabel');
-        const hostedSiteIframe = document.getElementById('hostedSiteIframe');
-        const hostedOpenExternalBtn = document.getElementById('hostedOpenExternalBtn');
-        const hostedEditBtn = document.getElementById('hostedEditBtn');
-        const hostedCloseBtn = document.getElementById('hostedCloseBtn');
+        // Direktori Link Ter-publish Langsung dari Cloudflare
+        const publishedSitesGrid = document.getElementById('publishedSitesGrid');
+        const publishedSearchInput = document.getElementById('publishedSearchInput');
+        const dirFilterBtns = document.querySelectorAll('.dir-filter-btn');
 
-        function renderHostedSite({ domain, html, url, goal }) {
-            const cleanDomain = String(domain || 'situsanda.sitenexs.site').trim();
-            const targetUrl = url || `https://${cleanDomain}`;
-            const parts = cleanDomain.split('.');
-            const domainName = parts.length > 1 ? parts[0] : cleanDomain;
-            const ext = parts.length > 1 ? '.' + parts.slice(1).join('.') : '.sitenexs.site';
+        let cloudflarePublishedSites = [];
+        let activeCategoryFilter = 'all';
+        let activeSearchQuery = '';
 
-            hostedDomainLabel.textContent = cleanDomain;
-            hostedOpenExternalBtn.href = targetUrl;
-            hostedEditBtn.href = `/create?goal=${encodeURIComponent(goal || 'bisnis')}&domain_name=${encodeURIComponent(domainName)}&ext=${encodeURIComponent(ext)}`;
-
-            if (html) {
-                hostedSiteIframe.srcdoc = html;
-            } else {
-                hostedSiteIframe.removeAttribute('srcdoc');
-                hostedSiteIframe.src = targetUrl;
-            }
-
-            hostedSiteViewer.classList.add('active');
-            document.title = `${cleanDomain} (Aktif Ter-hosting) | Sitenexs Web Builder`;
+        function escapeText(value) {
+            return String(value || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
         }
 
-        function hideHostedSite() {
-            hostedSiteViewer.classList.remove('active');
-            hostedSiteIframe.removeAttribute('srcdoc');
-            hostedSiteIframe.src = 'about:blank';
-            document.title = 'Sitenexs Web Builder | Buat Website Gratis, Pilih Desain & Langsung Online';
+        function normalizeCloudflareSite(item) {
+            if (!item || typeof item !== 'object') return null;
+            const rawDomain = String(item.domain || item.hostname || item.slug || '').trim().toLowerCase();
+            if (!rawDomain) return null;
+            const domain = rawDomain.includes('.') ? rawDomain : `${rawDomain}.sitenexs.site`;
+            const url = String(item.url || `https://${domain}`).trim();
+            const goal = item.goal === 'portofolio' ? 'portofolio' : 'bisnis';
+            const title = String(item.title || item.name || domain).trim();
+            const desc = String(item.desc || item.description || '').trim();
+            return { title, domain, url, goal, desc };
         }
 
-        hostedCloseBtn.addEventListener('click', hideHostedSite);
-
-        (async function initHostedSiteViewer() {
-            const params = new URLSearchParams(window.location.search);
-            const paramSite = params.get('site') || params.get('domain');
-
-            let storedSites = {};
-            try {
-                storedSites = JSON.parse(localStorage.getItem('sitenexs_hosted_sites') || '{}') || {};
-            } catch (_) {
-                storedSites = {};
-            }
-
-            let activeRecord = null;
-            try {
-                const rawActive = localStorage.getItem('sitenexs_active_hosted_site');
-                if (rawActive) activeRecord = JSON.parse(rawActive);
-            } catch (_) {
-                activeRecord = null;
-            }
-
-            if (paramSite) {
-                const normalized = paramSite.includes('.') ? paramSite : `${paramSite}.sitenexs.site`;
-                if (storedSites[normalized]) {
-                    renderHostedSite({ domain: normalized, ...storedSites[normalized] });
-                    return;
-                }
-
-                try {
-                    const res = await fetch(`/api/hosted-site?domain=${encodeURIComponent(normalized)}`, { cache: 'no-store' });
-                    if (res.ok) {
-                        const data = await res.json();
-                        if (data && (data.html || data.url || data.active)) {
-                            renderHostedSite({
-                                domain: data.domain || normalized,
-                                html: data.html || '',
-                                url: data.url || `https://${normalized}`,
-                                goal: data.goal || 'bisnis'
-                            });
-                            return;
-                        }
-                    }
-                } catch (_) {
-                    // Fallback jika endpoint API belum tersedia
-                }
-
-                renderHostedSite({
-                    domain: normalized,
-                    url: `https://${normalized}`
-                });
+        function renderPublishedSites(errorMessage = '') {
+            if (errorMessage) {
+                publishedSitesGrid.innerHTML = `
+                    <div class="published-empty">
+                        ${escapeText(errorMessage)}
+                    </div>
+                `;
                 return;
             }
 
-            if (activeRecord && activeRecord.active && (activeRecord.domain || activeRecord.html || activeRecord.url)) {
-                renderHostedSite(activeRecord);
+            const filtered = cloudflarePublishedSites.filter(site => {
+                const matchesGoal = activeCategoryFilter === 'all' || site.goal === activeCategoryFilter;
+                const haystack = `${site.title} ${site.domain} ${site.desc} ${site.goal}`.toLowerCase();
+                const matchesSearch = !activeSearchQuery || haystack.includes(activeSearchQuery);
+                return matchesGoal && matchesSearch;
+            });
+
+            if (!filtered.length) {
+                publishedSitesGrid.innerHTML = `
+                    <div class="published-empty">
+                        Belum ada website yang di-publish di Cloudflare.
+                    </div>
+                `;
+                return;
+            }
+
+            publishedSitesGrid.innerHTML = filtered.map(site => {
+                const parts = site.domain.split('.');
+                const domainName = parts.length > 1 ? parts[0] : site.domain;
+                const ext = parts.length > 1 ? '.' + parts.slice(1).join('.') : '.sitenexs.site';
+                const editHref = `/create?goal=${encodeURIComponent(site.goal)}&domain_name=${encodeURIComponent(domainName)}&ext=${encodeURIComponent(ext)}`;
+
+                return `
+                    <article class="published-card">
+                        <div class="published-card-top">
+                            <span class="published-goal-tag">${escapeText(site.goal)}</span>
+                            <span class="published-live-badge"><i class="fas fa-circle" style="font-size:0.45rem;"></i> Live</span>
+                        </div>
+                        <h3 class="published-site-title">${escapeText(site.title)}</h3>
+                        <a href="${escapeText(site.url)}" target="_blank" rel="noopener noreferrer" class="published-site-link">
+                            <i class="fas fa-link"></i> ${escapeText(site.domain)}
+                        </a>
+                        ${site.desc ? `<p class="published-site-desc">${escapeText(site.desc)}</p>` : ''}
+                        <div class="published-card-actions">
+                            <a href="${escapeText(site.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="flex:1;">
+                                <i class="fas fa-external-link-alt"></i> Buka Web
+                            </a>
+                            <a href="${escapeText(editHref)}" class="btn btn-outline btn-sm">
+                                <i class="fas fa-edit"></i> Edit
+                            </a>
+                        </div>
+                    </article>
+                `;
+            }).join('');
+        }
+
+        dirFilterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                dirFilterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                activeCategoryFilter = btn.dataset.filter;
+                renderPublishedSites();
+            });
+        });
+
+        publishedSearchInput.addEventListener('input', (e) => {
+            activeSearchQuery = e.target.value.trim().toLowerCase();
+            renderPublishedSites();
+        });
+
+        (async function fetchPublishedSitesFromCloudflare() {
+            try {
+                const response = await fetch(CLOUDFLARE_PUBLISHED_API, {
+                    method: 'GET',
+                    headers: { 'Accept': 'application/json' },
+                    cache: 'no-store'
+                });
+
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+
+                const payload = await response.json();
+                const rawList = Array.isArray(payload)
+                    ? payload
+                    : (Array.isArray(payload?.sites) ? payload.sites : []);
+
+                const uniqueByDomain = new Map();
+                rawList.forEach(item => {
+                    const normalized = normalizeCloudflareSite(item);
+                    if (normalized) {
+                        uniqueByDomain.set(normalized.domain, normalized);
+                    }
+                });
+
+                cloudflarePublishedSites = Array.from(uniqueByDomain.values());
+                renderPublishedSites();
+            } catch (_) {
+                renderPublishedSites('Gagal memuat daftar website ter-publish dari Cloudflare.');
             }
         })();
     </script>
