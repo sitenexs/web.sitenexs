@@ -429,7 +429,7 @@
             </div>
 
             <div class="tip-box">
-                <strong>Publikasi Instan:</strong> Parameter URL hanya memakai <code>?d=</code> (1 kata domain), sedangkan konten diambil dari <code>localStorage</code>.
+                <strong>Publikasi Instan:</strong> Gambar dari builder (baik URL maupun foto upload) ikut dibawa ke halaman publikasi.
             </div>
         </aside>
     </main>
@@ -460,7 +460,6 @@
         const WORKER_PUBLISH_ENDPOINT = 'https://sitenexs-publish.sitenexs.workers.dev/publish';
         const STORAGE_KEY = 'sitenexs_web_builder_state_v3';
         const PUBLISH_SIGNAL_KEY = 'sitenexs_publish_payload';
-        const FALLBACK_IMG = 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=80';
 
         const EMPTY_STATE = {
             domainName: '',
@@ -511,12 +510,14 @@
                 .replace(/"/g, '&quot;');
         }
 
-        // Hindari base64 raksasa yang bikin string HTML membengkak puluhan ribu karakter
+        // Terima URL http(s) maupun data:image/* agar foto upload tetap ikut terpublikasi
         function sanitizeImgSrc(src) {
             const val = String(src || '').trim();
             if (!val) return '';
-            if (val.startsWith('data:')) return FALLBACK_IMG;
-            return val;
+            if (/^https?:\/\//i.test(val) || /^data:image\/(png|jpeg|jpg|webp|gif);base64,/i.test(val)) {
+                return val;
+            }
+            return '';
         }
 
         function normalizeIncomingPayload(rawData) {
@@ -676,7 +677,7 @@
                     const safeImg = sanitizeImgSrc(it.img);
                     return `
                     <div class="card-item">
-                        ${safeImg ? `<img src="${escapeHtml(safeImg)}" alt="${escapeHtml(it.title)}" loading="lazy">` : ''}
+                        ${safeImg ? `<img src="${escapeHtml(safeImg)}" alt="${escapeHtml(it.title)}">` : ''}
                         <div class="card-body">
                             ${it.title ? `<h3>${escapeHtml(it.title)}</h3>` : ''}
                             ${it.price ? `<div class="price">${escapeHtml(it.price)}</div>` : ''}
@@ -719,7 +720,7 @@
                                 <span>${escapeHtml(p.cta || 'Hubungi Kami')}</span>
                             </a>
                         </div>
-                        ${safeHeroImg ? `<div class="hero-media"><img src="${escapeHtml(safeHeroImg)}" alt="${escapeHtml(p.title)}" loading="lazy"></div>` : ''}
+                        ${safeHeroImg ? `<div class="hero-media"><img src="${escapeHtml(safeHeroImg)}" alt="${escapeHtml(p.title)}"></div>` : ''}
                     </div>
                     ${itemsHtml ? `<div class="sec-box"><h2>${escapeHtml(p.sec || '')}</h2><div class="cards-grid">${itemsHtml}</div></div>` : ''}
                     <div class="contact-box" id="kontak-${escapeHtml(p.id)}">
