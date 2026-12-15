@@ -118,35 +118,17 @@
         .card-title-left { display: inline-flex; align-items: center; gap: 0.5rem; }
         .card-title-left i { color: var(--primary); font-size: 0.88rem; }
 
-        .provider-tabs {
-            display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;
-            background: #f1f5f9; padding: 0.3rem; border-radius: var(--radius-md); margin-bottom: 1rem;
+        .connection-badge-box {
+            background: #eff6ff; border: 1px solid #bfdbfe; color: #1e40af;
+            border-radius: var(--radius-md); padding: 0.75rem 0.9rem; margin-bottom: 1rem;
+            font-size: 0.76rem; font-weight: 600; display: flex; align-items: center;
+            justify-content: space-between; gap: 0.65rem; flex-wrap: wrap;
         }
 
-        .provider-tab {
-            border: none; background: transparent; padding: 0.52rem 0.65rem;
-            border-radius: var(--radius-sm); font-family: inherit; font-size: 0.76rem; font-weight: 800;
-            color: var(--text-muted); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
-            transition: var(--transition);
+        .connection-endpoint {
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.72rem; font-weight: 700; color: #0f172a; word-break: break-all;
         }
-
-        .provider-tab.active { background: #ffffff; color: var(--primary); box-shadow: 0 2px 8px rgba(15, 23, 42, 0.06); }
-
-        .form-box {
-            background: #f8fafc; border: 1px solid var(--border-subtle);
-            border-radius: var(--radius-md); padding: 0.9rem; margin-bottom: 1rem;
-            display: flex; flex-direction: column; gap: 0.7rem;
-        }
-
-        .form-row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 0.65rem; }
-        .form-group { display: flex; flex-direction: column; gap: 0.28rem; }
-        .form-label { font-size: 0.72rem; font-weight: 700; color: #334155; }
-        .form-input {
-            width: 100%; padding: 0.52rem 0.7rem; border: 1.5px solid #cbd5e1;
-            border-radius: var(--radius-sm); font-family: inherit; font-size: 0.78rem;
-            background: #ffffff; color: var(--text-main);
-        }
-        .form-input:focus { outline: none; border-color: var(--primary); }
 
         .priority-link-card {
             display: none;
@@ -298,7 +280,7 @@
             .publish-container { grid-template-columns: 1fr; margin-top: 1.15rem; }
         }
         @media (max-width: 540px) {
-            .form-row-2, .export-grid { grid-template-columns: 1fr; }
+            .export-grid { grid-template-columns: 1fr; }
             .top-bar .btn span { display: none; }
             .live-domain-row .btn, .publish-actions-row .btn { width: 100%; }
             .congrats-banner.show { flex-direction: column; text-align: center; }
@@ -325,7 +307,7 @@
     <main class="publish-container">
         <section class="card">
             <div class="card-title">
-                <span class="card-title-left"><i class="fas fa-rocket"></i> Target Hosting & Publikasi</span>
+                <span class="card-title-left"><i class="fas fa-rocket"></i> Publikasi Otomatis</span>
                 <span class="status-pill draft" id="publishStatusPill">
                     <i class="fas fa-clock"></i> Siap Dipublish
                 </span>
@@ -336,54 +318,9 @@
                 <a href="./" class="btn btn-primary" style="padding: 0.38rem 0.75rem; font-size: 0.74rem;">Buka Builder</a>
             </div>
 
-            <!-- Pilihan Metode Hosting Asli -->
-            <div class="provider-tabs" role="tablist">
-                <button type="button" class="provider-tab active" data-provider="cloudflare">
-                    <i class="fas fa-bolt"></i> Cloudflare Worker
-                </button>
-                <button type="button" class="provider-tab" data-provider="github">
-                    <i class="fab fa-github"></i> GitHub API
-                </button>
-            </div>
-
-            <!-- Form Cloudflare Worker -->
-            <div class="form-box" id="formCloudflare">
-                <div class="form-group">
-                    <label class="form-label" for="cfWorkerUrl">Endpoint Cloudflare Worker (POST JSON)</label>
-                    <input type="url" id="cfWorkerUrl" class="form-input" placeholder="https://publish-api.sitenexs.site/publish">
-                </div>
-                <div class="form-group">
-                    <label class="form-label" for="cfApiKey">Bearer Token / Secret (Opsional)</label>
-                    <input type="password" id="cfApiKey" class="form-input" placeholder="Token otorisasi Worker jika diaktifkan" autocomplete="off">
-                </div>
-            </div>
-
-            <!-- Form GitHub Contents API -->
-            <div class="form-box" id="formGithub" style="display: none;">
-                <div class="form-row-2">
-                    <div class="form-group">
-                        <label class="form-label" for="ghOwner">Owner / Username GitHub</label>
-                        <input type="text" id="ghOwner" class="form-input" placeholder="contoh: sitenexs">
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label" for="ghRepo">Nama Repository</label>
-                        <input type="text" id="ghRepo" class="form-input" placeholder="contoh: published-sites">
-                    </div>
-                </div>
-                <div class="form-row-2">
-                    <div class="form-group">
-                        <label class="form-label" for="ghBranch">Branch</label>
-                        <input type="text" id="ghBranch" class="form-input" value="main">
-                    </div>
-                    <div class="form-group">
-                        <label class="form-label" for="ghBasePath">Folder Tujuan di Repo</label>
-                        <input type="text" id="ghBasePath" class="form-input" value="sites" placeholder="contoh: sites">
-                    </div>
-                </div>
-                <div class="form-group">
-                    <label class="form-label" for="ghToken">GitHub Personal Access Token (Contents: Read & Write)</label>
-                    <input type="password" id="ghToken" class="form-input" placeholder="github_pat_..." autocomplete="off">
-                </div>
+            <div class="connection-badge-box">
+                <span><i class="fas fa-bolt" style="color: var(--primary);"></i> Tersambung otomatis ke Cloudflare Worker</span>
+                <span class="connection-endpoint" id="activeEndpointText">https://sitenexs-publish.sitenexs.workers.dev/publish</span>
             </div>
 
             <div class="error-banner" id="errorBanner"></div>
@@ -392,7 +329,7 @@
             <div class="priority-link-card" id="priorityLinkCard">
                 <div class="priority-link-top">
                     <span class="priority-badge"><i class="fas fa-check-circle"></i> Link Website Terpublikasi</span>
-                    <span style="font-size: 0.7rem; font-weight: 700; color: var(--success-dark);" id="publishedTargetBadge">Aktif</span>
+                    <span style="font-size: 0.7rem; font-weight: 700; color: var(--success-dark);">Aktif</span>
                 </div>
                 <div class="live-domain-row">
                     <div class="domain-url-display">
@@ -493,7 +430,7 @@
             </div>
 
             <div class="tip-box">
-                <strong>Catatan Keamanan:</strong> Hindari menanamkan Personal Access Token di file publik repository GitHub. Untuk produksi wildcard <code>*.sitenexs.site</code>, gunakan <strong>Cloudflare Worker</strong> agar token/KV tetap aman di sisi server/edge.
+                <strong>Publikasi Instan:</strong> Cukup klik <strong>Publish Website Sekarang</strong> untuk langsung menyimpan halaman ke KV dan mengaktifkannya.
             </div>
         </aside>
     </main>
@@ -521,9 +458,9 @@
     <div class="toast-msg" id="toastMsg">Tersalin ke papan klip</div>
 
     <script>
+        const WORKER_PUBLISH_ENDPOINT = 'https://sitenexs-publish.sitenexs.workers.dev/publish';
         const STORAGE_KEY = 'sitenexs_web_builder_state_v3';
         const PUBLISH_SIGNAL_KEY = 'sitenexs_publish_payload';
-        const HOST_CONFIG_KEY = 'sitenexs_host_config_v1';
 
         const EMPTY_STATE = {
             domainName: '',
@@ -542,7 +479,6 @@
         let hasIncomingData = false;
         let isPublished = false;
         let publishedUrlValue = '';
-        let activeProvider = 'cloudflare';
 
         function showToast(text) {
             const toast = document.getElementById('toastMsg');
@@ -572,15 +508,6 @@
                 .replace(/</g, '&lt;')
                 .replace(/>/g, '&gt;')
                 .replace(/"/g, '&quot;');
-        }
-
-        function toBase64Utf8(str) {
-            const bytes = new TextEncoder().encode(str);
-            let bin = '';
-            for (let i = 0; i < bytes.length; i++) {
-                bin += String.fromCharCode(bytes[i]);
-            }
-            return btoa(bin);
         }
 
         function normalizeIncomingPayload(rawData) {
@@ -679,7 +606,6 @@
         }
 
         function loadInitialData() {
-            // 1. Cek query string (?state=... atau parameter satuan)
             const sp = new URLSearchParams(window.location.search);
             if (sp.has('state') || sp.has('domain_name') || sp.has('domain')) {
                 try {
@@ -705,7 +631,6 @@
                 }
             }
 
-            // 2. Cek hash URL (#publish-data=...)
             try {
                 if (window.location.hash && window.location.hash.includes('publish-data=')) {
                     const encoded = window.location.hash.split('publish-data=')[1];
@@ -721,7 +646,6 @@
                 console.warn('Gagal membaca hash publish-data:', err);
             }
 
-            // 3. Cek localStorage
             try {
                 const pubRaw = localStorage.getItem(PUBLISH_SIGNAL_KEY);
                 if (pubRaw) {
@@ -740,52 +664,6 @@
 
             return { state: { ...EMPTY_STATE }, found: false };
         }
-
-        function saveHostConfig() {
-            const cfg = {
-                activeProvider,
-                cfWorkerUrl: document.getElementById('cfWorkerUrl').value.trim(),
-                ghOwner: document.getElementById('ghOwner').value.trim(),
-                ghRepo: document.getElementById('ghRepo').value.trim(),
-                ghBranch: document.getElementById('ghBranch').value.trim() || 'main',
-                ghBasePath: document.getElementById('ghBasePath').value.trim() || 'sites'
-            };
-            try {
-                localStorage.setItem(HOST_CONFIG_KEY, JSON.stringify(cfg));
-            } catch (e) {}
-        }
-
-        function loadHostConfig() {
-            try {
-                const raw = localStorage.getItem(HOST_CONFIG_KEY);
-                if (!raw) return;
-                const cfg = JSON.parse(raw);
-                if (cfg.cfWorkerUrl) document.getElementById('cfWorkerUrl').value = cfg.cfWorkerUrl;
-                if (cfg.ghOwner) document.getElementById('ghOwner').value = cfg.ghOwner;
-                if (cfg.ghRepo) document.getElementById('ghRepo').value = cfg.ghRepo;
-                if (cfg.ghBranch) document.getElementById('ghBranch').value = cfg.ghBranch;
-                if (cfg.ghBasePath) document.getElementById('ghBasePath').value = cfg.ghBasePath;
-                if (cfg.activeProvider) switchProvider(cfg.activeProvider, false);
-            } catch (e) {}
-        }
-
-        function switchProvider(provider, persist = true) {
-            activeProvider = provider;
-            document.querySelectorAll('.provider-tab').forEach(tab => {
-                tab.classList.toggle('active', tab.dataset.provider === provider);
-            });
-            document.getElementById('formCloudflare').style.display = provider === 'cloudflare' ? 'flex' : 'none';
-            document.getElementById('formGithub').style.display = provider === 'github' ? 'flex' : 'none';
-            if (persist) saveHostConfig();
-        }
-
-        document.querySelectorAll('.provider-tab').forEach(tab => {
-            tab.addEventListener('click', () => switchProvider(tab.dataset.provider, true));
-        });
-
-        ['cfWorkerUrl', 'ghOwner', 'ghRepo', 'ghBranch', 'ghBasePath'].forEach(id => {
-            document.getElementById(id).addEventListener('change', saveHostConfig);
-        });
 
         function resolveButtonHref(page, pages) {
             if (page.actionType === 'url') {
@@ -938,18 +816,9 @@
         }
 
         async function publishToCloudflareWorker(dom, htmlContent) {
-            const endpoint = document.getElementById('cfWorkerUrl').value.trim();
-            const token = document.getElementById('cfApiKey').value.trim();
-            if (!endpoint) {
-                throw new Error('Isi Endpoint Cloudflare Worker terlebih dahulu.');
-            }
-
-            const headers = { 'Content-Type': 'application/json' };
-            if (token) headers['Authorization'] = `Bearer ${token}`;
-
-            const res = await fetch(endpoint, {
+            const res = await fetch(WORKER_PUBLISH_ENDPOINT, {
                 method: 'POST',
-                headers,
+                headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify({
                     domain_name: dom.cleanDomain,
                     ext: dom.ext,
@@ -962,66 +831,12 @@
 
             if (!res.ok) {
                 const errText = await res.text().catch(() => '');
-                throw new Error(`Cloudflare Worker merespons ${res.status}${errText ? ': ' + errText.slice(0, 140) : ''}`);
+                throw new Error(`Worker merespons ${res.status}${errText ? ': ' + errText.slice(0, 140) : ''}`);
             }
 
             let data = {};
             try { data = await res.json(); } catch (_) {}
-            return {
-                url: data.url || dom.fullUrl,
-                badge: 'Cloudflare Live'
-            };
-        }
-
-        async function publishToGithubRepo(dom, htmlContent) {
-            const owner = document.getElementById('ghOwner').value.trim();
-            const repo = document.getElementById('ghRepo').value.trim();
-            const branch = (document.getElementById('ghBranch').value.trim() || 'main');
-            const baseFolder = (document.getElementById('ghBasePath').value.trim() || 'sites').replace(/^\/+|\/+$/g, '');
-            const token = document.getElementById('ghToken').value.trim();
-
-            if (!owner || !repo || !token) {
-                throw new Error('Isi Owner GitHub, Nama Repository, dan Personal Access Token.');
-            }
-
-            const filePath = `${baseFolder}/${dom.cleanDomain}/index.html`.replace(/\/+/g, '/');
-            const apiUrl = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${filePath}`;
-            const ghHeaders = {
-                'Authorization': `Bearer ${token}`,
-                'Accept': 'application/vnd.github+json',
-                'Content-Type': 'application/json'
-            };
-
-            let existingSha = '';
-            const checkRes = await fetch(`${apiUrl}?ref=${encodeURIComponent(branch)}`, { headers: ghHeaders });
-            if (checkRes.ok) {
-                const existing = await checkRes.json();
-                existingSha = existing.sha || '';
-            }
-
-            const putBody = {
-                message: `Publish ${dom.host}`,
-                content: toBase64Utf8(htmlContent),
-                branch
-            };
-            if (existingSha) putBody.sha = existingSha;
-
-            const putRes = await fetch(apiUrl, {
-                method: 'PUT',
-                headers: ghHeaders,
-                body: JSON.stringify(putBody)
-            });
-
-            if (!putRes.ok) {
-                const errJson = await putRes.json().catch(() => ({}));
-                throw new Error(`GitHub API gagal (${putRes.status}): ${errJson.message || 'Periksa izin token'}`);
-            }
-
-            const pagesUrl = `https://${owner}.github.io/${repo}/${filePath.replace(/index\.html$/, '')}`;
-            return {
-                url: pagesUrl,
-                badge: 'GitHub Pages'
-            };
+            return data.url || dom.fullUrl;
         }
 
         function setProgress(pct, label) {
@@ -1045,23 +860,16 @@
             btn.disabled = true;
             congratsBanner.classList.remove('show');
             progressBox.classList.add('active');
-            setProgress(20, 'Menyusun dokumen HTML...');
+            setProgress(25, 'Menyusun dokumen HTML...');
 
             try {
-                saveHostConfig();
                 const htmlContent = generateExportedHtml();
-                setProgress(55, activeProvider === 'cloudflare'
-                    ? `Mengirim ke Cloudflare Worker (${dom.host})...`
-                    : `Mengunggah ke GitHub (${dom.cleanDomain}/index.html)...`);
-
-                const result = activeProvider === 'cloudflare'
-                    ? await publishToCloudflareWorker(dom, htmlContent)
-                    : await publishToGithubRepo(dom, htmlContent);
+                setProgress(65, `Mengirim ke ${dom.host}...`);
+                const liveUrl = await publishToCloudflareWorker(dom, htmlContent);
 
                 setProgress(100, 'Berhasil dipublikasikan!');
                 isPublished = true;
-                document.getElementById('publishedTargetBadge').textContent = result.badge;
-                syncPublishedLinkVisibility(result.url);
+                syncPublishedLinkVisibility(liveUrl);
 
                 const pill = document.getElementById('publishStatusPill');
                 pill.className = 'status-pill live';
@@ -1125,7 +933,6 @@
             showToast(`File ${dom.cleanDomain}-website.html diunduh!`);
         });
 
-        loadHostConfig();
         const initial = loadInitialData();
         renderPublishView(initial.state, initial.found);
     </script>
