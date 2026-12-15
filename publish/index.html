@@ -1,0 +1,1378 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Publish Website | Sitenexs Web Builder</title>
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="theme-color" content="#2563eb">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="https://sitenexs.com/assets/favicon/favicon.png">
+
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-light: #eff6ff;
+            --success: #10b981;
+            --success-dark: #059669;
+            --success-light: #ecfdf5;
+            --bg-main: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+            --border-subtle: #e2e8f0;
+            --radius-sm: 10px;
+            --radius-md: 14px;
+            --radius-lg: 20px;
+            --transition: all 0.22s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background:
+                radial-gradient(circle at 15% 0%, rgba(37, 99, 235, 0.08) 0%, transparent 45%),
+                radial-gradient(circle at 85% 10%, rgba(16, 185, 129, 0.08) 0%, transparent 40%),
+                var(--bg-main);
+            color: var(--text-main);
+            min-height: 100dvh;
+            display: flex;
+            flex-direction: column;
+            overflow-x: hidden;
+        }
+
+        /* Header */
+        .top-bar {
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border-subtle);
+            padding: 0.75rem clamp(0.85rem, 4vw, 2rem);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            position: sticky;
+            top: 0;
+            z-index: 50;
+        }
+
+        .top-left {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            min-width: 0;
+            flex: 1;
+        }
+
+        .back-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.42rem;
+            padding: 0.48rem 0.8rem;
+            border-radius: var(--radius-sm);
+            border: 1px solid var(--border-subtle);
+            background: #ffffff;
+            color: var(--text-main);
+            text-decoration: none;
+            font-size: 0.8rem;
+            font-weight: 700;
+            transition: var(--transition);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .back-link:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        .page-heading-wrap {
+            min-width: 0;
+        }
+
+        .page-heading-wrap h1 {
+            font-size: clamp(0.92rem, 2.2vw, 1.05rem);
+            font-weight: 800;
+            line-height: 1.25;
+            letter-spacing: -0.01em;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .page-heading-wrap span {
+            display: block;
+            font-size: 0.72rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            padding: 0.56rem 0.95rem;
+            border-radius: var(--radius-sm);
+            border: 1px solid transparent;
+            font-family: inherit;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: var(--transition);
+            text-decoration: none;
+            white-space: nowrap;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn:disabled {
+            opacity: 0.55;
+            cursor: not-allowed;
+        }
+
+        .btn-outline {
+            background: #ffffff;
+            border-color: var(--border-subtle);
+            color: var(--text-main);
+        }
+
+        .btn-outline:hover:not(:disabled) {
+            border-color: var(--primary);
+            color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: #ffffff;
+            box-shadow: 0 6px 16px rgba(37, 99, 235, 0.22);
+        }
+
+        .btn-success {
+            background: linear-gradient(135deg, var(--success) 0%, var(--success-dark) 100%);
+            color: #ffffff;
+            box-shadow: 0 8px 20px rgba(16, 185, 129, 0.25);
+        }
+
+        .btn-success:hover:not(:disabled) {
+            filter: brightness(1.03);
+            transform: translateY(-1px);
+        }
+
+        /* Main Container */
+        .publish-container {
+            width: 100%;
+            max-width: 1040px;
+            margin: 1.5rem auto 3.5rem auto;
+            padding: 0 clamp(0.85rem, 4vw, 1.5rem);
+            display: grid;
+            grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+            gap: 1.25rem;
+            align-items: start;
+        }
+
+        .card {
+            background: var(--card-bg);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: clamp(1rem, 3vw, 1.35rem);
+            box-shadow: 0 4px 20px rgba(15, 23, 42, 0.035);
+            min-width: 0;
+        }
+
+        .card-title {
+            font-size: 0.94rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            padding-bottom: 0.7rem;
+            border-bottom: 1px solid #f1f5f9;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            flex-wrap: wrap;
+        }
+
+        .card-title-left {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .card-title-left i {
+            color: var(--primary);
+            font-size: 0.88rem;
+        }
+
+        /* Link Utama Diutamakan (Hanya muncul setelah terpublish) */
+        .priority-link-card {
+            display: none;
+            background: linear-gradient(135deg, #eff6ff 0%, #f0fdf4 100%);
+            border: 2px solid #34d399;
+            border-radius: var(--radius-md);
+            padding: 0.95rem 1rem;
+            margin-bottom: 1.1rem;
+            box-shadow: 0 6px 18px rgba(16, 185, 129, 0.12);
+        }
+
+        .priority-link-card.revealed {
+            display: block;
+            animation: congratsPop 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .priority-link-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            margin-bottom: 0.55rem;
+            flex-wrap: wrap;
+        }
+
+        .priority-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            background: var(--success-dark);
+            color: #ffffff;
+            font-size: 0.66rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            padding: 0.24rem 0.65rem;
+            border-radius: 50px;
+        }
+
+        .live-domain-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.65rem;
+            background: #ffffff;
+            border: 1px solid #a7f3d0;
+            border-radius: var(--radius-sm);
+            padding: 0.65rem 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .domain-url-display {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: clamp(0.84rem, 2.2vw, 0.95rem);
+            font-weight: 800;
+            color: var(--primary-dark);
+            word-break: break-all;
+            min-width: 0;
+            flex: 1;
+        }
+
+        .status-pill {
+            font-size: 0.7rem;
+            font-weight: 800;
+            padding: 0.25rem 0.65rem;
+            border-radius: 50px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+        }
+
+        .status-pill.draft {
+            background: #fef3c7;
+            color: #b45309;
+            border: 1px solid #fde68a;
+        }
+
+        .status-pill.live {
+            background: var(--success-light);
+            color: var(--success-dark);
+            border: 1px solid #a7f3d0;
+        }
+
+        /* Checklist Centang Rapih */
+        .checklist {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-bottom: 1.15rem;
+        }
+
+        .checklist li {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            font-size: 0.79rem;
+            background: #f8fafc;
+            padding: 0.6rem 0.85rem;
+            border-radius: var(--radius-sm);
+            border: 1px solid #e2e8f0;
+            flex-wrap: wrap;
+        }
+
+        .checklist-left {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            min-width: 0;
+        }
+
+        .checklist-key {
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .checklist-val {
+            font-weight: 700;
+            color: var(--text-main);
+            text-align: right;
+            word-break: break-word;
+            max-width: 100%;
+        }
+
+        .checklist li i.ok {
+            color: var(--success);
+            font-size: 0.9rem;
+            flex-shrink: 0;
+        }
+
+        /* Publish Progress Box */
+        .deploy-progress-box {
+            display: none;
+            background: #0f172a;
+            color: #f8fafc;
+            border-radius: var(--radius-md);
+            padding: 0.95rem 1rem;
+            margin-bottom: 1.1rem;
+            font-size: 0.78rem;
+        }
+
+        .deploy-progress-box.active {
+            display: block;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 6px;
+            background: #1e293b;
+            border-radius: 50px;
+            overflow: hidden;
+            margin-top: 0.6rem;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #3b82f6, #10b981);
+            transition: width 0.35s ease;
+        }
+
+        /* Animasi Selamat Saat Sudah Dipublish */
+        .congrats-banner {
+            display: none;
+            background: linear-gradient(135deg, #ecfdf5 0%, #d1fae5 100%);
+            border: 1.5px solid #34d399;
+            border-radius: var(--radius-md);
+            padding: 1rem 1.05rem;
+            margin-bottom: 1.1rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .congrats-banner.show {
+            display: flex;
+            align-items: center;
+            gap: 0.85rem;
+            animation: congratsPop 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes congratsPop {
+            0% {
+                opacity: 0;
+                transform: scale(0.92) translateY(10px);
+            }
+            65% {
+                transform: scale(1.02) translateY(-2px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+            }
+        }
+
+        .congrats-badge-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            flex-shrink: 0;
+            box-shadow: 0 8px 18px rgba(16, 185, 129, 0.35);
+            animation: trophyBounce 1.4s ease infinite;
+        }
+
+        @keyframes trophyBounce {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-4px) rotate(-6deg); }
+            50% { transform: translateY(0) rotate(0deg); }
+            75% { transform: translateY(-3px) rotate(6deg); }
+        }
+
+        .congrats-title {
+            font-size: 0.92rem;
+            font-weight: 800;
+            color: #065f46;
+            margin-bottom: 0.15rem;
+        }
+
+        .congrats-sub {
+            font-size: 0.76rem;
+            color: #047857;
+            font-weight: 600;
+            line-height: 1.4;
+            word-break: break-word;
+        }
+
+        /* Action Buttons Group */
+        .publish-actions-row {
+            display: flex;
+            gap: 0.6rem;
+            flex-wrap: wrap;
+        }
+
+        .publish-actions-row .btn-main-publish {
+            flex: 1;
+            min-width: 180px;
+            padding: 0.75rem 1.15rem;
+            font-size: 0.85rem;
+        }
+
+        .section-divider {
+            height: 1px;
+            background: #f1f5f9;
+            margin: 1.1rem 0 0.95rem 0;
+        }
+
+        .sub-section-label {
+            font-size: 0.73rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            color: var(--text-muted);
+            margin-bottom: 0.55rem;
+        }
+
+        .export-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.6rem;
+        }
+
+        /* Right Column: Mini Site Card Preview */
+        .site-snapshot-card {
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            background: #ffffff;
+            margin-bottom: 1rem;
+        }
+
+        .snapshot-hero {
+            padding: 1.15rem;
+            color: #ffffff;
+            background: linear-gradient(135deg, #0f172a 0%, #334155 100%);
+        }
+
+        .snapshot-tag {
+            display: inline-block;
+            font-size: 0.64rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            padding: 0.22rem 0.6rem;
+            border-radius: 50px;
+            background: rgba(255, 255, 255, 0.18);
+            margin-bottom: 0.5rem;
+        }
+
+        .snapshot-title {
+            font-size: 1.02rem;
+            font-weight: 800;
+            line-height: 1.3;
+            margin-bottom: 0.35rem;
+            word-break: break-word;
+        }
+
+        .snapshot-desc {
+            font-size: 0.78rem;
+            color: rgba(255, 255, 255, 0.88);
+            line-height: 1.5;
+            word-break: break-word;
+        }
+
+        .snapshot-body {
+            padding: 0.95rem 1.1rem;
+        }
+
+        .meta-row {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            line-height: 1.5;
+            word-break: break-word;
+        }
+
+        .meta-row strong {
+            color: var(--text-main);
+        }
+
+        .tip-box {
+            background: #f8fafc;
+            border: 1px solid #eef2f6;
+            border-radius: var(--radius-sm);
+            padding: 0.75rem 0.9rem;
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            line-height: 1.55;
+        }
+
+        .tip-box strong {
+            color: var(--text-main);
+        }
+
+        .empty-state-alert {
+            background: #fffbeb;
+            border: 1px solid #fcd34d;
+            color: #92400e;
+            padding: 0.8rem 1rem;
+            border-radius: var(--radius-md);
+            font-size: 0.78rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            display: none;
+        }
+
+        .empty-state-alert.visible {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            flex-wrap: wrap;
+        }
+
+        /* Pop-up Modal Kode HTML */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.62);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 0.85rem;
+            z-index: 120;
+        }
+
+        .modal-backdrop.active {
+            display: flex;
+            animation: fadeInBackdrop 0.2s ease;
+        }
+
+        @keyframes fadeInBackdrop {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .code-modal-card {
+            background: #ffffff;
+            border-radius: var(--radius-lg);
+            width: 100%;
+            max-width: 720px;
+            max-height: 88dvh;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+            box-shadow: 0 25px 60px rgba(15, 23, 42, 0.35);
+            animation: modalScaleIn 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes modalScaleIn {
+            from { opacity: 0; transform: scale(0.95) translateY(8px); }
+            to { opacity: 1; transform: scale(1) translateY(0); }
+        }
+
+        .code-modal-header {
+            padding: 0.9rem 1.15rem;
+            border-bottom: 1px solid var(--border-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+
+        .code-modal-title {
+            font-size: 0.9rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+        }
+
+        .code-modal-body {
+            padding: 0.9rem 1.15rem;
+            overflow: auto;
+            flex: 1;
+            background: #0f172a;
+        }
+
+        .html-code-textarea {
+            width: 100%;
+            min-height: 300px;
+            height: 100%;
+            background: #0f172a;
+            color: #e2e8f0;
+            border: 1px solid #1e293b;
+            border-radius: var(--radius-sm);
+            padding: 0.85rem;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 0.74rem;
+            line-height: 1.55;
+            resize: vertical;
+        }
+
+        .html-code-textarea:focus {
+            outline: 1.5px solid #3b82f6;
+        }
+
+        .code-modal-footer {
+            padding: 0.8rem 1.15rem;
+            border-top: 1px solid var(--border-subtle);
+            background: #f8fafc;
+            display: flex;
+            align-items: center;
+            justify-content: flex-end;
+            gap: 0.55rem;
+            flex-wrap: wrap;
+        }
+
+        .toast-msg {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%) translateY(20px);
+            background: #0f172a;
+            color: #ffffff;
+            padding: 0.58rem 1.05rem;
+            border-radius: 50px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            opacity: 0;
+            pointer-events: none;
+            transition: var(--transition);
+            z-index: 150;
+            box-shadow: 0 10px 25px rgba(15, 23, 42, 0.22);
+            max-width: calc(100vw - 2rem);
+            text-align: center;
+        }
+
+        .toast-msg.show {
+            opacity: 1;
+            transform: translateX(-50%) translateY(0);
+        }
+
+        @media (max-width: 860px) {
+            .publish-container {
+                grid-template-columns: 1fr;
+                margin-top: 1.15rem;
+            }
+        }
+
+        @media (max-width: 540px) {
+            .export-grid {
+                grid-template-columns: 1fr;
+            }
+            .top-bar .btn span {
+                display: none;
+            }
+            .live-domain-row .btn {
+                width: 100%;
+            }
+            .publish-actions-row .btn {
+                width: 100%;
+            }
+            .congrats-banner.show {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header class="top-bar">
+        <div class="top-left">
+            <a href="create.html" id="backToEditorLink" class="back-link">
+                <i class="fas fa-arrow-left"></i> Edit di /create
+            </a>
+            <div class="page-heading-wrap">
+                <h1>Publikasikan Website</h1>
+                <span id="headerSeoSubtitle">Menunggu data dari /create</span>
+            </div>
+        </div>
+        <button type="button" class="btn btn-outline" id="previewTabBtn">
+            <i class="fas fa-external-link-alt"></i> <span>Buka Pratinjau</span>
+        </button>
+    </header>
+
+    <main class="publish-container">
+        <!-- Kolom Kiri: Link Utama, Checklist & Publish -->
+        <section class="card">
+            <div class="card-title">
+                <span class="card-title-left"><i class="fas fa-rocket"></i> Status & Publikasi</span>
+                <span class="status-pill draft" id="publishStatusPill">
+                    <i class="fas fa-clock"></i> Siap Dipublish
+                </span>
+            </div>
+
+            <div class="empty-state-alert" id="noStorageAlert">
+                <span><i class="fas fa-info-circle"></i> Belum ada data diterima dari /create. Tekan Publish di /create untuk mengirim data.</span>
+                <a href="create.html" class="btn btn-primary" style="padding: 0.38rem 0.75rem; font-size: 0.74rem;">Buka /create</a>
+            </div>
+
+            <!-- Link Utama (Baru tampil setelah website terpublish) -->
+            <div class="priority-link-card" id="priorityLinkCard">
+                <div class="priority-link-top">
+                    <span class="priority-badge"><i class="fas fa-check-circle"></i> Link Website Aktif</span>
+                    <span style="font-size: 0.7rem; font-weight: 700; color: var(--success-dark);">SSL Aktif</span>
+                </div>
+                <div class="live-domain-row">
+                    <div class="domain-url-display">
+                        <i class="fas fa-link" style="color: var(--primary); font-size: 0.85rem; flex-shrink: 0;"></i>
+                        <span id="fullWebsiteUrl"></span>
+                    </div>
+                    <button type="button" class="btn btn-primary" id="copyLinkBtn" style="padding: 0.42rem 0.8rem; font-size: 0.75rem;">
+                        <i class="fas fa-copy"></i> Salin Link
+                    </button>
+                </div>
+            </div>
+
+            <!-- Centang Alamat Domain & Kelengkapan Rapih -->
+            <ul class="checklist" id="readinessChecklist">
+                <li>
+                    <div class="checklist-left">
+                        <i class="fas fa-check-circle ok"></i>
+                        <span class="checklist-key">Alamat Domain</span>
+                    </div>
+                    <span class="checklist-val" id="chkDomainText">-</span>
+                </li>
+                <li>
+                    <div class="checklist-left">
+                        <i class="fas fa-check-circle ok"></i>
+                        <span class="checklist-key">Judul SEO</span>
+                    </div>
+                    <span class="checklist-val" id="chkSeoText">-</span>
+                </li>
+                <li>
+                    <div class="checklist-left">
+                        <i class="fas fa-check-circle ok"></i>
+                        <span class="checklist-key">Aksi Tombol</span>
+                    </div>
+                    <span class="checklist-val" id="chkActionText">-</span>
+                </li>
+            </ul>
+
+            <div class="deploy-progress-box" id="deployProgressBox">
+                <div style="display: flex; justify-content: space-between; font-weight: 700; gap: 0.5rem;">
+                    <span id="deployStepLabel">Menyiapkan aset halaman...</span>
+                    <span id="deployPercentLabel">0%</span>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" id="progressFill"></div>
+                </div>
+            </div>
+
+            <!-- Animasi Selamat Saat Sudah Dipublish -->
+            <div class="congrats-banner" id="congratsBanner">
+                <div class="congrats-badge-icon">
+                    <i class="fas fa-award"></i>
+                </div>
+                <div>
+                    <div class="congrats-title">Selamat! Website Anda Sudah Dipublish</div>
+                    <div class="congrats-sub" id="congratsSubText">Tautan website Anda sudah aktif dan siap dibagikan.</div>
+                </div>
+            </div>
+
+            <div class="publish-actions-row">
+                <button type="button" class="btn btn-success btn-main-publish" id="startPublishBtn">
+                    <i class="fas fa-cloud-upload-alt"></i> Publish Website Sekarang
+                </button>
+                <button type="button" class="btn btn-outline" id="visitPublishedBtn" style="display: none;">
+                    <i class="fas fa-globe"></i> Buka Link
+                </button>
+            </div>
+
+            <div class="section-divider"></div>
+            <div class="sub-section-label">Ekspor & Kode HTML</div>
+
+            <div class="export-grid">
+                <button type="button" class="btn btn-outline" id="downloadHtmlBtn">
+                    <i class="fas fa-download"></i> Unduh File (.html)
+                </button>
+                <button type="button" class="btn btn-outline" id="copyHtmlCodeBtn">
+                    <i class="fas fa-code"></i> Salin Kode HTML
+                </button>
+            </div>
+        </section>
+
+        <!-- Kolom Kanan: Ringkasan Konten -->
+        <aside class="card">
+            <div class="card-title">
+                <span class="card-title-left"><i class="fas fa-file-alt"></i> Ringkasan Konten</span>
+            </div>
+
+            <div class="site-snapshot-card">
+                <div class="snapshot-hero" id="snapshotHero">
+                    <span class="snapshot-tag" id="snapTag">Halaman</span>
+                    <div class="snapshot-title" id="snapTitle">Judul belum diatur</div>
+                    <p class="snapshot-desc" id="snapDesc">Deskripsi akan tampil setelah data dikirim dari /create.</p>
+                </div>
+                <div class="snapshot-body">
+                    <div class="meta-row">
+                        <strong>SEO Title:</strong> <span id="snapSeoTitle">-</span>
+                    </div>
+                    <div class="meta-row" id="snapActiveLinkRow" style="margin-top: 0.45rem; display: none;">
+                        <strong>Link Aktif:</strong> <span id="snapActiveLink"></span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="tip-box">
+                <strong>Info Publikasi:</strong> Link website akan muncul setelah Anda menekan <strong>Publish Website Sekarang</strong> hingga proses selesai.
+            </div>
+        </aside>
+    </main>
+
+    <!-- Pop-up Modal Seluruh Kode HTML -->
+    <div class="modal-backdrop" id="htmlCodeModal">
+        <div class="code-modal-card">
+            <div class="code-modal-header">
+                <span class="code-modal-title">
+                    <i class="fas fa-code" style="color: var(--primary);"></i> Seluruh Kode HTML Website
+                </span>
+                <button type="button" class="btn btn-outline" id="closeCodeModalBtn" style="padding: 0.35rem 0.65rem;">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="code-modal-body">
+                <textarea class="html-code-textarea" id="fullHtmlCodeArea" readonly spellcheck="false"></textarea>
+            </div>
+            <div class="code-modal-footer">
+                <button type="button" class="btn btn-outline" id="cancelCodeModalBtn">Tutup</button>
+                <button type="button" class="btn btn-primary" id="confirmCopyCodeBtn">
+                    <i class="fas fa-copy"></i> Salin Semua Kode
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div class="toast-msg" id="toastMsg">Tersalin ke papan klip</div>
+
+    <script>
+        const STORAGE_KEY = 'sitenexs_web_builder_state_v3';
+        const PUBLISH_SIGNAL_KEY = 'sitenexs_publish_payload';
+
+        const EMPTY_STATE = {
+            domainName: '',
+            domainExt: '.sitenexs.site',
+            seoTitle: '',
+            brand: '',
+            navCta: 'Hubungi',
+            contactTitle: 'Hubungi Kami',
+            contactDesc: '',
+            bottomWaText: 'Chat Sekarang',
+            currentPageId: 'home',
+            sitePages: []
+        };
+
+        let currentState = { ...EMPTY_STATE };
+        let hasIncomingData = false;
+        let isPublished = false;
+
+        function showToast(text) {
+            const toast = document.getElementById('toastMsg');
+            toast.textContent = text;
+            toast.classList.add('show');
+            setTimeout(() => toast.classList.remove('show'), 2200);
+        }
+
+        function escapeHtml(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;');
+        }
+
+        function normalizeIncomingPayload(rawData) {
+            if (!rawData || typeof rawData !== 'object') return null;
+            const source = rawData.state && typeof rawData.state === 'object' ? rawData.state : rawData;
+            const pages = Array.isArray(source.sitePages)
+                ? source.sitePages
+                : (Array.isArray(source.pages) ? source.pages : []);
+
+            return {
+                domainName: source.domainName || source.domain || '',
+                domainExt: source.domainExt || '.sitenexs.site',
+                seoTitle: source.seoTitle || '',
+                brand: source.brand || source.brandName || '',
+                navCta: source.navCta || 'Hubungi',
+                contactTitle: source.contactTitle || 'Hubungi Kami',
+                contactDesc: source.contactDesc || '',
+                bottomWaText: source.bottomWaText || 'Chat Sekarang',
+                currentPageId: source.currentPageId || (pages[0] && pages[0].id) || 'home',
+                sitePages: pages
+            };
+        }
+
+        function getDomainInfo(state) {
+            const cleanDomain = (state.domainName || '')
+                .toLowerCase()
+                .replace(/^https?:\/\//, '')
+                .replace(/\/.*$/, '')
+                .replace(/\.sitenexs\.site$/i, '')
+                .replace(/[^a-z0-9-]/g, '')
+                .replace(/^-+|-+$/g, '');
+
+            const ext = state.domainExt || '.sitenexs.site';
+            const host = cleanDomain ? `${cleanDomain}${ext}` : '';
+            const fullUrl = host ? `https://${host}` : '';
+            return { cleanDomain: cleanDomain || 'website', ext, host, fullUrl };
+        }
+
+        function syncPublishedLinkVisibility() {
+            const dom = getDomainInfo(currentState);
+            const linkCard = document.getElementById('priorityLinkCard');
+            const snapLinkRow = document.getElementById('snapActiveLinkRow');
+            const urlTextEl = document.getElementById('fullWebsiteUrl');
+            const snapLinkEl = document.getElementById('snapActiveLink');
+
+            if (isPublished && dom.fullUrl) {
+                urlTextEl.textContent = dom.fullUrl;
+                snapLinkEl.textContent = dom.fullUrl;
+                linkCard.classList.add('revealed');
+                snapLinkRow.style.display = 'block';
+                document.getElementById('congratsSubText').textContent = `Website Anda aktif di ${dom.fullUrl} dan siap dibagikan.`;
+            } else {
+                urlTextEl.textContent = '';
+                snapLinkEl.textContent = '';
+                linkCard.classList.remove('revealed');
+                snapLinkRow.style.display = 'none';
+                document.getElementById('congratsSubText').textContent = 'Website Anda sudah dipublish dan siap dibagikan.';
+            }
+        }
+
+        function renderPublishView(state, foundData) {
+            currentState = state;
+            hasIncomingData = Boolean(foundData);
+
+            const pages = Array.isArray(state.sitePages) ? state.sitePages : [];
+            const activePage = pages.find(p => p.id === state.currentPageId) || pages[0] || {};
+            const dom = getDomainInfo(state);
+
+            document.getElementById('noStorageAlert').classList.toggle('visible', !hasIncomingData);
+
+            document.getElementById('headerSeoSubtitle').textContent = dom.host
+                ? `Domain: ${dom.host}`
+                : 'Menunggu data dari /create';
+
+            document.getElementById('chkDomainText').textContent = dom.host || 'Belum diatur';
+            document.getElementById('chkSeoText').textContent = state.seoTitle || state.brand || 'Belum diatur';
+
+            const actionLabelMap = {
+                wa: `WhatsApp (${activePage.waNumber || 'belum diatur'})`,
+                url: `Link (${activePage.customUrl || 'belum diatur'})`,
+                page: 'Navigasi Halaman'
+            };
+            document.getElementById('chkActionText').textContent = activePage.actionType
+                ? (actionLabelMap[activePage.actionType] || activePage.actionType)
+                : 'Belum diatur';
+
+            document.getElementById('snapshotHero').style.background =
+                `linear-gradient(135deg, #0f172a 0%, ${activePage.themeColor || '#2563eb'} 100%)`;
+            document.getElementById('snapTag').textContent = activePage.tag || 'Halaman';
+            document.getElementById('snapTitle').textContent = activePage.title || 'Judul belum diatur';
+            document.getElementById('snapDesc').textContent = activePage.desc || 'Deskripsi akan tampil setelah data dikirim dari /create.';
+            document.getElementById('snapSeoTitle').textContent = state.seoTitle || state.brand || '-';
+
+            syncPublishedLinkVisibility();
+        }
+
+        function loadInitialData() {
+            // 1. Cek hash URL (#publish-data=...)
+            try {
+                if (window.location.hash && window.location.hash.includes('publish-data=')) {
+                    const encoded = window.location.hash.split('publish-data=')[1];
+                    const parsed = JSON.parse(decodeURIComponent(encoded));
+                    const normalized = normalizeIncomingPayload(parsed);
+                    if (normalized) {
+                        localStorage.setItem(PUBLISH_SIGNAL_KEY, JSON.stringify(normalized));
+                        localStorage.setItem(STORAGE_KEY, JSON.stringify(normalized));
+                        return { state: normalized, found: true };
+                    }
+                }
+            } catch (err) {
+                console.warn('Gagal membaca hash publish-data:', err);
+            }
+
+            // 2. Cek window.name
+            try {
+                if (window.name && window.name.startsWith('SITENEXS_PUBLISH:')) {
+                    const rawName = window.name.slice('SITENEXS_PUBLISH:'.length);
+                    const parsed = JSON.parse(rawName);
+                    const normalized = normalizeIncomingPayload(parsed);
+                    if (normalized) {
+                        localStorage.setItem(PUBLISH_SIGNAL_KEY, JSON.stringify(normalized));
+                        localStorage.setItem(STORAGE_KEY, JSON.stringify(normalized));
+                        return { state: normalized, found: true };
+                    }
+                }
+            } catch (err) {
+                console.warn('Gagal membaca window.name:', err);
+            }
+
+            // 3. Cek localStorage
+            try {
+                const pubRaw = localStorage.getItem(PUBLISH_SIGNAL_KEY);
+                if (pubRaw) {
+                    const normalized = normalizeIncomingPayload(JSON.parse(pubRaw));
+                    if (normalized) return { state: normalized, found: true };
+                }
+
+                const builderRaw = localStorage.getItem(STORAGE_KEY);
+                if (builderRaw) {
+                    const normalized = normalizeIncomingPayload(JSON.parse(builderRaw));
+                    if (normalized) return { state: normalized, found: true };
+                }
+            } catch (err) {
+                console.warn('Gagal membaca localStorage:', err);
+            }
+
+            return { state: { ...EMPTY_STATE }, found: false };
+        }
+
+        // Listener saat /create mengirim data publish melalui postMessage atau storage
+        window.addEventListener('message', (event) => {
+            const payload = event.data;
+            if (!payload || typeof payload !== 'object') return;
+            if (payload.type === 'SITENEXS_PUBLISH' || payload.action === 'publish' || payload.sitePages) {
+                const normalized = normalizeIncomingPayload(payload.data || payload);
+                if (normalized) {
+                    localStorage.setItem(PUBLISH_SIGNAL_KEY, JSON.stringify(normalized));
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(normalized));
+                    renderPublishView(normalized, true);
+                    showToast('Data publish diterima dari /create!');
+                }
+            }
+        });
+
+        window.addEventListener('storage', (event) => {
+            if (event.key === PUBLISH_SIGNAL_KEY || event.key === STORAGE_KEY) {
+                if (!event.newValue) return;
+                try {
+                    const normalized = normalizeIncomingPayload(JSON.parse(event.newValue));
+                    if (normalized) {
+                        renderPublishView(normalized, true);
+                        showToast('Data terbaru dari /create dimuat!');
+                    }
+                } catch (err) {
+                    console.warn('Gagal sinkronisasi storage:', err);
+                }
+            }
+        });
+
+        function resolveButtonHref(page, pages) {
+            if (page.actionType === 'url') {
+                const u = (page.customUrl || '').trim();
+                if (!u || u === 'https://') return { href: '#', external: false, targetPage: '' };
+                return { href: /^https?:\/\//i.test(u) ? u : 'https://' + u, external: true, targetPage: '' };
+            }
+            if (page.actionType === 'page') {
+                const tid = pages.some(p => p.id === page.targetPageId) ? page.targetPageId : (pages[0] && pages[0].id) || 'home';
+                return { href: '#page-' + tid, external: false, targetPage: tid };
+            }
+            const num = (page.waNumber || '').replace(/[^0-9]/g, '');
+            const msg = encodeURIComponent(page.waMessage || '');
+            return { href: num ? `https://wa.me/${num}?text=${msg}` : '#', external: Boolean(num), targetPage: '' };
+        }
+
+        function generateExportedHtml() {
+            const pages = Array.isArray(currentState.sitePages) ? currentState.sitePages : [];
+            const pagesHtml = pages.map((p, idx) => {
+                const btnMeta = resolveButtonHref(p, pages);
+                const iconClass = p.actionType === 'url' ? 'fas fa-link' : (p.actionType === 'page' ? '' : 'fab fa-whatsapp');
+                const itemsHtml = (p.items || []).map(it => `
+                    <div class="card-item">
+                        ${it.img ? `<img src="${escapeHtml(it.img)}" alt="${escapeHtml(it.title)}">` : ''}
+                        <div class="card-body">
+                            ${it.title ? `<h3>${escapeHtml(it.title)}</h3>` : ''}
+                            ${it.price ? `<div class="price">${escapeHtml(it.price)}</div>` : ''}
+                            ${it.desc ? `<p>${escapeHtml(it.desc)}</p>` : ''}
+                        </div>
+                    </div>
+                `).join('');
+
+                const navTabsHtml = pages.length > 1 ? `
+                    <div class="sub-nav">
+                        ${pages.map(tab => `
+                            <button type="button" class="${tab.id === p.id ? 'active' : ''}" data-go-page="${tab.id}">${escapeHtml(tab.name)}</button>
+                        `).join('')}
+                    </div>
+                ` : '';
+
+                const ctaAttrs = btnMeta.targetPage
+                    ? `data-go-page="${btnMeta.targetPage}"`
+                    : (btnMeta.external ? `target="_blank" rel="noopener noreferrer"` : '');
+
+                return `
+                <section class="page-view" id="view-${p.id}" style="display:${idx === 0 ? 'block' : 'none'}; --theme:${p.themeColor || '#2563eb'};">
+                    <header class="site-nav">
+                        <div class="brand-box">
+                            <span class="logo-badge">${escapeHtml((currentState.brand || 'W').charAt(0).toUpperCase())}</span>
+                            <strong>${escapeHtml(currentState.brand || '')}</strong>
+                        </div>
+                        <a href="#kontak-${p.id}" class="btn-theme">${escapeHtml(currentState.navCta || 'Hubungi')}</a>
+                    </header>
+                    ${navTabsHtml}
+                    <div class="hero-box ${p.layout || 'layout-split'}">
+                        <div class="hero-text">
+                            ${p.tag ? `<span class="tag">${escapeHtml(p.tag)}</span>` : ''}
+                            <h1>${escapeHtml(p.title || '')}</h1>
+                            <p>${escapeHtml(p.desc || '')}</p>
+                            <a href="${btnMeta.href}" class="btn-theme btn-lg" ${ctaAttrs}>
+                                ${iconClass ? `<i class="${iconClass}"></i>` : ''}
+                                <span>${escapeHtml(p.cta || 'Hubungi Kami')}</span>
+                            </a>
+                        </div>
+                        ${p.heroImg ? `<div class="hero-media"><img src="${escapeHtml(p.heroImg)}" alt="${escapeHtml(p.title)}"></div>` : ''}
+                    </div>
+                    ${itemsHtml ? `<div class="sec-box"><h2>${escapeHtml(p.sec || '')}</h2><div class="cards-grid">${itemsHtml}</div></div>` : ''}
+                    <div class="contact-box" id="kontak-${p.id}">
+                        <h3>${escapeHtml(currentState.contactTitle || 'Hubungi Kami')}</h3>
+                        <p>${escapeHtml(currentState.contactDesc || '')}</p>
+                        <a href="${btnMeta.href}" class="btn-theme" ${ctaAttrs}>
+                            ${iconClass ? `<i class="${iconClass}"></i>` : ''}
+                            <span>${escapeHtml(currentState.bottomWaText || 'Chat Sekarang')}</span>
+                        </a>
+                    </div>
+                    <footer class="site-footer">
+                        &copy; 2026 ${escapeHtml(currentState.brand || '')} • Dibuat dengan Sitenexs
+                    </footer>
+                </section>`;
+            }).join('\n');
+
+            return `<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>${escapeHtml(currentState.seoTitle || currentState.brand || 'Website')}</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; color: #0f172a; background: #ffffff; line-height: 1.55; }
+        .page-view { max-width: 1024px; margin: 0 auto; min-height: 100vh; display: flex; flex-direction: column; }
+        .site-nav { display: flex; align-items: center; justify-content: space-between; padding: 1rem 1.25rem; border-bottom: 1px solid #f1f5f9; position: sticky; top: 0; background: rgba(255,255,255,0.95); backdrop-filter: blur(8px); }
+        .brand-box { display: flex; align-items: center; gap: 0.55rem; }
+        .logo-badge { width: 32px; height: 32px; border-radius: 8px; background: var(--theme); color: #fff; display: inline-flex; align-items: center; justify-content: center; font-weight: 800; }
+        .sub-nav { display: flex; gap: 0.45rem; padding: 0.55rem 1.25rem; background: #f8fafc; border-bottom: 1px solid #e2e8f0; overflow-x: auto; }
+        .sub-nav button { border: 1px solid #cbd5e1; background: #fff; padding: 0.3rem 0.75rem; border-radius: 50px; font-family: inherit; font-size: 0.75rem; font-weight: 700; cursor: pointer; }
+        .sub-nav button.active { background: var(--theme); border-color: var(--theme); color: #fff; }
+        .btn-theme { display: inline-flex; align-items: center; gap: 0.4rem; background: var(--theme); color: #fff; text-decoration: none; padding: 0.5rem 0.9rem; border-radius: 9px; font-weight: 700; font-size: 0.82rem; }
+        .btn-lg { padding: 0.72rem 1.3rem; font-size: 0.92rem; }
+        .hero-box { padding: 2rem 1.25rem; display: flex; flex-direction: column; gap: 1.5rem; background: linear-gradient(180deg, #f8fafc 0%, #fff 100%); }
+        @media (min-width: 768px) { .hero-box.layout-split { display: grid; grid-template-columns: 1.1fr 0.9fr; align-items: center; padding: 3rem 2rem; } }
+        .hero-box.layout-center, .hero-box.layout-square, .hero-box.layout-minimal { text-align: center; align-items: center; }
+        .hero-box.layout-center .hero-media { width: 120px; height: 120px; border-radius: 50%; overflow: hidden; order: -1; }
+        .hero-box.layout-square .hero-media { width: 135px; height: 135px; border-radius: 24px; overflow: hidden; order: -1; }
+        .hero-box.layout-minimal .hero-media { display: none; }
+        .hero-box.layout-banner { position: relative; padding: 0; background: #0f172a; color: #fff; }
+        .hero-box.layout-banner .hero-media { order: -1; }
+        .hero-box.layout-banner .hero-media img { height: 270px; opacity: 0.5; border-radius: 0; }
+        .hero-box.layout-banner .hero-text { padding: 1.75rem 1.25rem; margin-top: -4rem; position: relative; z-index: 2; }
+        .tag { display: inline-block; font-size: 0.72rem; font-weight: 800; text-transform: uppercase; color: var(--theme); background: rgba(37,99,235,0.1); padding: 0.25rem 0.7rem; border-radius: 50px; margin-bottom: 0.55rem; }
+        .hero-box.layout-banner .tag { background: var(--theme); color: #fff; }
+        .hero-text h1 { font-size: clamp(1.45rem, 4vw, 2.25rem); font-weight: 800; margin-bottom: 0.55rem; }
+        .hero-text p { color: #475569; margin-bottom: 1.1rem; }
+        .hero-box.layout-banner .hero-text p { color: #e2e8f0; }
+        .hero-media img { width: 100%; height: 230px; object-fit: cover; border-radius: 14px; display: block; }
+        .sec-box { padding: 2rem 1.25rem; border-top: 1px solid #f1f5f9; }
+        .sec-box h2 { text-align: center; font-size: 1.25rem; font-weight: 800; margin-bottom: 1.2rem; }
+        .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 1.1rem; }
+        .card-item { border: 1px solid #e2e8f0; border-radius: 14px; overflow: hidden; background: #fff; }
+        .card-item img { width: 100%; height: 170px; object-fit: cover; display: block; }
+        .card-body { padding: 0.95rem; }
+        .card-body h3 { font-size: 0.98rem; font-weight: 800; margin-bottom: 0.2rem; }
+        .card-body .price { font-size: 0.85rem; font-weight: 700; color: var(--theme); margin-bottom: 0.35rem; }
+        .card-body p { font-size: 0.84rem; color: #64748b; }
+        .contact-box { margin: 0 1.25rem 2rem 1.25rem; padding: 1.4rem; border-radius: 14px; background: #f8fafc; border: 1px solid #e2e8f0; text-align: center; }
+        .contact-box h3 { font-size: 1rem; font-weight: 800; margin-bottom: 0.25rem; }
+        .contact-box p { font-size: 0.84rem; color: #64748b; margin-bottom: 0.8rem; }
+        .site-footer { margin-top: auto; background: #0f172a; color: #94a3b8; text-align: center; padding: 1.25rem; font-size: 0.8rem; }
+    </style>
+</head>
+<body>
+    ${pagesHtml}
+    <script>
+        document.addEventListener('click', function(e) {
+            const btn = e.target.closest('[data-go-page]');
+            if (!btn) return;
+            const targetId = btn.getAttribute('data-go-page');
+            const el = document.getElementById('view-' + targetId);
+            if (!el) return;
+            e.preventDefault();
+            document.querySelectorAll('.page-view').forEach(v => v.style.display = 'none');
+            el.style.display = 'flex';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    <\/script>
+</body>
+</html>`;
+        }
+
+        function openLiveBlobPreview() {
+            const blob = new Blob([generateExportedHtml()], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            window.open(url, '_blank', 'noopener');
+        }
+
+        document.getElementById('previewTabBtn').addEventListener('click', openLiveBlobPreview);
+        document.getElementById('visitPublishedBtn').addEventListener('click', openLiveBlobPreview);
+
+        document.getElementById('copyLinkBtn').addEventListener('click', () => {
+            const dom = getDomainInfo(currentState);
+            if (!isPublished || !dom.fullUrl) {
+                showToast('Publish website terlebih dahulu untuk mendapatkan link');
+                return;
+            }
+            navigator.clipboard.writeText(dom.fullUrl);
+            showToast('Link website disalin!');
+        });
+
+        const htmlCodeModal = document.getElementById('htmlCodeModal');
+        const fullHtmlCodeArea = document.getElementById('fullHtmlCodeArea');
+
+        function openHtmlCodePopup() {
+            fullHtmlCodeArea.value = generateExportedHtml();
+            htmlCodeModal.classList.add('active');
+        }
+
+        function closeHtmlCodePopup() {
+            htmlCodeModal.classList.remove('active');
+        }
+
+        document.getElementById('copyHtmlCodeBtn').addEventListener('click', openHtmlCodePopup);
+        document.getElementById('closeCodeModalBtn').addEventListener('click', closeHtmlCodePopup);
+        document.getElementById('cancelCodeModalBtn').addEventListener('click', closeHtmlCodePopup);
+        htmlCodeModal.addEventListener('click', (e) => {
+            if (e.target === htmlCodeModal) closeHtmlCodePopup();
+        });
+
+        document.getElementById('confirmCopyCodeBtn').addEventListener('click', () => {
+            fullHtmlCodeArea.select();
+            navigator.clipboard.writeText(fullHtmlCodeArea.value);
+            showToast('Seluruh kode HTML disalin!');
+        });
+
+        document.getElementById('downloadHtmlBtn').addEventListener('click', () => {
+            const dom = getDomainInfo(currentState);
+            const blob = new Blob([generateExportedHtml()], { type: 'text/html;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${dom.cleanDomain}-website.html`;
+            a.click();
+            URL.revokeObjectURL(url);
+            showToast(`File ${dom.cleanDomain}-website.html diunduh!`);
+        });
+
+        const startPublishBtn = document.getElementById('startPublishBtn');
+        const deployProgressBox = document.getElementById('deployProgressBox');
+        const deployStepLabel = document.getElementById('deployStepLabel');
+        const deployPercentLabel = document.getElementById('deployPercentLabel');
+        const progressFill = document.getElementById('progressFill');
+        const congratsBanner = document.getElementById('congratsBanner');
+
+        startPublishBtn.addEventListener('click', () => {
+            const dom = getDomainInfo(currentState);
+            const pagesCount = Array.isArray(currentState.sitePages) ? currentState.sitePages.length : 0;
+
+            startPublishBtn.disabled = true;
+            congratsBanner.classList.remove('show');
+            progressFill.style.width = '0%';
+            deployProgressBox.classList.add('active');
+
+            const steps = [
+                { pct: 25, label: dom.host ? `Memverifikasi domain ${dom.host}...` : 'Memverifikasi konfigurasi...' },
+                { pct: 60, label: `Menyusun ${pagesCount} halaman & aset...` },
+                { pct: 88, label: 'Mengaktifkan SSL & optimasi SEO...' },
+                { pct: 100, label: 'Website berhasil dipublikasikan!' }
+            ];
+
+            let idx = 0;
+            const timer = setInterval(() => {
+                const current = steps[idx];
+                progressFill.style.width = current.pct + '%';
+                deployPercentLabel.textContent = current.pct + '%';
+                deployStepLabel.textContent = current.label;
+                idx++;
+
+                if (idx >= steps.length) {
+                    clearInterval(timer);
+                    isPublished = true;
+                    syncPublishedLinkVisibility();
+                    startPublishBtn.disabled = false;
+                    startPublishBtn.innerHTML = '<i class="fas fa-sync-alt"></i> Publish Ulang';
+                    const pill = document.getElementById('publishStatusPill');
+                    pill.className = 'status-pill live';
+                    pill.innerHTML = '<i class="fas fa-check-circle"></i> Live / Aktif';
+                    document.getElementById('visitPublishedBtn').style.display = 'inline-flex';
+                    congratsBanner.classList.add('show');
+                    showToast(dom.host ? `Selamat! ${dom.host} sudah aktif!` : 'Selamat! Website sudah aktif!');
+                }
+            }, 420);
+        });
+
+        const initial = loadInitialData();
+        renderPublishView(initial.state, initial.found);
+    </script>
+</body>
+</html>
