@@ -123,6 +123,21 @@
             white-space: nowrap;
         }
 
+        .save-indicator {
+            font-size: 0.68rem;
+            font-weight: 700;
+            color: #059669;
+            background: #ecfdf5;
+            border: 1px solid #a7f3d0;
+            padding: 0.22rem 0.5rem;
+            border-radius: 50px;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.25rem;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
         .header-center {
             display: flex;
             align-items: center;
@@ -202,7 +217,7 @@
             box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25);
         }
 
-        /* Floating Undo Bar saat ada fitur yang dihapus/dikosongkan */
+        /* Floating Undo Bar */
         .undo-toast {
             position: fixed;
             top: 64px;
@@ -254,7 +269,7 @@
         /* Center Workspace Stage */
         .preview-stage {
             flex: 1;
-            padding: 0.8rem 1rem 6.5rem 1rem;
+            padding: 0.8rem 1rem 6.8rem 1rem;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -268,7 +283,7 @@
             font-weight: 600;
             padding: 0.35rem 0.85rem;
             border-radius: 50px;
-            margin-bottom: 0.85rem;
+            margin-bottom: 0.65rem;
             display: inline-flex;
             align-items: center;
             gap: 0.4rem;
@@ -277,8 +292,49 @@
             max-width: 94vw;
         }
 
+        /* Page Switcher Bar (Jika user membuat lebih dari 1 halaman) */
+        .page-switcher-bar {
+            display: none;
+            align-items: center;
+            gap: 0.35rem;
+            background: rgba(255, 255, 255, 0.92);
+            padding: 0.3rem 0.45rem;
+            border-radius: 50px;
+            border: 1px solid #cbd5e1;
+            margin-bottom: 0.75rem;
+            max-width: 94vw;
+            overflow-x: auto;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+        }
+
+        .page-switcher-bar.visible {
+            display: inline-flex;
+        }
+
+        .page-tab-btn {
+            border: none;
+            background: transparent;
+            padding: 0.28rem 0.7rem;
+            border-radius: 50px;
+            font-family: inherit;
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: #475569;
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            white-space: nowrap;
+            transition: var(--transition);
+        }
+
+        .page-tab-btn.active {
+            background: var(--primary);
+            color: #ffffff;
+        }
+
         /* =========================================================
-           BINGKAI HP PROPORSONAL (336x620px) + BROWSER ASLI
+           BINGKAI HP PROPORSONAL (336x620px) TANPA FOOTER BROWSER
            ========================================================= */
         .phone-stage-scaler {
             display: flex;
@@ -303,7 +359,6 @@
             transition: transform 0.25s ease, box-shadow 0.25s ease;
         }
 
-        /* Tombol Fisik Sisi Kiri */
         .phone-mockup::before {
             content: '';
             position: absolute;
@@ -320,7 +375,6 @@
                 0 91px 0 #475569;
         }
 
-        /* Tombol Fisik Sisi Kanan */
         .phone-mockup::after {
             content: '';
             position: absolute;
@@ -390,7 +444,7 @@
             font-size: 0.65rem;
         }
 
-        /* Address Bar Mirip Browser Asli (Chrome/Safari Mobile) */
+        /* Address Bar Atas */
         .phone-browser-bar {
             background: #f8fafc;
             border-bottom: 1px solid #e2e8f0;
@@ -452,7 +506,7 @@
             white-space: nowrap;
         }
 
-        /* Scrollable Viewport: isi web bisa di-scroll & meneruskan scroll ke halaman */
+        /* Scrollable Viewport */
         .phone-viewport {
             flex: 1;
             overflow-y: auto;
@@ -471,66 +525,6 @@
             border-radius: 4px;
         }
 
-        /* Bottom Browser Toolbar & Home Indicator Mirip Browser Asli */
-        .phone-browser-bottom-bar {
-            background: rgba(248, 250, 252, 0.96);
-            backdrop-filter: blur(8px);
-            border-top: 1px solid #e2e8f0;
-            padding: 0.36rem 1.1rem 0.22rem 1.1rem;
-            display: flex;
-            align-items: center;
-            justify-content: space-between;
-            color: #3b82f6;
-            font-size: 0.82rem;
-            flex-shrink: 0;
-        }
-
-        .browser-nav-btn {
-            background: transparent;
-            border: none;
-            color: #2563eb;
-            font-size: 0.82rem;
-            cursor: pointer;
-            padding: 0.2rem 0.35rem;
-            border-radius: 6px;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .browser-nav-btn.disabled {
-            color: #cbd5e1;
-            cursor: default;
-        }
-
-        .browser-tab-count {
-            border: 1.5px solid #2563eb;
-            border-radius: 5px;
-            width: 17px;
-            height: 17px;
-            font-size: 0.62rem;
-            font-weight: 800;
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-        }
-
-        .phone-home-indicator {
-            background: #f8fafc;
-            padding: 0.28rem 0 0.44rem 0;
-            display: flex;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-
-        .phone-home-indicator span {
-            width: 110px;
-            height: 4px;
-            background: #0f172a;
-            border-radius: 4px;
-            opacity: 0.85;
-        }
-
         /* =========================================================
            FLOATING DESIGN DOCK & DRAWER DI LUAR MOCKUP HP
            ========================================================= */
@@ -539,8 +533,8 @@
             bottom: 12px;
             left: 50%;
             transform: translateX(-50%);
-            width: calc(100% - 24px);
-            max-width: 440px;
+            width: calc(100% - 20px);
+            max-width: 540px;
             z-index: 120;
         }
 
@@ -549,10 +543,10 @@
             backdrop-filter: blur(14px);
             border: 1px solid #cbd5e1;
             border-radius: 16px;
-            padding: 0.4rem;
+            padding: 0.38rem;
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 0.35rem;
+            grid-template-columns: repeat(6, 1fr);
+            gap: 0.28rem;
             box-shadow: 0 12px 30px rgba(15, 23, 42, 0.2);
         }
 
@@ -560,28 +554,47 @@
             border: 1px solid transparent;
             background: #f8fafc;
             border-radius: 11px;
-            padding: 0.45rem 0.2rem;
+            padding: 0.42rem 0.15rem;
             font-family: inherit;
-            font-size: 0.7rem;
+            font-size: 0.66rem;
             font-weight: 700;
             color: #334155;
             cursor: pointer;
             display: flex;
             flex-direction: column;
             align-items: center;
+            justify-content: center;
             gap: 0.2rem;
             transition: var(--transition);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
         }
 
         .dock-btn i {
-            font-size: 0.9rem;
+            font-size: 0.86rem;
             color: var(--primary);
         }
 
-        .dock-btn:hover, .dock-btn.active {
+        .dock-btn:hover:not(:disabled), .dock-btn.active {
             background: var(--primary-light);
             border-color: var(--primary);
             color: var(--primary);
+        }
+
+        .dock-btn:disabled {
+            opacity: 0.42;
+            cursor: not-allowed;
+        }
+
+        .dock-btn.dock-reset i {
+            color: #dc2626;
+        }
+
+        .dock-btn.dock-reset:hover {
+            background: #fef2f2;
+            border-color: #fca5a5;
+            color: #dc2626;
         }
 
         /* Backdrop & Bottom Sheet di Luar Mockup HP */
@@ -617,7 +630,7 @@
             visibility: hidden;
             transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
             z-index: 115;
-            max-height: 68dvh;
+            max-height: 72dvh;
             overflow-y: auto;
         }
 
@@ -640,6 +653,9 @@
             font-size: 0.88rem;
             font-weight: 800;
             color: #0f172a;
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
         }
 
         .sheet-close {
@@ -682,6 +698,51 @@
             background: #ffffff;
             color: var(--primary);
             box-shadow: 0 2px 6px rgba(15, 23, 42, 0.08);
+        }
+
+        /* Pilihan Tujuan Aksi Tombol (3 Opsi) */
+        .action-type-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.45rem;
+            margin-bottom: 0.85rem;
+        }
+
+        .action-type-card {
+            border: 2px solid #e2e8f0;
+            border-radius: 11px;
+            padding: 0.55rem 0.35rem;
+            background: #ffffff;
+            cursor: pointer;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            text-align: center;
+            gap: 0.28rem;
+            font-family: inherit;
+            transition: var(--transition);
+        }
+
+        .action-type-card i {
+            font-size: 1rem;
+            color: #64748b;
+        }
+
+        .action-type-card span {
+            font-size: 0.7rem;
+            font-weight: 800;
+            color: #334155;
+            line-height: 1.2;
+        }
+
+        .action-type-card.active {
+            border-color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        .action-type-card.active i,
+        .action-type-card.active span {
+            color: var(--primary);
         }
 
         .design-grid-options {
@@ -832,9 +893,7 @@
 
         .phone-mockup.desktop-mode::before,
         .phone-mockup.desktop-mode::after,
-        .phone-mockup.desktop-mode .phone-status-bar,
-        .phone-mockup.desktop-mode .phone-browser-bottom-bar,
-        .phone-mockup.desktop-mode .phone-home-indicator {
+        .phone-mockup.desktop-mode .phone-status-bar {
             display: none;
         }
 
@@ -870,6 +929,13 @@
             background-color: #ffffff;
             color: #0f172a !important;
             padding: 0 4px;
+        }
+
+        .sp-hero-btn .editable-text:focus,
+        .sp-cta-small .editable-text:focus {
+            background-color: rgba(255, 255, 255, 0.95);
+            color: #0f172a !important;
+            outline: 2px solid #ffffff;
         }
 
         .editable-img-wrap {
@@ -909,7 +975,7 @@
         }
 
         /* =========================================================
-           DESAIN & TATA LETAK WEBSITE DI DALAM PREVIEW (COMPACT)
+           DESAIN & TATA LETAK WEBSITE DI DALAM PREVIEW
            ========================================================= */
         .site-preview-canvas {
             --site-theme: #d97706;
@@ -1088,7 +1154,7 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 0.4rem;
+            gap: 0.45rem;
             background: var(--site-theme);
             color: #ffffff;
             padding: 0.52rem 0.95rem;
@@ -1101,13 +1167,21 @@
             position: relative;
         }
 
-        .wa-edit-pill {
-            font-size: 0.6rem;
-            background: rgba(0, 0, 0, 0.24);
-            padding: 0.12rem 0.4rem;
-            border-radius: 50px;
-            margin-left: 0.2rem;
-            font-weight: 700;
+        .btn-action-gear {
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: rgba(0, 0, 0, 0.2);
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.62rem;
+            margin-left: 0.15rem;
+            transition: background 0.15s ease;
+        }
+
+        .sp-hero-btn:hover .btn-action-gear {
+            background: rgba(0, 0, 0, 0.35);
         }
 
         .sp-hero-img {
@@ -1256,7 +1330,18 @@
             font-size: 0.68rem;
         }
 
-        /* Form inside Domain/SEO/WA sheet */
+        .sp-footer a.sitenexs-footer-link {
+            color: #ffffff;
+            font-weight: 700;
+            text-decoration: underline;
+            text-underline-offset: 2px;
+        }
+
+        .sp-footer a.sitenexs-footer-link:hover {
+            color: #60a5fa;
+        }
+
+        /* Form inside sheet */
         .sheet-form-group {
             display: flex;
             flex-direction: column;
@@ -1344,13 +1429,20 @@
 
         @media (max-width: 480px) {
             .domain-badge-header {
-                max-width: 112px;
+                max-width: 105px;
                 font-size: 0.72rem;
                 padding: 0.32rem 0.45rem;
+            }
+            .save-indicator {
+                display: none;
             }
             .btn {
                 padding: 0.42rem 0.58rem;
                 font-size: 0.73rem;
+            }
+            .dock-btn {
+                font-size: 0.61rem;
+                padding: 0.38rem 0.1rem;
             }
         }
     </style>
@@ -1367,6 +1459,9 @@
                 <i class="fas fa-globe" style="color: var(--primary); flex-shrink: 0;"></i>
                 <span id="headerDomainText">tokokopi.sitenexs.site</span>
             </div>
+            <span class="save-indicator" id="saveIndicator" title="Semua perubahan tersimpan otomatis di perangkat Anda">
+                <i class="fas fa-check-circle"></i> Tersimpan
+            </span>
         </div>
 
         <div class="header-center" role="group" aria-label="Ukuran Pratinjau">
@@ -1379,9 +1474,6 @@
         </div>
 
         <div class="header-right">
-            <button type="button" class="btn btn-outline" id="undoHeaderBtn" style="display: none;" title="Kembalikan fitur yang dihapus">
-                <i class="fas fa-undo"></i> Undo
-            </button>
             <button type="button" class="btn btn-outline" id="openRealBrowserBtn" title="Buka Pratinjau di Browser Asli">
                 <i class="fas fa-external-link-alt"></i> Pratinjau
             </button>
@@ -1393,7 +1485,7 @@
 
     <!-- Floating Undo Toast -->
     <div class="undo-toast" id="undoToast">
-        <span id="undoToastLabel">Fitur dihapus karena teks kosong</span>
+        <span id="undoToastLabel">Perubahan dicatat</span>
         <button type="button" class="undo-action-btn" id="undoToastBtn">
             <i class="fas fa-undo"></i> Undo
         </button>
@@ -1406,10 +1498,13 @@
     <!-- Center Preview Stage -->
     <main class="preview-stage">
         <div class="tap-tip-banner">
-            <i class="fas fa-hand-pointer"></i> Kosongkan teks untuk hapus fitur • Ketuk tombol WA untuk ubah nomor
+            <i class="fas fa-hand-pointer"></i> Ketuk teks untuk edit • Perubahan otomatis tersimpan
         </div>
 
-        <!-- Bingkai HP Ukuran Proporsional (336x620px) dengan Tampilan Browser Asli -->
+        <!-- Tab Halaman (Muncul otomatis saat user membuat halaman baru) -->
+        <div class="page-switcher-bar" id="pageSwitcherBar"></div>
+
+        <!-- Bingkai HP Ukuran Proporsional (336x620px) Tanpa Footer Browser -->
         <div class="phone-stage-scaler" id="phoneStageScaler">
             <div class="phone-mockup" id="phoneMockup">
                 <div class="phone-screen">
@@ -1424,7 +1519,7 @@
                         </div>
                     </div>
 
-                    <!-- Address Bar Mirip Browser Mobile Asli -->
+                    <!-- Address Bar Atas -->
                     <div class="phone-browser-bar">
                         <button type="button" class="browser-top-icon" onclick="openRealBrowserPreview()" title="Buka di Browser Asli">
                             <i class="fas fa-external-link-alt"></i>
@@ -1457,10 +1552,12 @@
                                     <span class="sp-tag editable-text" id="pvTag" data-feature-label="Label Kategori" contenteditable="true" spellcheck="false">Kedai Kopi & Roastery</span>
                                     <h1 class="sp-title editable-text" id="pvTitle" data-feature-label="Judul Utama" contenteditable="true" spellcheck="false">Nikmati Seduhan Kopi Terbaik Setiap Hari</h1>
                                     <p class="sp-desc editable-text" id="pvDesc" data-feature-label="Deskripsi Utama" contenteditable="true" spellcheck="false">Biji kopi pilihan langsung dari petani lokal, disangrai segar dan disajikan hangat untuk menemani aktivitas Anda.</p>
-                                    <div class="sp-hero-btn" id="pvHeroActionBtn" data-wa-button="true" title="Ketuk untuk atur nomor WhatsApp & teks tombol">
-                                        <i class="fab fa-whatsapp"></i>
-                                        <span id="pvCtaText">Pesan via WhatsApp</span>
-                                        <span class="wa-edit-pill" id="pvWaBadge">62812...</span>
+
+                                    <!-- Tombol Utama Tanpa Nomor WA & Teks Tetap Bisa Diedit -->
+                                    <div class="sp-hero-btn" id="pvHeroActionBtn" data-action-button="true" title="Ketuk tombol untuk atur tujuan, atau ketuk teks untuk mengubah tulisan">
+                                        <i class="fab fa-whatsapp" id="pvCtaIcon"></i>
+                                        <span class="editable-text" id="pvCtaText" data-feature-label="Tombol Utama" contenteditable="true" spellcheck="false">Pesan via WhatsApp</span>
+                                        <span class="btn-action-gear" title="Atur Tujuan Tombol"><i class="fas fa-sliders-h"></i></span>
                                     </div>
                                 </div>
 
@@ -1480,42 +1577,19 @@
                                 </button>
                             </div>
 
-                            <div class="sp-contact-strip" id="kontak-preview" data-feature-block="Blok Kontak WA">
+                            <div class="sp-contact-strip" id="kontak-preview" data-feature-block="Blok Kontak">
                                 <div class="editable-text" id="pvContactTitle" data-feature-label="Judul Kontak" contenteditable="true" spellcheck="false" style="font-size: 0.82rem; font-weight: 800; margin-bottom: 0.2rem;">Tertarik & Ingin Bertanya?</div>
-                                <div class="editable-text" id="pvContactDesc" data-feature-label="Deskripsi Kontak" contenteditable="true" spellcheck="false" style="font-size: 0.72rem; color: #64748b; margin-bottom: 0.55rem;">Klik tombol di bawah untuk terhubung langsung via WhatsApp.</div>
-                                <span class="sp-cta-small" id="pvBottomWaBtn" data-wa-button="true" title="Ketuk untuk ubah nomor WhatsApp">
-                                    <i class="fab fa-whatsapp"></i> <span id="pvBottomWaText">Chat Sekarang</span>
+                                <div class="editable-text" id="pvContactDesc" data-feature-label="Deskripsi Kontak" contenteditable="true" spellcheck="false" style="font-size: 0.72rem; color: #64748b; margin-bottom: 0.55rem;">Klik tombol di bawah untuk terhubung langsung dengan kami.</div>
+                                <span class="sp-cta-small" id="pvBottomWaBtn" data-action-button="true" title="Ketuk tombol untuk atur tujuan, atau ketuk teks untuk mengubah tulisan">
+                                    <i class="fab fa-whatsapp" id="pvBottomCtaIcon"></i>
+                                    <span class="editable-text" id="pvBottomWaText" data-feature-label="Tombol Kontak Bawah" contenteditable="true" spellcheck="false">Chat Sekarang</span>
                                 </span>
                             </div>
 
                             <div class="sp-footer">
-                                &copy; 2026 <span id="pvFooterBrand">Kopi Nusantara</span> • Sitenexs Web Builder
+                                &copy; 2026 <span id="pvFooterBrand">Kopi Nusantara</span> • <a href="https://sitenexs.com" target="_blank" rel="noopener noreferrer" class="sitenexs-footer-link">Sitenexs</a> Web Builder
                             </div>
                         </div>
-                    </div>
-
-                    <!-- Bottom Browser Navigation Toolbar (Mirip Safari/Chrome Mobile Asli) -->
-                    <div class="phone-browser-bottom-bar">
-                        <button type="button" class="browser-nav-btn disabled" aria-label="Kembali">
-                            <i class="fas fa-chevron-left"></i>
-                        </button>
-                        <button type="button" class="browser-nav-btn disabled" aria-label="Maju">
-                            <i class="fas fa-chevron-right"></i>
-                        </button>
-                        <button type="button" class="browser-nav-btn" onclick="openRealBrowserPreview()" title="Buka Pratinjau Browser Asli">
-                            <i class="fas fa-arrow-up-from-bracket"></i>
-                        </button>
-                        <button type="button" class="browser-nav-btn" onclick="document.getElementById('phoneViewport').scrollTo({top: 0, behavior: 'smooth'})" title="Gulir ke Atas">
-                            <i class="fas fa-book-open"></i>
-                        </button>
-                        <button type="button" class="browser-nav-btn" onclick="openRealBrowserPreview()" title="Buka di Tab Browser Asli">
-                            <span class="browser-tab-count">1</span>
-                        </button>
-                    </div>
-
-                    <!-- Phone Bottom Home Indicator -->
-                    <div class="phone-home-indicator">
-                        <span></span>
                     </div>
                 </div>
             </div>
@@ -1614,30 +1688,81 @@
         </div>
     </div>
 
-    <!-- SHEET 5: EDIT TUJUAN TOMBOL WHATSAPP (MUNCUL SAAT TOMBOL WA DIKETUK) -->
-    <div class="external-bottom-sheet" id="sheetWhatsApp">
+    <!-- SHEET 5: POP-UP ATUR TUJUAN & TEKS TOMBOL (WA / WEBSITE / HALAMAN BARU) -->
+    <div class="external-bottom-sheet" id="sheetButtonAction">
         <div class="sheet-header">
-            <span class="sheet-title"><i class="fab fa-whatsapp" style="color: #10b981;"></i> Atur Tujuan Tombol WhatsApp</span>
+            <span class="sheet-title"><i class="fas fa-sliders-h" style="color: var(--primary);"></i> Pengaturan Tombol</span>
             <button type="button" class="sheet-close" onclick="closeAllSheets()"><i class="fas fa-times"></i></button>
         </div>
+
+        <!-- Edit Teks Tombol -->
         <div class="sheet-form-group">
-            <label class="sheet-label">Nomor WhatsApp Tujuan (Gunakan kode negara, misal 62812...)</label>
-            <input type="tel" id="inputWaNumber" class="sheet-input" value="6281234567890" placeholder="6281234567890">
+            <label class="sheet-label">Teks pada Tombol (Bisa juga diketik langsung di tombol)</label>
+            <input type="text" id="inputBtnText" class="sheet-input" value="Pesan via WhatsApp" placeholder="Contoh: Pesan Sekarang">
         </div>
+
+        <!-- Pilihan Tujuan Saat Tombol Dipencet -->
         <div class="sheet-form-group">
-            <label class="sheet-label">Teks Tombol Utama (Kosongkan untuk menghapus tombol)</label>
-            <input type="text" id="inputWaBtnText" class="sheet-input" value="Pesan via WhatsApp" placeholder="Contoh: Pesan via WhatsApp">
+            <label class="sheet-label">Tujuan Saat Tombol Dipencet</label>
+            <div class="action-type-grid" id="actionTypeGrid">
+                <button type="button" class="action-type-card active" data-action="wa">
+                    <i class="fab fa-whatsapp"></i>
+                    <span>Ke WhatsApp</span>
+                </button>
+                <button type="button" class="action-type-card" data-action="url">
+                    <i class="fas fa-link"></i>
+                    <span>Ke Website</span>
+                </button>
+                <button type="button" class="action-type-card" data-action="page">
+                    <i class="fas fa-file-alt"></i>
+                    <span>Buat Halaman</span>
+                </button>
+            </div>
         </div>
-        <div class="sheet-form-group">
-            <label class="sheet-label">Pesan Otomatis Saat Diklik</label>
-            <input type="text" id="inputWaMessage" class="sheet-input" value="Halo, saya tertarik dengan info di website Anda.">
+
+        <!-- OPSI 1: KE WHATSAPP -->
+        <div id="actionFieldsWa">
+            <div class="sheet-form-group">
+                <label class="sheet-label">Nomor WhatsApp Tujuan (Contoh: 6281234567890)</label>
+                <input type="tel" id="inputWaNumber" class="sheet-input" value="6281234567890" placeholder="6281234567890">
+            </div>
+            <div class="sheet-form-group">
+                <label class="sheet-label">Pesan Otomatis (Opsional)</label>
+                <input type="text" id="inputWaMessage" class="sheet-input" value="Halo, saya tertarik dengan info di website Anda.">
+            </div>
         </div>
-        <button type="button" class="btn btn-success" style="width: 100%;" onclick="closeAllSheets()">
-            <i class="fas fa-check"></i> Simpan Pengaturan WhatsApp
+
+        <!-- OPSI 2: KE WEBSITE / LINK -->
+        <div id="actionFieldsUrl" style="display: none;">
+            <div class="sheet-form-group">
+                <label class="sheet-label">Masukkan Link Website Tujuan</label>
+                <input type="url" id="inputCustomUrl" class="sheet-input" value="https://" placeholder="https://contohwebsite.com/katalog">
+            </div>
+        </div>
+
+        <!-- OPSI 3: BUAT HALAMAN LAGI -->
+        <div id="actionFieldsPage" style="display: none;">
+            <div class="sheet-form-group">
+                <label class="sheet-label">Judul Halaman Baru</label>
+                <div style="display: flex; gap: 0.4rem;">
+                    <input type="text" id="inputNewPageTitle" class="sheet-input" placeholder="Contoh: Daftar Harga / Promo">
+                    <button type="button" class="btn btn-primary" id="createNewPageBtn">
+                        <i class="fas fa-plus"></i> Buat
+                    </button>
+                </div>
+            </div>
+            <div class="sheet-form-group" id="targetPageSelectGroup">
+                <label class="sheet-label">Pilih Halaman Tujuan Tombol</label>
+                <select id="selectTargetPage" class="sheet-input"></select>
+            </div>
+        </div>
+
+        <button type="button" class="btn btn-success" style="width: 100%; margin-top: 0.25rem;" onclick="closeAllSheets()">
+            <i class="fas fa-check"></i> Simpan Pengaturan Tombol
         </button>
     </div>
 
-    <!-- Floating Toolbar di Luar Mockup HP -->
+    <!-- Floating Toolbar di Luar Mockup HP (Dengan Undo & Reset) -->
     <div class="external-dock-wrapper">
         <div class="external-dock">
             <button type="button" class="dock-btn" data-target="sheetDesign" onclick="toggleSheet('sheetDesign')">
@@ -1655,6 +1780,14 @@
             <button type="button" class="dock-btn" data-target="sheetDomain" onclick="toggleSheet('sheetDomain')">
                 <i class="fas fa-globe"></i>
                 <span>Domain</span>
+            </button>
+            <button type="button" class="dock-btn" id="dockUndoBtn" onclick="performUndo()" disabled title="Batalkan perubahan terakhir">
+                <i class="fas fa-undo"></i>
+                <span>Undo</span>
+            </button>
+            <button type="button" class="dock-btn dock-reset" id="dockResetBtn" onclick="resetAllBuilderData()" title="Reset semua editan ke awal">
+                <i class="fas fa-rotate-left"></i>
+                <span>Reset</span>
             </button>
         </div>
     </div>
@@ -1683,6 +1816,8 @@
     </div>
 
     <script>
+        const STORAGE_KEY = 'sitenexs_web_builder_state_v1';
+
         // Data 6 Template Desain (Bisnis & Portofolio)
         const TEMPLATES = [
             {
@@ -1818,143 +1953,533 @@
         let siteItems = [];
         let activeItemImageIndex = null;
         let hasUserEditedBrand = false;
+        let isRestoringState = false;
 
         // =========================================================
-        // SISTEM UNDO & AUTO-HILANGKAN FITUR SAAT TEKS KOSONG
+        // SISTEM MULTI-HALAMAN & STATE
+        // =========================================================
+        let sitePages = [
+            {
+                id: 'home',
+                name: 'Beranda',
+                slug: 'home',
+                tag: 'Kedai Kopi & Roastery',
+                title: 'Nikmati Seduhan Kopi Terbaik Setiap Hari',
+                desc: 'Biji kopi pilihan langsung dari petani lokal, disangrai segar dan disajikan hangat untuk menemani aktivitas Anda.',
+                cta: 'Pesan via WhatsApp',
+                heroImg: 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=80',
+                sec: 'Menu Favorit Kami',
+                items: [],
+                actionType: 'wa', // 'wa' | 'url' | 'page'
+                waNumber: '6281234567890',
+                waMessage: 'Halo, saya tertarik dengan info di website Anda.',
+                customUrl: 'https://',
+                targetPageId: 'home'
+            }
+        ];
+        let currentPageId = 'home';
+
+        function getCurrentPage() {
+            return sitePages.find(p => p.id === currentPageId) || sitePages[0];
+        }
+
+        function saveCurrentDOMToPageState() {
+            const page = getCurrentPage();
+            if (!page) return;
+            page.tag = document.getElementById('pvTag').textContent;
+            page.title = document.getElementById('pvTitle').textContent;
+            page.desc = document.getElementById('pvDesc').textContent;
+            page.cta = document.getElementById('pvCtaText').textContent;
+            page.heroImg = document.getElementById('pvHeroImg').src;
+            page.sec = document.getElementById('pvSecHeading').textContent;
+            page.items = JSON.parse(JSON.stringify(siteItems));
+        }
+
+        // =========================================================
+        // AUTO-SAVE LOCALSTORAGE & SNAPSHOT UNDO
         // =========================================================
         const undoStack = [];
+        let lastCommittedSnapshot = null;
+        let typingSnapshotTimer = null;
+        let saveBadgeTimer = null;
+
+        const saveIndicator = document.getElementById('saveIndicator');
+        const dockUndoBtn = document.getElementById('dockUndoBtn');
         const undoToast = document.getElementById('undoToast');
         const undoToastLabel = document.getElementById('undoToastLabel');
         const undoToastBtn = document.getElementById('undoToastBtn');
-        const undoHeaderBtn = document.getElementById('undoHeaderBtn');
         let undoToastTimer = null;
 
+        function buildFullBuilderState() {
+            saveCurrentDOMToPageState();
+            const hiddenIds = Array.from(document.querySelectorAll('.feature-hidden[id]')).map(el => el.id);
+            const activeLayout = ['layout-split', 'layout-center', 'layout-banner'].find(c =>
+                document.getElementById('pvHeroSection').classList.contains(c)
+            ) || 'layout-split';
+
+            return {
+                activeTemplateId,
+                activeDesignGoalFilter,
+                hasUserEditedBrand,
+                domainName: document.getElementById('editDomainName').value,
+                domainExt: document.getElementById('editDomainExt').value,
+                seoTitle: document.getElementById('seoTitle').value,
+                brand: document.getElementById('pvBrand').textContent,
+                navCta: document.getElementById('pvNavCta').textContent,
+                contactTitle: document.getElementById('pvContactTitle').textContent,
+                contactDesc: document.getElementById('pvContactDesc').textContent,
+                bottomWaText: document.getElementById('pvBottomWaText').textContent,
+                themeColor: getComputedStyle(document.getElementById('siteCanvas')).getPropertyValue('--site-theme').trim() || '#d97706',
+                heroLayout: activeLayout,
+                hiddenIds,
+                sitePages: JSON.parse(JSON.stringify(sitePages)),
+                currentPageId
+            };
+        }
+
+        function flashSaveIndicator() {
+            if (!saveIndicator) return;
+            saveIndicator.innerHTML = '<i class="fas fa-sync-alt fa-spin"></i> Menyimpan...';
+            clearTimeout(saveBadgeTimer);
+            saveBadgeTimer = setTimeout(() => {
+                saveIndicator.innerHTML = '<i class="fas fa-check-circle"></i> Tersimpan';
+            }, 350);
+        }
+
         function updateUndoAvailability() {
-            undoHeaderBtn.style.display = undoStack.length > 0 ? 'inline-flex' : 'none';
+            if (dockUndoBtn) {
+                dockUndoBtn.disabled = undoStack.length === 0;
+            }
         }
 
         function showUndoNotification(label) {
-            undoToastLabel.textContent = `"${label}" dihapus`;
+            undoToastLabel.textContent = label;
             undoToast.classList.add('visible');
             updateUndoAvailability();
             clearTimeout(undoToastTimer);
             undoToastTimer = setTimeout(() => {
                 undoToast.classList.remove('visible');
-            }, 6000);
+            }, 4000);
         }
 
-        function pushUndoAction(action) {
-            undoStack.push(action);
-            showUndoNotification(action.label);
-        }
+        function persistToLocalStorage(recordUndo = true, customLabel = null) {
+            if (isRestoringState) return;
+            const currentSnapshot = JSON.stringify(buildFullBuilderState());
 
-        function performUndo() {
-            if (undoStack.length === 0) return;
-            const last = undoStack.pop();
-
-            if (last.type === 'hide-element') {
-                last.element.classList.remove('feature-hidden');
-                last.element.textContent = last.previousText;
-                if (last.element.id === 'pvBrand') {
-                    updateBrandInitial(last.previousText);
+            if (recordUndo && lastCommittedSnapshot && lastCommittedSnapshot !== currentSnapshot) {
+                undoStack.push(lastCommittedSnapshot);
+                if (undoStack.length > 40) undoStack.shift();
+                updateUndoAvailability();
+                if (customLabel) {
+                    showUndoNotification(customLabel);
                 }
-            } else if (last.type === 'hide-wa-btn') {
-                const btn = document.getElementById('pvHeroActionBtn');
-                btn.classList.remove('feature-hidden');
-                document.getElementById('pvCtaText').textContent = last.previousText;
-                document.getElementById('inputWaBtnText').value = last.previousText;
-            } else if (last.type === 'delete-card') {
-                siteItems.splice(last.index, 0, last.itemData);
-                renderPreviewCards();
-            } else if (last.type === 'hide-card-field') {
-                siteItems[last.index][last.field] = last.previousText;
-                renderPreviewCards();
             }
 
-            updateUndoAvailability();
-            if (undoStack.length === 0) {
-                undoToast.classList.remove('visible');
-            } else {
-                undoToastLabel.textContent = `Sisa ${undoStack.length} perubahan dapat di-undo`;
+            lastCommittedSnapshot = currentSnapshot;
+            try {
+                localStorage.setItem(STORAGE_KEY, currentSnapshot);
+                flashSaveIndicator();
+            } catch (err) {
+                console.warn('Gagal menyimpan ke localStorage:', err);
             }
         }
+
+        function scheduleTextAutoSave() {
+            if (isRestoringState) return;
+            // Langsung simpan ke localStorage setiap 1 karakter berubah
+            const immediateState = JSON.stringify(buildFullBuilderState());
+            try {
+                localStorage.setItem(STORAGE_KEY, immediateState);
+                flashSaveIndicator();
+            } catch (err) {
+                console.warn('Gagal menyimpan ke localStorage:', err);
+            }
+
+            // Catat titik undo setelah jeda ketikan 650ms agar 1 kata/frasa jadi 1 langkah undo
+            clearTimeout(typingSnapshotTimer);
+            typingSnapshotTimer = setTimeout(() => {
+                if (lastCommittedSnapshot && lastCommittedSnapshot !== immediateState) {
+                    undoStack.push(lastCommittedSnapshot);
+                    if (undoStack.length > 40) undoStack.shift();
+                    updateUndoAvailability();
+                }
+                lastCommittedSnapshot = immediateState;
+            }, 650);
+        }
+
+        function applyFullBuilderState(state, saveAfterApply = true) {
+            if (!state) return;
+            isRestoringState = true;
+
+            activeTemplateId = state.activeTemplateId || paramTpl;
+            activeDesignGoalFilter = state.activeDesignGoalFilter || paramGoal;
+            hasUserEditedBrand = Boolean(state.hasUserEditedBrand);
+
+            document.getElementById('editDomainName').value = state.domainName || initialDomain;
+            if ([...document.getElementById('editDomainExt').options].some(o => o.value === state.domainExt)) {
+                document.getElementById('editDomainExt').value = state.domainExt;
+            }
+            document.getElementById('seoTitle').value = state.seoTitle || '';
+
+            document.querySelectorAll('.feature-hidden').forEach(el => el.classList.remove('feature-hidden'));
+            (state.hiddenIds || []).forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.classList.add('feature-hidden');
+            });
+
+            document.getElementById('pvBrand').textContent = state.brand || 'Kopi Nusantara';
+            document.getElementById('pvNavCta').textContent = state.navCta || 'Hubungi';
+            document.getElementById('pvContactTitle').textContent = state.contactTitle || 'Tertarik & Ingin Bertanya?';
+            document.getElementById('pvContactDesc').textContent = state.contactDesc || 'Klik tombol di bawah untuk terhubung langsung dengan kami.';
+            document.getElementById('pvBottomWaText').textContent = state.bottomWaText || 'Chat Sekarang';
+            updateBrandInitial(state.brand || 'Kopi Nusantara');
+
+            setThemeColor(state.themeColor || '#d97706', false);
+            setHeroLayout(state.heroLayout || 'layout-split', false);
+
+            sitePages = Array.isArray(state.sitePages) && state.sitePages.length > 0 ? state.sitePages : sitePages;
+            currentPageId = sitePages.some(p => p.id === state.currentPageId) ? state.currentPageId : sitePages[0].id;
+
+            const activePage = getCurrentPage();
+            document.getElementById('pvTag').textContent = activePage.tag;
+            document.getElementById('pvTitle').textContent = activePage.title;
+            document.getElementById('pvDesc').textContent = activePage.desc;
+            document.getElementById('pvCtaText').textContent = activePage.cta;
+            document.getElementById('pvHeroImg').src = activePage.heroImg;
+            document.getElementById('pvSecHeading').textContent = activePage.sec;
+
+            siteItems = JSON.parse(JSON.stringify(activePage.items || []));
+            renderPreviewCards();
+            syncButtonActionUI(activePage);
+            renderPageSwitcher();
+            syncDomainUI(false, false);
+
+            sheetGoalBtns.forEach(b => b.classList.toggle('active', b.dataset.goal === activeDesignGoalFilter));
+            renderDesignChoices();
+
+            isRestoringState = false;
+            const serialized = JSON.stringify(buildFullBuilderState());
+            lastCommittedSnapshot = serialized;
+            if (saveAfterApply) {
+                try {
+                    localStorage.setItem(STORAGE_KEY, serialized);
+                } catch (e) {}
+            }
+        }
+
+        window.performUndo = function () {
+            if (undoStack.length === 0) return;
+            const prevSnapshotStr = undoStack.pop();
+            updateUndoAvailability();
+            try {
+                const parsed = JSON.parse(prevSnapshotStr);
+                applyFullBuilderState(parsed, true);
+                flashSaveIndicator();
+                if (undoStack.length === 0) {
+                    undoToast.classList.remove('visible');
+                } else {
+                    undoToastLabel.textContent = `Dikembalikan (${undoStack.length} riwayat tersisa)`;
+                }
+            } catch (e) {
+                console.warn('Gagal memulihkan undo:', e);
+            }
+        };
+
+        window.resetAllBuilderData = function () {
+            const confirmed = window.confirm('Reset semua perubahan dan kembalikan tampilan website ke pengaturan awal?');
+            if (!confirmed) return;
+
+            try {
+                localStorage.removeItem(STORAGE_KEY);
+            } catch (e) {}
+
+            undoStack.length = 0;
+            updateUndoAvailability();
+            undoToast.classList.remove('visible');
+            closeAllSheets();
+
+            hasUserEditedBrand = false;
+            editDomainName.value = initialDomain;
+            if ([...editDomainExt.options].some(opt => opt.value === paramExt)) {
+                editDomainExt.value = paramExt;
+            }
+
+            sitePages = [
+                {
+                    id: 'home',
+                    name: 'Beranda',
+                    slug: 'home',
+                    tag: '',
+                    title: '',
+                    desc: '',
+                    cta: '',
+                    heroImg: '',
+                    sec: '',
+                    items: [],
+                    actionType: 'wa',
+                    waNumber: '6281234567890',
+                    waMessage: 'Halo, saya tertarik dengan info di website Anda.',
+                    customUrl: 'https://',
+                    targetPageId: 'home'
+                }
+            ];
+            currentPageId = 'home';
+
+            document.getElementById('pvNavCta').textContent = 'Hubungi';
+            document.getElementById('pvContactTitle').textContent = 'Tertarik & Ingin Bertanya?';
+            document.getElementById('pvContactDesc').textContent = 'Klik tombol di bawah untuk terhubung langsung dengan kami.';
+            document.getElementById('pvBottomWaText').textContent = 'Chat Sekarang';
+
+            isRestoringState = true;
+            selectDesignTemplate(paramTpl, Boolean(paramDomain), false);
+            syncButtonActionUI(getCurrentPage());
+            renderPageSwitcher();
+            syncDomainUI(false, false);
+            isRestoringState = false;
+
+            lastCommittedSnapshot = JSON.stringify(buildFullBuilderState());
+            try {
+                localStorage.setItem(STORAGE_KEY, lastCommittedSnapshot);
+            } catch (e) {}
+            flashSaveIndicator();
+        };
 
         undoToastBtn.addEventListener('click', performUndo);
-        undoHeaderBtn.addEventListener('click', performUndo);
 
-        // Pasang listener auto-hide saat teks dikosongkan pada elemen statis
         function attachEmptyHideBehavior(el) {
             el.addEventListener('focus', () => {
                 el.dataset.beforeEdit = el.textContent.trim();
+            });
+            el.addEventListener('input', () => {
+                scheduleTextAutoSave();
             });
             el.addEventListener('blur', () => {
                 const currentText = el.textContent.trim();
                 const prevText = el.dataset.beforeEdit || '';
                 if (currentText === '' && prevText !== '') {
-                    el.classList.add('feature-hidden');
-                    pushUndoAction({
-                        type: 'hide-element',
-                        element: el,
-                        previousText: prevText,
-                        label: el.dataset.featureLabel || 'Fitur'
-                    });
+                    if (el.id === 'pvCtaText') {
+                        document.getElementById('pvHeroActionBtn').classList.add('feature-hidden');
+                    } else if (el.id === 'pvBottomWaText') {
+                        document.getElementById('pvBottomWaBtn').classList.add('feature-hidden');
+                    } else {
+                        el.classList.add('feature-hidden');
+                    }
+                    persistToLocalStorage(true, `"${el.dataset.featureLabel || 'Fitur'}" dihapus`);
+                } else {
+                    persistToLocalStorage(true);
                 }
             });
         }
 
         document.querySelectorAll('.editable-text').forEach(attachEmptyHideBehavior);
 
-        // =========================================================
-        // KETUK TOMBOL WHATSAPP -> UBAH NOMOR TUJUAN
-        // =========================================================
-        const inputWaNumber = document.getElementById('inputWaNumber');
-        const inputWaBtnText = document.getElementById('inputWaBtnText');
-        const inputWaMessage = document.getElementById('inputWaMessage');
-        const pvHeroActionBtn = document.getElementById('pvHeroActionBtn');
-        const pvCtaText = document.getElementById('pvCtaText');
-        const pvWaBadge = document.getElementById('pvWaBadge');
-
-        function syncWhatsAppUI() {
-            const cleanNum = inputWaNumber.value.replace(/[^0-9]/g, '');
-            if (inputWaNumber.value !== cleanNum) inputWaNumber.value = cleanNum;
-            const shortNum = cleanNum ? (cleanNum.length > 7 ? cleanNum.slice(0, 7) + '...' : cleanNum) : 'Atur No';
-            pvWaBadge.textContent = shortNum;
+        function renderPageSwitcher() {
+            const bar = document.getElementById('pageSwitcherBar');
+            if (sitePages.length <= 1) {
+                bar.classList.remove('visible');
+                return;
+            }
+            bar.classList.add('visible');
+            bar.innerHTML = sitePages.map(p => `
+                <button type="button" class="page-tab-btn ${p.id === currentPageId ? 'active' : ''}" onclick="switchActivePage('${p.id}')">
+                    <i class="fas ${p.id === 'home' ? 'fa-home' : 'fa-file-alt'}"></i>
+                    <span>${escapeHtml(p.name)}</span>
+                </button>
+            `).join('');
         }
 
-        inputWaNumber.addEventListener('input', syncWhatsAppUI);
+        function refreshTargetPageDropdown() {
+            const select = document.getElementById('selectTargetPage');
+            const page = getCurrentPage();
+            select.innerHTML = sitePages.map(p => `
+                <option value="${p.id}" ${page.targetPageId === p.id ? 'selected' : ''}>${escapeHtml(p.name)} (${p.id === 'home' ? 'Halaman Utama' : '/' + p.slug})</option>
+            `).join('');
+        }
 
-        let prevWaBtnText = inputWaBtnText.value;
-        inputWaBtnText.addEventListener('focus', () => {
-            prevWaBtnText = inputWaBtnText.value.trim();
-        });
-        inputWaBtnText.addEventListener('input', () => {
-            const val = inputWaBtnText.value.trim();
-            if (val !== '') {
-                pvHeroActionBtn.classList.remove('feature-hidden');
-                pvCtaText.textContent = val;
-            }
-        });
-        inputWaBtnText.addEventListener('blur', () => {
-            const val = inputWaBtnText.value.trim();
-            if (val === '' && prevWaBtnText !== '') {
-                pvHeroActionBtn.classList.add('feature-hidden');
-                pushUndoAction({
-                    type: 'hide-wa-btn',
-                    previousText: prevWaBtnText,
-                    label: 'Tombol WhatsApp'
-                });
-            }
-        });
+        window.switchActivePage = function (targetId) {
+            if (targetId === currentPageId) return;
+            saveCurrentDOMToPageState();
+            currentPageId = targetId;
+            const page = getCurrentPage();
 
-        document.querySelectorAll('[data-wa-button="true"]').forEach(btn => {
-            btn.addEventListener('click', e => {
-                e.preventDefault();
-                openSheet('sheetWhatsApp');
-                setTimeout(() => inputWaNumber.focus(), 200);
+            document.getElementById('pvTag').textContent = page.tag;
+            document.getElementById('pvTitle').textContent = page.title;
+            document.getElementById('pvDesc').textContent = page.desc;
+            document.getElementById('pvCtaText').textContent = page.cta;
+            document.getElementById('pvHeroImg').src = page.heroImg;
+            document.getElementById('pvSecHeading').textContent = page.sec;
+
+            siteItems = JSON.parse(JSON.stringify(page.items));
+            renderPreviewCards();
+            syncButtonActionUI(page);
+            renderPageSwitcher();
+            syncDomainUI(false, false);
+            persistToLocalStorage(false);
+        };
+
+        // =========================================================
+        // LOGIKA POP-UP TOMBOL (WA / WEBSITE / BUAT HALAMAN)
+        // =========================================================
+        const inputBtnText = document.getElementById('inputBtnText');
+        const inputWaNumber = document.getElementById('inputWaNumber');
+        const inputWaMessage = document.getElementById('inputWaMessage');
+        const inputCustomUrl = document.getElementById('inputCustomUrl');
+        const inputNewPageTitle = document.getElementById('inputNewPageTitle');
+        const selectTargetPage = document.getElementById('selectTargetPage');
+        const pvHeroActionBtn = document.getElementById('pvHeroActionBtn');
+        const pvCtaText = document.getElementById('pvCtaText');
+        const pvCtaIcon = document.getElementById('pvCtaIcon');
+        const pvBottomCtaIcon = document.getElementById('pvBottomCtaIcon');
+
+        function setButtonActionType(type, shouldSave = true) {
+            const page = getCurrentPage();
+            page.actionType = type;
+
+            document.querySelectorAll('.action-type-card').forEach(card => {
+                card.classList.toggle('active', card.dataset.action === type);
+            });
+
+            document.getElementById('actionFieldsWa').style.display = type === 'wa' ? 'block' : 'none';
+            document.getElementById('actionFieldsUrl').style.display = type === 'url' ? 'block' : 'none';
+            document.getElementById('actionFieldsPage').style.display = type === 'page' ? 'block' : 'none';
+
+            if (type === 'page') {
+                refreshTargetPageDropdown();
+            }
+
+            syncButtonIcon(type);
+            if (shouldSave) persistToLocalStorage(true);
+        }
+
+        function syncButtonIcon(type) {
+            if (type === 'page') {
+                // Saat tujuan link adalah buat halaman / halaman internal, hilangkan ikon
+                pvCtaIcon.style.display = 'none';
+                pvBottomCtaIcon.style.display = 'none';
+            } else if (type === 'url') {
+                pvCtaIcon.style.display = 'inline-block';
+                pvBottomCtaIcon.style.display = 'inline-block';
+                pvCtaIcon.className = 'fas fa-link';
+                pvBottomCtaIcon.className = 'fas fa-link';
+            } else {
+                pvCtaIcon.style.display = 'inline-block';
+                pvBottomCtaIcon.style.display = 'inline-block';
+                pvCtaIcon.className = 'fab fa-whatsapp';
+                pvBottomCtaIcon.className = 'fab fa-whatsapp';
+            }
+        }
+
+        function syncButtonActionUI(page) {
+            inputBtnText.value = page.cta || 'Pesan via WhatsApp';
+            inputWaNumber.value = page.waNumber || '6281234567890';
+            inputWaMessage.value = page.waMessage || 'Halo, saya tertarik dengan info di website Anda.';
+            inputCustomUrl.value = page.customUrl || 'https://';
+            setButtonActionType(page.actionType || 'wa', false);
+        }
+
+        document.querySelectorAll('.action-type-card').forEach(card => {
+            card.addEventListener('click', () => {
+                setButtonActionType(card.dataset.action, true);
             });
         });
 
-        syncWhatsAppUI();
+        inputBtnText.addEventListener('input', () => {
+            const val = inputBtnText.value;
+            const page = getCurrentPage();
+            page.cta = val;
+            if (val.trim() !== '') {
+                pvHeroActionBtn.classList.remove('feature-hidden');
+                pvCtaText.textContent = val;
+            }
+            scheduleTextAutoSave();
+        });
+
+        pvCtaText.addEventListener('input', () => {
+            const val = pvCtaText.textContent;
+            inputBtnText.value = val;
+            getCurrentPage().cta = val;
+            scheduleTextAutoSave();
+        });
+
+        inputWaNumber.addEventListener('input', () => {
+            const cleanNum = inputWaNumber.value.replace(/[^0-9]/g, '');
+            if (inputWaNumber.value !== cleanNum) inputWaNumber.value = cleanNum;
+            getCurrentPage().waNumber = cleanNum;
+            scheduleTextAutoSave();
+        });
+
+        inputWaMessage.addEventListener('input', () => {
+            getCurrentPage().waMessage = inputWaMessage.value;
+            scheduleTextAutoSave();
+        });
+
+        inputCustomUrl.addEventListener('input', () => {
+            getCurrentPage().customUrl = inputCustomUrl.value;
+            scheduleTextAutoSave();
+        });
+
+        selectTargetPage.addEventListener('change', () => {
+            getCurrentPage().targetPageId = selectTargetPage.value;
+            persistToLocalStorage(true);
+        });
+
+        // Buat Halaman Baru Saat User Klik "Buat" di Pop-up Tombol
+        document.getElementById('createNewPageBtn').addEventListener('click', () => {
+            const rawTitle = inputNewPageTitle.value.trim();
+            if (!rawTitle) {
+                inputNewPageTitle.focus();
+                return;
+            }
+            saveCurrentDOMToPageState();
+            const slug = rawTitle.toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '') || ('halaman-' + (sitePages.length + 1));
+            const newId = 'page_' + Date.now();
+            const currentPage = getCurrentPage();
+
+            const newPageObj = {
+                id: newId,
+                name: rawTitle,
+                slug: slug,
+                tag: 'Halaman • ' + rawTitle,
+                title: rawTitle,
+                desc: 'Jelaskan informasi lengkap mengenai ' + rawTitle + ' di halaman ini. Ketuk teks untuk mengedit.',
+                cta: 'Kembali ke Beranda',
+                heroImg: currentPage.heroImg,
+                sec: 'Detail ' + rawTitle,
+                items: [
+                    {
+                        title: 'Item ' + rawTitle + ' #1',
+                        price: 'Info Lengkap',
+                        desc: 'Ketuk teks atau foto ini untuk menyesuaikan konten halaman baru.',
+                        img: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=500&q=80'
+                    }
+                ],
+                actionType: 'page',
+                waNumber: currentPage.waNumber || '6281234567890',
+                waMessage: 'Halo, saya melihat halaman ' + rawTitle,
+                customUrl: 'https://',
+                targetPageId: 'home'
+            };
+
+            sitePages.push(newPageObj);
+            currentPage.actionType = 'page';
+            currentPage.targetPageId = newId;
+            inputNewPageTitle.value = '';
+
+            persistToLocalStorage(true, `Halaman "${rawTitle}" dibuat`);
+            switchActivePage(newId);
+            closeAllSheets();
+        });
+
+        document.querySelectorAll('[data-action-button="true"]').forEach(btn => {
+            btn.addEventListener('click', e => {
+                if (e.target.classList.contains('editable-text')) {
+                    return;
+                }
+                e.preventDefault();
+                syncButtonActionUI(getCurrentPage());
+                openSheet('sheetButtonAction');
+            });
+        });
 
         // =========================================================
         // DOMAIN & PREVIEW SYNC
@@ -1981,13 +2506,16 @@
             editDomainExt.value = paramExt;
         }
 
-        function syncDomainUI(alsoUpdateBrandIfDefault = false) {
+        function syncDomainUI(alsoUpdateBrandIfDefault = false, shouldSave = true) {
             const clean = editDomainName.value.toLowerCase().replace(/\s+/g, '').replace(/[^a-z0-9-]/g, '');
             if (editDomainName.value !== clean) editDomainName.value = clean;
             const activeSlug = clean.replace(/^-+|-+$/g, '') || 'websiteanda';
             const fullDomain = activeSlug + editDomainExt.value;
+            const page = getCurrentPage();
+            const pagePath = page && page.id !== 'home' ? '/' + page.slug : '';
+
             headerDomainText.textContent = fullDomain;
-            previewUrlBar.textContent = fullDomain;
+            previewUrlBar.textContent = fullDomain + pagePath;
 
             if (alsoUpdateBrandIfDefault && !hasUserEditedBrand && clean) {
                 const derivedBrand = formatDomainToBrand(activeSlug);
@@ -1998,16 +2526,18 @@
                 const activeTpl = TEMPLATES.find(t => t.id === activeTemplateId) || TEMPLATES[0];
                 document.getElementById('seoTitle').value = `${derivedBrand} - ${activeTpl.tag}`;
             }
+
+            if (shouldSave) scheduleTextAutoSave();
         }
 
         editDomainName.addEventListener('keydown', e => {
             if (e.key === ' ' || e.code === 'Space') e.preventDefault();
         });
-        editDomainName.addEventListener('input', () => syncDomainUI(true));
-        editDomainExt.addEventListener('change', () => syncDomainUI(false));
-        syncDomainUI(false);
+        editDomainName.addEventListener('input', () => syncDomainUI(true, true));
+        editDomainExt.addEventListener('change', () => syncDomainUI(false, true));
+        document.getElementById('seoTitle').addEventListener('input', () => scheduleTextAutoSave());
 
-        // Skala Bingkai HP (336x620) agar pas di layar & tidak terlalu panjang
+        // Skala Bingkai HP (336x620)
         const phoneMockup = document.getElementById('phoneMockup');
         const phoneStageScaler = document.getElementById('phoneStageScaler');
 
@@ -2084,7 +2614,7 @@
             });
         });
 
-        window.selectDesignTemplate = function (tplId, useCustomDomainBrand = false) {
+        window.selectDesignTemplate = function (tplId, useCustomDomainBrand = false, shouldSave = true) {
             const tpl = TEMPLATES.find(t => t.id === tplId) || TEMPLATES[0];
             activeTemplateId = tpl.id;
             activeDesignGoalFilter = tpl.goal;
@@ -2092,7 +2622,6 @@
             const customBrand = useCustomDomainBrand && paramDomain ? formatDomainToBrand(paramDomain) : '';
             const finalBrand = customBrand || tpl.brand;
 
-            // Tampilkan kembali seluruh elemen yang mungkin sempat di-hide saat ganti template
             document.querySelectorAll('.feature-hidden').forEach(el => el.classList.remove('feature-hidden'));
 
             document.getElementById('pvBrand').textContent = finalBrand;
@@ -2100,43 +2629,49 @@
             document.getElementById('pvTitle').textContent = tpl.title;
             document.getElementById('pvDesc').textContent = tpl.desc;
             document.getElementById('pvCtaText').textContent = tpl.cta;
-            document.getElementById('inputWaBtnText').value = tpl.cta;
+            document.getElementById('inputBtnText').value = tpl.cta;
             document.getElementById('pvSecHeading').textContent = tpl.sec;
             document.getElementById('pvHeroImg').src = tpl.img;
             document.getElementById('seoTitle').value = `${finalBrand} - ${tpl.tag}`;
 
             updateBrandInitial(finalBrand);
-            setHeroLayout(tpl.layout);
-            setThemeColor(tpl.color);
+            setHeroLayout(tpl.layout, false);
+            setThemeColor(tpl.color, false);
 
             siteItems = JSON.parse(JSON.stringify(tpl.items));
             renderPreviewCards();
 
+            saveCurrentDOMToPageState();
+
             sheetGoalBtns.forEach(b => b.classList.toggle('active', b.dataset.goal === activeDesignGoalFilter));
             renderDesignChoices();
+
+            if (shouldSave) persistToLocalStorage(true, `Desain "${tpl.name}" diterapkan`);
         };
 
         // Pilih Bentuk Profil / Header
         const profileShapeCards = document.querySelectorAll('.profile-shape-card');
-        function setHeroLayout(layoutClass) {
+        function setHeroLayout(layoutClass, shouldSave = true) {
             pvHeroSection.classList.remove('layout-split', 'layout-center', 'layout-banner');
             pvHeroSection.classList.add(layoutClass);
             profileShapeCards.forEach(c => c.classList.toggle('active', c.dataset.layout === layoutClass));
+            if (shouldSave) persistToLocalStorage(true);
         }
 
         profileShapeCards.forEach(card => {
-            card.addEventListener('click', () => setHeroLayout(card.dataset.layout));
+            card.addEventListener('click', () => setHeroLayout(card.dataset.layout, true));
         });
 
         // Pilih Warna Tema
         const themeColorCards = document.querySelectorAll('.theme-color-card');
-        function setThemeColor(hex) {
+        function setThemeColor(hex, shouldSave = true) {
             siteCanvas.style.setProperty('--site-theme', hex);
             themeColorCards.forEach(c => c.classList.toggle('active', c.dataset.color === hex));
+            if (shouldSave) persistToLocalStorage(true);
         }
 
         themeColorCards.forEach(card => {
-            card.addEventListener('click', () => setThemeColor(card.dataset.color));
+            card.addEventListener('click', () => setThemeColor(card.dataset.color, true));
         });
 
         // Sinkronisasi Nama Brand & Inisial Logo
@@ -2152,9 +2687,11 @@
             updateBrandInitial(pvBrandEl.textContent);
         });
 
-        // Cegah link navigasi di dalam preview
+        // Cegah link navigasi internal di dalam preview, tapi biarkan link footer Sitenexs bisa diklik
         document.querySelectorAll('.site-preview-canvas a').forEach(link => {
-            link.addEventListener('click', e => e.preventDefault());
+            if (!link.classList.contains('sitenexs-footer-link')) {
+                link.addEventListener('click', e => e.preventDefault());
+            }
         });
 
         document.querySelectorAll('.editable-text').forEach(el => {
@@ -2178,6 +2715,8 @@
             const reader = new FileReader();
             reader.onload = e => {
                 document.getElementById('pvHeroImg').src = e.target.result;
+                getCurrentPage().heroImg = e.target.result;
+                persistToLocalStorage(true, 'Foto utama diperbarui');
             };
             reader.readAsDataURL(file);
             this.value = '';
@@ -2193,6 +2732,7 @@
                 siteItems[activeItemImageIndex].img = e.target.result;
                 renderPreviewCards();
                 activeItemImageIndex = null;
+                persistToLocalStorage(true, 'Foto item diperbarui');
             };
             reader.readAsDataURL(file);
             this.value = '';
@@ -2206,7 +2746,7 @@
                 .replace(/"/g, '&quot;');
         }
 
-        // Render Item Produk / Karya Langsung di Preview (Kosongkan teks = sembunyi + Undo)
+        // Render Item Produk / Karya Langsung di Preview
         const pvCardsContainer = document.getElementById('pvCardsContainer');
 
         function renderPreviewCards() {
@@ -2220,9 +2760,9 @@
                         </div>
                     </div>
                     <div class="sp-item-body">
-                        ${item.title !== '' ? `<div class="sp-item-title editable-text" contenteditable="true" spellcheck="false" onfocus="this.dataset.prev=this.textContent" oninput="siteItems[${idx}].title = this.textContent" onblur="handleCardFieldBlur(${idx}, 'title', this)">${escapeHtml(item.title)}</div>` : ''}
-                        ${item.price !== '' ? `<div class="sp-item-price editable-text" contenteditable="true" spellcheck="false" onfocus="this.dataset.prev=this.textContent" oninput="siteItems[${idx}].price = this.textContent" onblur="handleCardFieldBlur(${idx}, 'price', this)">${escapeHtml(item.price)}</div>` : ''}
-                        ${item.desc !== '' ? `<p class="sp-item-desc editable-text" contenteditable="true" spellcheck="false" onfocus="this.dataset.prev=this.textContent" oninput="siteItems[${idx}].desc = this.textContent" onblur="handleCardFieldBlur(${idx}, 'desc', this)">${escapeHtml(item.desc)}</p>` : ''}
+                        ${item.title !== '' ? `<div class="sp-item-title editable-text" contenteditable="true" spellcheck="false" onfocus="this.dataset.prev=this.textContent" oninput="siteItems[${idx}].title = this.textContent; scheduleTextAutoSave();" onblur="handleCardFieldBlur(${idx}, 'title', this)">${escapeHtml(item.title)}</div>` : ''}
+                        ${item.price !== '' ? `<div class="sp-item-price editable-text" contenteditable="true" spellcheck="false" onfocus="this.dataset.prev=this.textContent" oninput="siteItems[${idx}].price = this.textContent; scheduleTextAutoSave();" onblur="handleCardFieldBlur(${idx}, 'price', this)">${escapeHtml(item.price)}</div>` : ''}
+                        ${item.desc !== '' ? `<p class="sp-item-desc editable-text" contenteditable="true" spellcheck="false" onfocus="this.dataset.prev=this.textContent" oninput="siteItems[${idx}].desc = this.textContent; scheduleTextAutoSave();" onblur="handleCardFieldBlur(${idx}, 'desc', this)">${escapeHtml(item.desc)}</p>` : ''}
                     </div>
                 </div>
             `).join('');
@@ -2234,13 +2774,9 @@
             if (val === '' && prev !== '') {
                 siteItems[idx][field] = '';
                 renderPreviewCards();
-                pushUndoAction({
-                    type: 'hide-card-field',
-                    index: idx,
-                    field: field,
-                    previousText: prev,
-                    label: field === 'price' ? 'Harga Item' : (field === 'title' ? 'Judul Item' : 'Deskripsi Item')
-                });
+                persistToLocalStorage(true, 'Teks item dihapus');
+            } else {
+                persistToLocalStorage(true);
             }
         };
 
@@ -2253,12 +2789,7 @@
             const removed = siteItems[idx];
             siteItems.splice(idx, 1);
             renderPreviewCards();
-            pushUndoAction({
-                type: 'delete-card',
-                index: idx,
-                itemData: removed,
-                label: removed.title || 'Item Katalog'
-            });
+            persistToLocalStorage(true, `"${removed.title || 'Item'}" dihapus`);
         };
 
         document.getElementById('inlineAddItemBtn').addEventListener('click', () => {
@@ -2269,40 +2800,139 @@
                 img: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=500&q=80'
             });
             renderPreviewCards();
+            persistToLocalStorage(true, 'Item baru ditambahkan');
         });
 
         // =========================================================
-        // BUKA PRATINJAU WEBSITE LANGSUNG DI BROWSER ASLI
+        // BUKA PRATINJAU WEBSITE MULTI-HALAMAN DI BROWSER ASLI
         // =========================================================
-        window.openRealBrowserPreview = function () {
-            const themeColor = getComputedStyle(siteCanvas).getPropertyValue('--site-theme').trim() || '#2563eb';
-            const seoTitle = document.getElementById('seoTitle').value || 'Pratinjau Website';
-            const waNum = (inputWaNumber.value || '6281234567890').replace(/[^0-9]/g, '');
-            const waMsg = encodeURIComponent(inputWaMessage.value || 'Halo, saya tertarik dengan info di website Anda.');
-            const waHref = `https://wa.me/${waNum}?text=${waMsg}`;
+        function resolvePageButtonMeta(page) {
+            if (page.actionType === 'url') {
+                const rawUrl = (page.customUrl || '').trim();
+                const href = (!rawUrl || rawUrl === 'https://') ? '#' : (/^https?:\/\//i.test(rawUrl) ? rawUrl : 'https://' + rawUrl);
+                return { href, isPage: false, targetPageId: '' };
+            }
+            if (page.actionType === 'page') {
+                const targetId = sitePages.some(p => p.id === page.targetPageId) ? page.targetPageId : 'home';
+                return { href: '#page-' + targetId, isPage: true, targetPageId: targetId };
+            }
+            const waNum = (page.waNumber || '6281234567890').replace(/[^0-9]/g, '');
+            const waMsg = encodeURIComponent(page.waMessage || 'Halo, saya tertarik dengan info di website Anda.');
+            return { href: `https://wa.me/${waNum}?text=${waMsg}`, isPage: false, targetPageId: '' };
+        }
 
-            // Kloning isi website dan bersihkan elemen khusus editor
-            const clone = siteCanvas.cloneNode(true);
-            clone.querySelectorAll('[contenteditable]').forEach(el => el.removeAttribute('contenteditable'));
-            clone.querySelectorAll('.img-tap-overlay, .sp-delete-card-btn, .sp-add-item-inline, .wa-edit-pill').forEach(el => el.remove());
+        function buildSinglePagePreviewHTML(pageObj, baseTemplateClone) {
+            const clone = baseTemplateClone.cloneNode(true);
+            const meta = resolvePageButtonMeta(pageObj);
 
-            // Aktifkan link WhatsApp asli di browser
-            clone.querySelectorAll('[data-wa-button="true"]').forEach(btn => {
+            const tagEl = clone.querySelector('#pvTag');
+            const titleEl = clone.querySelector('#pvTitle');
+            const descEl = clone.querySelector('#pvDesc');
+            const ctaTextEl = clone.querySelector('#pvCtaText');
+            const ctaIconEl = clone.querySelector('#pvCtaIcon');
+            const bottomCtaIconEl = clone.querySelector('#pvBottomCtaIcon');
+            const heroImgEl = clone.querySelector('#pvHeroImg');
+            const secHeadingEl = clone.querySelector('#pvSecHeading');
+            const cardsContainer = clone.querySelector('#pvCardsContainer');
+
+            if (tagEl) tagEl.textContent = pageObj.tag;
+            if (titleEl) titleEl.textContent = pageObj.title;
+            if (descEl) descEl.textContent = pageObj.desc;
+            if (ctaTextEl) ctaTextEl.textContent = pageObj.cta;
+            if (heroImgEl) heroImgEl.src = pageObj.heroImg;
+            if (secHeadingEl) secHeadingEl.textContent = pageObj.sec;
+
+            if (ctaIconEl && bottomCtaIconEl) {
+                if (pageObj.actionType === 'page') {
+                    ctaIconEl.style.display = 'none';
+                    bottomCtaIconEl.style.display = 'none';
+                } else if (pageObj.actionType === 'url') {
+                    ctaIconEl.style.display = 'inline-block';
+                    bottomCtaIconEl.style.display = 'inline-block';
+                    ctaIconEl.className = 'fas fa-link';
+                    bottomCtaIconEl.className = 'fas fa-link';
+                } else {
+                    ctaIconEl.style.display = 'inline-block';
+                    bottomCtaIconEl.style.display = 'inline-block';
+                    ctaIconEl.className = 'fab fa-whatsapp';
+                    bottomCtaIconEl.className = 'fab fa-whatsapp';
+                }
+            }
+
+            if (cardsContainer) {
+                cardsContainer.innerHTML = (pageObj.items || []).map(item => `
+                    <div class="sp-item-card">
+                        <div class="editable-img-wrap">
+                            <img src="${item.img}" alt="${escapeHtml(item.title)}" class="sp-item-img">
+                        </div>
+                        <div class="sp-item-body">
+                            ${item.title !== '' ? `<div class="sp-item-title">${escapeHtml(item.title)}</div>` : ''}
+                            ${item.price !== '' ? `<div class="sp-item-price">${escapeHtml(item.price)}</div>` : ''}
+                            ${item.desc !== '' ? `<p class="sp-item-desc">${escapeHtml(item.desc)}</p>` : ''}
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            // Ganti tombol aksi menjadi tautan yang bekerja sesuai tujuan
+            clone.querySelectorAll('[data-action-button="true"]').forEach(btn => {
                 const a = document.createElement('a');
                 a.className = btn.className;
-                a.href = waHref;
-                a.target = '_blank';
-                a.rel = 'noopener noreferrer';
+                a.href = meta.href;
+                if (meta.isPage) {
+                    a.setAttribute('data-nav-page', meta.targetPageId);
+                } else if (meta.href !== '#') {
+                    a.target = '_blank';
+                    a.rel = 'noopener noreferrer';
+                }
                 a.innerHTML = btn.innerHTML;
                 btn.replaceWith(a);
             });
 
             const navCta = clone.querySelector('#pvNavCta');
             if (navCta) {
-                navCta.href = waHref;
-                navCta.target = '_blank';
-                navCta.rel = 'noopener noreferrer';
+                navCta.href = meta.href;
+                if (meta.isPage) {
+                    navCta.setAttribute('data-nav-page', meta.targetPageId);
+                } else if (meta.href !== '#') {
+                    navCta.target = '_blank';
+                    navCta.rel = 'noopener noreferrer';
+                }
             }
+
+            // Tambahkan bar navigasi halaman jika ada >1 halaman
+            if (sitePages.length > 1) {
+                const navBar = clone.querySelector('.sp-nav');
+                if (navBar) {
+                    const miniNav = document.createElement('div');
+                    miniNav.className = 'preview-pages-bar';
+                    miniNav.innerHTML = sitePages.map(p => `
+                        <button type="button" class="preview-page-link ${p.id === pageObj.id ? 'active' : ''}" data-nav-page="${p.id}">
+                            ${escapeHtml(p.name)}
+                        </button>
+                    `).join('');
+                    navBar.insertAdjacentElement('afterend', miniNav);
+                }
+            }
+
+            const wrapper = document.createElement('div');
+            wrapper.className = 'preview-page-view';
+            wrapper.id = 'view-' + pageObj.id;
+            wrapper.style.display = pageObj.id === currentPageId ? 'block' : 'none';
+            wrapper.appendChild(clone);
+            return wrapper.outerHTML;
+        }
+
+        window.openRealBrowserPreview = function () {
+            saveCurrentDOMToPageState();
+            const themeColor = getComputedStyle(siteCanvas).getPropertyValue('--site-theme').trim() || '#2563eb';
+            const seoTitle = document.getElementById('seoTitle').value || 'Pratinjau Website';
+
+            const baseClone = siteCanvas.cloneNode(true);
+            baseClone.querySelectorAll('[contenteditable]').forEach(el => el.removeAttribute('contenteditable'));
+            baseClone.querySelectorAll('.img-tap-overlay, .sp-delete-card-btn, .sp-add-item-inline, .btn-action-gear').forEach(el => el.remove());
+
+            const allPagesHTML = sitePages.map(p => buildSinglePagePreviewHTML(p, baseClone)).join('\n');
 
             const htmlOutput = `<!DOCTYPE html>
 <html lang="id">
@@ -2324,6 +2954,9 @@
         .sp-logo-dot { width: 32px; height: 32px; border-radius: 8px; background: var(--site-theme); color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center; }
         .sp-brand { font-weight: 800; font-size: 1.05rem; }
         .sp-cta-small { background: var(--site-theme); color: #fff; padding: 0.48rem 0.9rem; border-radius: 8px; font-size: 0.82rem; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 0.35rem; }
+        .preview-pages-bar { display: flex; gap: 0.45rem; padding: 0.55rem 1.25rem; background: #f8fafc; border-bottom: 1px solid #e2e8f0; overflow-x: auto; }
+        .preview-page-link { border: 1px solid #cbd5e1; background: #ffffff; color: #334155; padding: 0.3rem 0.75rem; border-radius: 50px; font-family: inherit; font-size: 0.76rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
+        .preview-page-link.active { background: var(--site-theme); border-color: var(--site-theme); color: #ffffff; }
         .sp-hero { padding: 2rem 1.25rem; background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%); display: flex; flex-direction: column; gap: 1.5rem; }
         @media (min-width: 768px) {
             .sp-hero.layout-split { display: grid; grid-template-columns: 1.1fr 0.9fr; align-items: center; padding: 3.5rem 2rem; gap: 2.5rem; }
@@ -2355,10 +2988,28 @@
         .sp-item-desc { font-size: 0.86rem; color: #64748b; }
         .sp-contact-strip { margin: 0 1.25rem 2rem 1.25rem; padding: 1.5rem; border-radius: 14px; background: #f8fafc; border: 1px solid #e2e8f0; text-align: center; }
         .sp-footer { margin-top: auto; background: #0f172a; color: #94a3b8; text-align: center; padding: 1.35rem; font-size: 0.8rem; }
+        .sp-footer a.sitenexs-footer-link { color: #ffffff; font-weight: 700; text-decoration: underline; }
     </style>
 </head>
 <body>
-    ${clone.outerHTML}
+    ${allPagesHTML}
+    <script>
+        function showPreviewPage(pageId) {
+            const target = document.getElementById('view-' + pageId);
+            if (!target) return;
+            document.querySelectorAll('.preview-page-view').forEach(v => v.style.display = 'none');
+            target.style.display = 'block';
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        document.addEventListener('click', function (e) {
+            const navTrigger = e.target.closest('[data-nav-page]');
+            if (navTrigger) {
+                e.preventDefault();
+                showPreviewPage(navTrigger.getAttribute('data-nav-page'));
+            }
+        });
+    <\/script>
 </body>
 </html>`;
 
@@ -2398,6 +3049,7 @@
                 editDomainName.focus();
                 return;
             }
+            persistToLocalStorage(false);
             finalPublishedUrl.textContent = 'https://' + clean + editDomainExt.value;
             publishModal.classList.add('active');
         });
@@ -2410,8 +3062,36 @@
             setTimeout(() => this.innerHTML = '<i class="fas fa-copy"></i> Salin Link', 1800);
         });
 
-        // Inisialisasi Awal
-        selectDesignTemplate(paramTpl, Boolean(paramDomain));
+        // =========================================================
+        // INISIALISASI AWAL (MUAT DARI LOCALSTORAGE JIKA TERSEDIA)
+        // =========================================================
+        (function initBuilder() {
+            let savedRaw = null;
+            try {
+                savedRaw = localStorage.getItem(STORAGE_KEY);
+            } catch (e) {}
+
+            if (savedRaw) {
+                try {
+                    const parsed = JSON.parse(savedRaw);
+                    applyFullBuilderState(parsed, false);
+                    return;
+                } catch (e) {
+                    console.warn('Data tersimpan tidak valid, memuat default:', e);
+                }
+            }
+
+            isRestoringState = true;
+            selectDesignTemplate(paramTpl, Boolean(paramDomain), false);
+            syncButtonActionUI(getCurrentPage());
+            syncDomainUI(false, false);
+            isRestoringState = false;
+
+            lastCommittedSnapshot = JSON.stringify(buildFullBuilderState());
+            try {
+                localStorage.setItem(STORAGE_KEY, lastCommittedSnapshot);
+            } catch (e) {}
+        })();
     </script>
 </body>
 </html>
