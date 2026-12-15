@@ -325,7 +325,6 @@
 
             <div class="error-banner" id="errorBanner"></div>
 
-            <!-- Link Utama (Tampil setelah berhasil di-host) -->
             <div class="priority-link-card" id="priorityLinkCard">
                 <div class="priority-link-top">
                     <span class="priority-badge"><i class="fas fa-check-circle"></i> Link Website Terpublikasi</span>
@@ -430,7 +429,7 @@
             </div>
 
             <div class="tip-box">
-                <strong>Publikasi Instan:</strong> Cukup klik <strong>Publish Website Sekarang</strong> untuk langsung menyimpan halaman ke KV dan mengaktifkannya.
+                <strong>Publikasi Instan:</strong> Data diambil dari <code>localStorage</code> dan dikirim ke Cloudflare Worker saat Anda menekan <strong>Publish Website Sekarang</strong>.
             </div>
         </aside>
     </main>
@@ -543,7 +542,7 @@
             const ext = state.domainExt || '.sitenexs.site';
             const host = cleanDomain ? `${cleanDomain}${ext}` : '';
             const fullUrl = host ? `https://${host}` : '';
-            return { cleanDomain: cleanDomain || 'website', ext, host, fullUrl };
+            return { cleanDomain: cleanDomain || '', ext, host, fullUrl };
         }
 
         function syncPublishedLinkVisibility(urlToShow) {
@@ -607,59 +606,32 @@
 
         function loadInitialData() {
             const sp = new URLSearchParams(window.location.search);
-            if (sp.has('state') || sp.has('domain_name') || sp.has('domain')) {
+            const shortDomain = (sp.get('d') || sp.get('domain_name') || sp.get('domain') || '').trim();
+
+            if (window.location.search || window.location.hash) {
                 try {
-                    let parsedFromQuery = {};
-                    if (sp.get('state')) {
-                        parsedFromQuery = JSON.parse(sp.get('state'));
-                    }
-                    const merged = {
-                        ...parsedFromQuery,
-                        domainName: sp.get('domain_name') ?? parsedFromQuery.domainName ?? parsedFromQuery.domain ?? '',
-                        domainExt: sp.get('ext') ?? parsedFromQuery.domainExt ?? '.sitenexs.site',
-                        seoTitle: sp.get('seo_title') ?? parsedFromQuery.seoTitle ?? '',
-                        brand: sp.get('brand') ?? parsedFromQuery.brand ?? ''
-                    };
-                    const normalized = normalizeIncomingPayload(merged);
-                    if (normalized) {
-                        localStorage.setItem(PUBLISH_SIGNAL_KEY, JSON.stringify(normalized));
-                        localStorage.setItem(STORAGE_KEY, JSON.stringify(normalized));
-                        return { state: normalized, found: true };
-                    }
-                } catch (err) {
-                    console.warn('Gagal membaca query state:', err);
-                }
+                    window.history.replaceState({}, document.title, window.location.pathname);
+                } catch (_) {}
             }
 
             try {
-                if (window.location.hash && window.location.hash.includes('publish-data=')) {
-                    const encoded = window.location.hash.split('publish-data=')[1];
-                    const parsed = JSON.parse(decodeURIComponent(encoded));
-                    const normalized = normalizeIncomingPayload(parsed);
+                const raw = localStorage.getItem(PUBLISH_SIGNAL_KEY) || localStorage.getItem(STORAGE_KEY);
+                if (raw) {
+                    const normalized = normalizeIncomingPayload(JSON.parse(raw));
                     if (normalized) {
-                        localStorage.setItem(PUBLISH_SIGNAL_KEY, JSON.stringify(normalized));
-                        localStorage.setItem(STORAGE_KEY, JSON.stringify(normalized));
+                        if (shortDomain) normalized.domainName = shortDomain;
                         return { state: normalized, found: true };
                     }
-                }
-            } catch (err) {
-                console.warn('Gagal membaca hash publish-data:', err);
-            }
-
-            try {
-                const pubRaw = localStorage.getItem(PUBLISH_SIGNAL_KEY);
-                if (pubRaw) {
-                    const normalized = normalizeIncomingPayload(JSON.parse(pubRaw));
-                    if (normalized) return { state: normalized, found: true };
-                }
-
-                const builderRaw = localStorage.getItem(STORAGE_KEY);
-                if (builderRaw) {
-                    const normalized = normalizeIncomingPayload(JSON.parse(builderRaw));
-                    if (normalized) return { state: normalized, found: true };
                 }
             } catch (err) {
                 console.warn('Gagal membaca localStorage:', err);
+            }
+
+            if (shortDomain) {
+                return {
+                    state: { ...EMPTY_STATE, domainName: shortDomain },
+                    found: true
+                };
             }
 
             return { state: { ...EMPTY_STATE }, found: false };
@@ -816,27 +788,39 @@
         }
 
         async function publishToCloudflareWorker(dom, htmlContent) {
-            const res = await fetch(WORKER_PUBLISH_ENDPOINT, {
-                method: 'POST',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify({
-                    domain_name: dom.cleanDomain,
-                    ext: dom.ext,
-                    domain: dom.host,
-                    seo_title: currentState.seoTitle || currentState.brand || dom.cleanDomain,
-                    html: htmlContent,
-                    state: currentState
-                })
-            });
+            const controller = new AbortController();
+            const timer = setTimeout(() => controller.abort(), 15000);
 
-            if (!res.ok) {
-                const errText = await res.text().catch(() => '');
-                throw new Error(`Worker merespons ${res.status}${errText ? ': ' + errText.slice(0, 140) : ''}`);
+            try {
+                const res = await fetch(WORKER_PUBLISH_ENDPOINT, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    signal: controller.signal,
+                    body: JSON.stringify({
+                        domain_name: dom.cleanDomain,
+                        ext: dom.ext,
+                        domain: dom.host,
+                        seo_title: currentState.seoTitle || currentState.brand || dom.cleanDomain,
+                        html: htmlContent
+                    })
+                });
+
+                if (!res.ok) {
+                    const errText = await res.text().catch(() => '');
+                    throw new Error(`Worker merespons ${res.status}${errText ? ': ' + errText.slice(0, 140) : ''}`);
+                }
+
+                let data = {};
+                try { data = await res.json(); } catch (_) {}
+                return data.url || dom.fullUrl;
+            } catch (err) {
+                if (err && err.name === 'AbortError') {
+                    throw new Error('Koneksi ke Worker melewati batas waktu (timeout). Coba lagi.');
+                }
+                throw err;
+            } finally {
+                clearTimeout(timer);
             }
-
-            let data = {};
-            try { data = await res.json(); } catch (_) {}
-            return data.url || dom.fullUrl;
         }
 
         function setProgress(pct, label) {
@@ -848,7 +832,7 @@
         document.getElementById('startPublishBtn').addEventListener('click', async () => {
             clearError();
             const dom = getDomainInfo(currentState);
-            if (!currentState.domainName || !dom.cleanDomain) {
+            if (!dom.cleanDomain) {
                 showError('Nama domain belum diatur. Kembali ke builder untuk mengisi domain.');
                 return;
             }
@@ -923,14 +907,15 @@
 
         document.getElementById('downloadHtmlBtn').addEventListener('click', () => {
             const dom = getDomainInfo(currentState);
+            const slug = dom.cleanDomain || 'website';
             const blob = new Blob([generateExportedHtml()], { type: 'text/html;charset=utf-8' });
             const url = URL.createObjectURL(blob);
             const a = document.createElement('a');
             a.href = url;
-            a.download = `${dom.cleanDomain}-website.html`;
+            a.download = `${slug}-website.html`;
             a.click();
             URL.revokeObjectURL(url);
-            showToast(`File ${dom.cleanDomain}-website.html diunduh!`);
+            showToast(`File ${slug}-website.html diunduh!`);
         });
 
         const initial = loadInitialData();
