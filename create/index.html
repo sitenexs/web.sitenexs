@@ -305,15 +305,12 @@
         .phone-url-left { display: flex; align-items: center; gap: 0.35rem; min-width: 0; overflow: hidden; }
         .phone-url-left span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 
-        /* KUNCI ISI WEBSITE DI DALAM MOCKUP AGAR TIDAK BISA DIGESER KE SAMPING */
         .phone-viewport {
             flex: 1;
             width: 100%;
             max-width: 100%;
             overflow-y: auto;
-            overflow-x: hidden !important;
-            overscroll-behavior-x: none;
-            touch-action: pan-y;
+            overflow-x: hidden;
             -webkit-overflow-scrolling: touch;
             scrollbar-width: none;
             -ms-overflow-style: none;
@@ -475,76 +472,6 @@
 
         .feature-hidden { display: none !important; }
 
-        .smart-guide-line {
-            position: absolute;
-            pointer-events: none;
-            z-index: 60;
-            display: none;
-        }
-
-        .smart-guide-line.vertical {
-            top: 0;
-            bottom: 0;
-            width: 1.5px;
-            background: repeating-linear-gradient(
-                to bottom,
-                #f43f5e 0px,
-                #f43f5e 5px,
-                transparent 5px,
-                transparent 9px
-            );
-            box-shadow: 0 0 6px rgba(244, 63, 94, 0.55);
-        }
-
-        .smart-guide-line.horizontal {
-            left: 0;
-            right: 0;
-            height: 1.5px;
-            background: repeating-linear-gradient(
-                to right,
-                #f43f5e 0px,
-                #f43f5e 5px,
-                transparent 5px,
-                transparent 9px
-            );
-            box-shadow: 0 0 6px rgba(244, 63, 94, 0.55);
-        }
-
-        .smart-guide-line.center-axis {
-            background: repeating-linear-gradient(
-                to bottom,
-                #2563eb 0px,
-                #2563eb 6px,
-                transparent 6px,
-                transparent 10px
-            );
-            box-shadow: 0 0 8px rgba(37, 99, 235, 0.65);
-        }
-
-        .smart-guide-line.horizontal.center-axis {
-            background: repeating-linear-gradient(
-                to right,
-                #2563eb 0px,
-                #2563eb 6px,
-                transparent 6px,
-                transparent 10px
-            );
-        }
-
-        .free-draggable {
-            position: relative;
-            touch-action: pan-y;
-            cursor: grab;
-        }
-
-        .free-draggable.is-nudging {
-            z-index: 25;
-            outline: 2px solid var(--primary) !important;
-            box-shadow: 0 10px 24px rgba(37, 99, 235, 0.28);
-            cursor: grabbing !important;
-            user-select: none;
-        }
-
         .editable-text {
             cursor: text; border-radius: 6px; outline: 1.5px dashed transparent;
             outline-offset: 2px; transition: outline 0.15s ease, background-color 0.15s ease;
@@ -565,7 +492,6 @@
 
         .img-tap-badge { background: rgba(15, 23, 42, 0.82); color: #ffffff; padding: 0.3rem 0.65rem; border-radius: 50px; display: inline-flex; align-items: center; gap: 0.35rem; }
 
-        /* ISI WEBSITE DALAM MOCKUP TERKUNCI HORIZONTAL */
         .site-preview-canvas {
             --site-theme: #d97706;
             color: #0f172a;
@@ -576,12 +502,7 @@
             min-height: 100%;
             width: 100%;
             max-width: 100%;
-            overflow-x: hidden !important;
-            touch-action: pan-y;
-        }
-
-        .site-preview-canvas > * {
-            max-width: 100%;
+            overflow-x: hidden;
         }
 
         .blank-page-starter {
@@ -863,7 +784,7 @@
 
     <main class="preview-stage">
         <div class="tap-tip-banner">
-            <i class="fas fa-arrows-alt"></i> Ketuk teks/foto untuk edit • Geser elemen untuk meluruskan posisi
+            <i class="fas fa-hand-pointer"></i> Ketuk langsung teks atau foto di layar untuk mengedit
         </div>
 
         <div class="page-switcher-bar" id="pageSwitcherBar"></div>
@@ -930,18 +851,14 @@
                         </div>
                     </div>
 
-                    <!-- ISI WEBSITE DI DALAM MOCKUP (TERKUNCI AGAR TIDAK BISA DIGESER KE SAMPING) -->
                     <div class="phone-viewport" id="phoneViewport">
                         <div class="site-preview-canvas" id="siteCanvas">
-                            <div class="smart-guide-line vertical" id="smartGuideV"></div>
-                            <div class="smart-guide-line horizontal" id="smartGuideH"></div>
-
                             <nav class="sp-nav" id="blockNav" data-block-id="blockNav" data-feature-name="Header Navigasi">
                                 <div class="sp-brand-wrap">
-                                    <div class="sp-logo-dot free-draggable" data-nudge-id="logoDot" id="pvLogoInitial">K</div>
-                                    <div class="sp-brand editable-text free-draggable" data-nudge-id="pvBrand" id="pvBrand" data-feature-label="Nama Brand" contenteditable="true" spellcheck="false">Kopi Nusantara</div>
+                                    <div class="sp-logo-dot" id="pvLogoInitial">K</div>
+                                    <div class="sp-brand editable-text" id="pvBrand" data-feature-label="Nama Brand" contenteditable="true" spellcheck="false">Kopi Nusantara</div>
                                 </div>
-                                <span class="sp-cta-small free-draggable" data-nudge-id="pvNavBtn" id="pvNavActionBtn" data-action-button="nav" title="Ketuk untuk atur tombol navigasi">
+                                <span class="sp-cta-small" id="pvNavActionBtn" data-action-button="nav" title="Ketuk untuk atur tombol navigasi">
                                     <i class="fas fa-phone-alt" id="pvNavCtaIcon" style="display:none;"></i>
                                     <span class="editable-text" id="pvNavCta" data-feature-label="Tombol Navigasi" contenteditable="true" spellcheck="false">Hubungi</span>
                                     <span class="btn-action-gear" title="Atur Tujuan Tombol"><i class="fas fa-sliders-h"></i></span>
@@ -966,18 +883,18 @@
 
                             <div class="sp-hero layout-split" id="pvHeroSection" data-block-id="pvHeroSection">
                                 <div class="sp-hero-text-box">
-                                    <span class="sp-tag editable-text free-draggable" data-nudge-id="pvTag" id="pvTag" data-feature-label="Label Kategori" contenteditable="true" spellcheck="false">Kedai Kopi & Roastery</span>
-                                    <h1 class="sp-title editable-text free-draggable" data-nudge-id="pvTitle" id="pvTitle" data-feature-label="Judul Utama" contenteditable="true" spellcheck="false">Nikmati Seduhan Kopi Terbaik Setiap Hari</h1>
-                                    <p class="sp-desc editable-text free-draggable" data-nudge-id="pvDesc" id="pvDesc" data-feature-label="Deskripsi Utama" contenteditable="true" spellcheck="false">Biji kopi pilihan langsung dari petani lokal, disangrai segar dan disajikan hangat untuk menemani aktivitas Anda.</p>
+                                    <span class="sp-tag editable-text" id="pvTag" data-feature-label="Label Kategori" contenteditable="true" spellcheck="false">Kedai Kopi & Roastery</span>
+                                    <h1 class="sp-title editable-text" id="pvTitle" data-feature-label="Judul Utama" contenteditable="true" spellcheck="false">Nikmati Seduhan Kopi Terbaik Setiap Hari</h1>
+                                    <p class="sp-desc editable-text" id="pvDesc" data-feature-label="Deskripsi Utama" contenteditable="true" spellcheck="false">Biji kopi pilihan langsung dari petani lokal, disangrai segar dan disajikan hangat untuk menemani aktivitas Anda.</p>
 
-                                    <div class="sp-hero-btn free-draggable" data-nudge-id="pvHeroBtn" id="pvHeroActionBtn" data-action-button="hero" title="Ketuk tombol untuk atur tujuan, atau ketuk teks untuk mengubah tulisan">
+                                    <div class="sp-hero-btn" id="pvHeroActionBtn" data-action-button="hero" title="Ketuk tombol untuk atur tujuan, atau ketuk teks untuk mengubah tulisan">
                                         <i class="fab fa-whatsapp" id="pvCtaIcon"></i>
                                         <span class="editable-text" id="pvCtaText" data-feature-label="Tombol Utama" contenteditable="true" spellcheck="false">Pesan via WhatsApp</span>
                                         <span class="btn-action-gear" title="Atur Tujuan Tombol"><i class="fas fa-sliders-h"></i></span>
                                     </div>
                                 </div>
 
-                                <div class="editable-img-wrap free-draggable" data-nudge-id="pvHeroImg" id="pvHeroImgWrap" title="Ketuk untuk mengganti & sesuaikan foto">
+                                <div class="editable-img-wrap" id="pvHeroImgWrap" title="Ketuk untuk mengganti & sesuaikan foto">
                                     <img id="pvHeroImg" class="sp-hero-img" src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=80" alt="Preview Gambar Utama">
                                     <div class="img-tap-overlay">
                                         <span class="img-tap-badge"><i class="fas fa-camera"></i> Ganti & Sesuaikan</span>
@@ -986,7 +903,7 @@
                             </div>
 
                             <div class="sp-section" id="pvSectionBlock" data-block-id="pvSectionBlock">
-                                <h2 class="sp-sec-heading editable-text free-draggable" data-nudge-id="pvSecHeading" id="pvSecHeading" data-feature-label="Judul Katalog" contenteditable="true" spellcheck="false">Menu Favorit Kami</h2>
+                                <h2 class="sp-sec-heading editable-text" id="pvSecHeading" data-feature-label="Judul Katalog" contenteditable="true" spellcheck="false">Menu Favorit Kami</h2>
                                 <div class="sp-cards" id="pvCardsContainer"></div>
                                 <button type="button" class="sp-add-item-inline" id="inlineAddItemBtn">
                                     <i class="fas fa-plus-circle"></i> Tambah Item & Gambar Baru
@@ -994,9 +911,9 @@
                             </div>
 
                             <div class="sp-contact-strip" id="kontak-preview" data-block-id="kontak-preview" data-feature-block="Blok Kontak">
-                                <div class="editable-text free-draggable" data-nudge-id="pvContactTitle" id="pvContactTitle" data-feature-label="Judul Kontak" contenteditable="true" spellcheck="false" style="font-size: 0.82rem; font-weight: 800; margin-bottom: 0.2rem;">Tertarik & Ingin Bertanya?</div>
-                                <div class="editable-text free-draggable" data-nudge-id="pvContactDesc" id="pvContactDesc" data-feature-label="Deskripsi Kontak" contenteditable="true" spellcheck="false" style="font-size: 0.72rem; color: #64748b; margin-bottom: 0.55rem;">Klik tombol di bawah untuk terhubung langsung dengan kami.</div>
-                                <span class="sp-cta-small free-draggable" data-nudge-id="pvBottomBtn" id="pvBottomWaBtn" data-action-button="bottom" title="Ketuk tombol untuk atur tujuan, atau ketuk teks untuk mengubah tulisan">
+                                <div class="editable-text" id="pvContactTitle" data-feature-label="Judul Kontak" contenteditable="true" spellcheck="false" style="font-size: 0.82rem; font-weight: 800; margin-bottom: 0.2rem;">Tertarik & Ingin Bertanya?</div>
+                                <div class="editable-text" id="pvContactDesc" data-feature-label="Deskripsi Kontak" contenteditable="true" spellcheck="false" style="font-size: 0.72rem; color: #64748b; margin-bottom: 0.55rem;">Klik tombol di bawah untuk terhubung langsung dengan kami.</div>
+                                <span class="sp-cta-small" id="pvBottomWaBtn" data-action-button="bottom" title="Ketuk tombol untuk atur tujuan, atau ketuk teks untuk mengubah tulisan">
                                     <i class="fab fa-whatsapp" id="pvBottomCtaIcon"></i>
                                     <span class="editable-text" id="pvBottomWaText" data-feature-label="Tombol Kontak Bawah" contenteditable="true" spellcheck="false">Chat Sekarang</span>
                                     <span class="btn-action-gear" title="Atur Tujuan Tombol"><i class="fas fa-sliders-h"></i></span>
@@ -1263,7 +1180,7 @@
     </div>
 
     <script>
-        const STORAGE_KEY = 'sitenexs_web_builder_state_v6';
+        const STORAGE_KEY = 'sitenexs_web_builder_state_v7';
         const PUBLISH_SIGNAL_KEY = 'sitenexs_publish_payload';
 
         const TEMPLATES = Array.isArray(window.SITENEXS_TEMPLATES) && window.SITENEXS_TEMPLATES.length
@@ -1352,19 +1269,9 @@
             sec: defaultTplObj.sec,
             items: JSON.parse(JSON.stringify(defaultTplObj.items || [])),
             buttons: createDefaultButtonsConfig(defaultTplObj.cta),
-            blockOrder: [...DEFAULT_BLOCK_ORDER],
-            elementOffsets: {}
+            blockOrder: [...DEFAULT_BLOCK_ORDER]
         }];
         let currentPageId = 'home';
-
-        // KUNCI GESER HORIZONTAL KHUSUS DI DALAM ISI MOCKUP (.phone-viewport)
-        (function lockMockupContentHorizontalPan() {
-            const vp = document.getElementById('phoneViewport');
-            if (!vp) return;
-            vp.addEventListener('scroll', () => {
-                if (vp.scrollLeft !== 0) vp.scrollLeft = 0;
-            }, { passive: true });
-        })();
 
         function getCurrentPage() {
             const page = sitePages.find(p => p.id === currentPageId) || sitePages[0];
@@ -1373,9 +1280,6 @@
             }
             if (!Array.isArray(page.blockOrder) || !page.blockOrder.length) {
                 page.blockOrder = [...DEFAULT_BLOCK_ORDER];
-            }
-            if (!page.elementOffsets || typeof page.elementOffsets !== 'object') {
-                page.elementOffsets = {};
             }
             return page;
         }
@@ -1414,19 +1318,6 @@
             page.heroImg = document.getElementById('pvHeroImg').src;
             page.sec = document.getElementById('pvSecHeading').textContent;
             page.items = JSON.parse(JSON.stringify(siteItems));
-        }
-
-        function applyElementOffsets(offsets) {
-            const map = offsets || {};
-            document.querySelectorAll('.free-draggable[data-nudge-id]').forEach(el => {
-                const key = el.dataset.nudgeId;
-                const pos = map[key];
-                if (pos && (pos.x || pos.y)) {
-                    el.style.transform = `translate(${pos.x}px, ${pos.y}px)`;
-                } else {
-                    el.style.transform = '';
-                }
-            });
         }
 
         function renderBlankPagePicker(page) {
@@ -1663,8 +1554,6 @@
             document.getElementById('pvHeroImg').src = activePage.heroImg;
             document.getElementById('pvSecHeading').textContent = activePage.sec;
 
-            applyElementOffsets(activePage.elementOffsets);
-
             siteItems = JSON.parse(JSON.stringify(activePage.items || []));
             renderPreviewCards();
             renderBlankPagePicker(activePage);
@@ -1733,8 +1622,7 @@
                 sec: freshTpl.sec,
                 items: JSON.parse(JSON.stringify(freshTpl.items || [])),
                 buttons: createDefaultButtonsConfig(freshTpl.cta),
-                blockOrder: [...DEFAULT_BLOCK_ORDER],
-                elementOffsets: {}
+                blockOrder: [...DEFAULT_BLOCK_ORDER]
             }];
             currentPageId = 'home';
 
@@ -1742,7 +1630,6 @@
             document.getElementById('pvContactDesc').textContent = 'Klik tombol di bawah untuk terhubung langsung dengan kami.';
 
             isRestoringState = true;
-            applyElementOffsets({});
             selectDesignTemplate(paramTpl, Boolean(paramDomain), false);
             renderBlankPagePicker(getCurrentPage());
             renderAllButtonsFromPage(getCurrentPage());
@@ -1821,8 +1708,6 @@
             document.getElementById('pvDesc').textContent = page.desc;
             document.getElementById('pvHeroImg').src = page.heroImg;
             document.getElementById('pvSecHeading').textContent = page.sec;
-
-            applyElementOffsets(page.elementOffsets);
 
             const pageTpl = TEMPLATES.find(t => t.id === page.templateId);
             if (pageTpl) {
@@ -1974,8 +1859,7 @@
                 sec: '',
                 items: [],
                 buttons: newButtons,
-                blockOrder: [...DEFAULT_BLOCK_ORDER],
-                elementOffsets: {}
+                blockOrder: [...DEFAULT_BLOCK_ORDER]
             });
 
             const btnCfg = getActiveButtonConfig();
@@ -1989,10 +1873,6 @@
 
         document.querySelectorAll('[data-action-button]').forEach(btn => {
             btn.addEventListener('click', e => {
-                if (btn.dataset.justDragged === 'true') {
-                    btn.dataset.justDragged = 'false';
-                    return;
-                }
                 if (e.target.classList.contains('editable-text')) return;
                 e.preventDefault();
                 const btnKey = btn.dataset.actionButton || 'hero';
@@ -2251,143 +2131,6 @@
             });
         });
 
-        (function initSmartSnapDrag() {
-            const guideV = document.getElementById('smartGuideV');
-            const guideH = document.getElementById('smartGuideH');
-            const canvas = document.getElementById('siteCanvas');
-
-            function triggerHapticSnap() {
-                if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
-                    try { navigator.vibrate(18); } catch (_) {}
-                }
-            }
-
-            function hideGuides() {
-                if (guideV) guideV.style.display = 'none';
-                if (guideH) guideH.style.display = 'none';
-            }
-
-            document.querySelectorAll('.free-draggable[data-nudge-id]').forEach(el => {
-                let startX = 0, startY = 0, baseX = 0, baseY = 0, moved = false, activePointerId = null;
-                let wasSnappedX = false, wasSnappedY = false;
-
-                el.addEventListener('pointerdown', e => {
-                    if (document.activeElement === el && el.isContentEditable) return;
-
-                    activePointerId = e.pointerId;
-                    const page = getCurrentPage();
-                    const saved = page.elementOffsets[el.dataset.nudgeId] || { x: 0, y: 0 };
-                    baseX = saved.x || 0;
-                    baseY = saved.y || 0;
-                    startX = e.clientX;
-                    startY = e.clientY;
-                    moved = false;
-                    wasSnappedX = false;
-                    wasSnappedY = false;
-
-                    const onMove = ev => {
-                        if (ev.pointerId !== activePointerId) return;
-                        const dx = ev.clientX - startX;
-                        const dy = ev.clientY - startY;
-                        if (!moved && Math.hypot(dx, dy) < 7) return;
-
-                        moved = true;
-                        el.classList.add('is-nudging');
-
-                        let nx = Math.round(Math.max(-120, Math.min(120, baseX + dx)));
-                        let ny = Math.round(Math.max(-140, Math.min(140, baseY + dy)));
-
-                        el.style.transform = `translate(${nx}px, ${ny}px)`;
-                        const canvasRect = canvas.getBoundingClientRect();
-                        const scaleFactor = canvasRect.width / canvas.offsetWidth || 1;
-                        const elRect = el.getBoundingClientRect();
-
-                        const elCenterX = (elRect.left - canvasRect.left + elRect.width / 2) / scaleFactor;
-                        const elCenterY = (elRect.top - canvasRect.top + elRect.height / 2) / scaleFactor;
-                        const canvasCenterX = canvas.offsetWidth / 2;
-
-                        const SNAP_THRESHOLD = 6;
-                        let snapXTarget = null;
-                        let snapYTarget = null;
-                        let isCenterAxisX = false;
-
-                        if (Math.abs(elCenterX - canvasCenterX) <= SNAP_THRESHOLD) {
-                            nx += Math.round(canvasCenterX - elCenterX);
-                            snapXTarget = canvasCenterX;
-                            isCenterAxisX = true;
-                        }
-
-                        const siblings = Array.from(canvas.querySelectorAll('.free-draggable[data-nudge-id]'))
-                            .filter(other => other !== el && !other.closest('.feature-hidden'));
-
-                        for (const other of siblings) {
-                            const oRect = other.getBoundingClientRect();
-                            const oCenterX = (oRect.left - canvasRect.left + oRect.width / 2) / scaleFactor;
-                            const oCenterY = (oRect.top - canvasRect.top + oRect.height / 2) / scaleFactor;
-
-                            if (snapXTarget === null && Math.abs(elCenterX - oCenterX) <= SNAP_THRESHOLD) {
-                                nx += Math.round(oCenterX - elCenterX);
-                                snapXTarget = oCenterX;
-                            }
-                            if (snapYTarget === null && Math.abs(elCenterY - oCenterY) <= SNAP_THRESHOLD) {
-                                ny += Math.round(oCenterY - elCenterY);
-                                snapYTarget = oCenterY;
-                            }
-                        }
-
-                        el.style.transform = `translate(${nx}px, ${ny}px)`;
-                        getCurrentPage().elementOffsets[el.dataset.nudgeId] = { x: nx, y: ny };
-
-                        if (snapXTarget !== null) {
-                            guideV.style.display = 'block';
-                            guideV.style.left = `${snapXTarget}px`;
-                            guideV.classList.toggle('center-axis', isCenterAxisX);
-                            if (!wasSnappedX) {
-                                triggerHapticSnap();
-                                wasSnappedX = true;
-                            }
-                        } else {
-                            guideV.style.display = 'none';
-                            wasSnappedX = false;
-                        }
-
-                        if (snapYTarget !== null) {
-                            guideH.style.display = 'block';
-                            guideH.style.top = `${snapYTarget}px`;
-                            if (!wasSnappedY) {
-                                triggerHapticSnap();
-                                wasSnappedY = true;
-                            }
-                        } else {
-                            guideH.style.display = 'none';
-                            wasSnappedY = false;
-                        }
-                    };
-
-                    const onUp = ev => {
-                        if (ev.pointerId !== activePointerId) return;
-                        window.removeEventListener('pointermove', onMove);
-                        window.removeEventListener('pointerup', onUp);
-                        window.removeEventListener('pointercancel', onUp);
-                        el.classList.remove('is-nudging');
-                        hideGuides();
-
-                        if (moved) {
-                            el.dataset.justDragged = 'true';
-                            setTimeout(() => { el.dataset.justDragged = 'false'; }, 80);
-                            if (document.activeElement === el) el.blur();
-                            persistToLocalStorage(true);
-                        }
-                        activePointerId = null;
-                    };
-
-                    window.addEventListener('pointermove', onMove);
-                    window.addEventListener('pointerup', onUp);
-                    window.addEventListener('pointercancel', onUp);
-                });
-            });
-        })();
-
         // IMAGE CROPPER
         const imageAdjustModal = document.getElementById('imageAdjustModal');
         const cropCanvas = document.getElementById('cropCanvas');
@@ -2520,7 +2263,6 @@
         const quickHeroFileInput = document.getElementById('quickHeroFileInput');
         const pvHeroImgWrap = document.getElementById('pvHeroImgWrap');
         pvHeroImgWrap.addEventListener('click', () => {
-            if (pvHeroImgWrap.dataset.justDragged === 'true') return;
             quickHeroFileInput.click();
         });
         quickHeroFileInput.addEventListener('change', function () {
