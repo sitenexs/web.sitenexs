@@ -38,27 +38,30 @@
             box-sizing: border-box;
         }
 
-        body {
+        html, body {
             font-family: 'Plus Jakarta Sans', sans-serif;
             background: radial-gradient(circle at 50% 15%, #f1f5f9 0%, #cbd5e1 100%);
             color: var(--text-main);
             line-height: 1.5;
             min-height: 100dvh;
+            overflow-x: clip;
+        }
+
+        body {
             display: flex;
             flex-direction: column;
-            overflow-x: clip;
         }
 
         /* Top Builder Header */
         .builder-header {
-            background: rgba(255, 255, 255, 0.94);
+            background: rgba(255, 255, 255, 0.95);
             backdrop-filter: blur(12px);
             border-bottom: 1px solid var(--border-subtle);
-            padding: 0.65rem clamp(0.85rem, 3vw, 1.5rem);
+            padding: 0.55rem clamp(0.75rem, 3vw, 1.5rem);
             display: flex;
             align-items: center;
             justify-content: space-between;
-            gap: 0.65rem;
+            gap: 0.5rem;
             position: sticky;
             top: 0;
             z-index: 100;
@@ -67,7 +70,7 @@
         .header-left {
             display: flex;
             align-items: center;
-            gap: 0.6rem;
+            gap: 0.5rem;
             min-width: 0;
         }
 
@@ -75,9 +78,9 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            width: 38px;
-            height: 38px;
-            border-radius: 10px;
+            width: 36px;
+            height: 36px;
+            border-radius: 9px;
             border: 1px solid var(--border-subtle);
             background: #ffffff;
             color: var(--text-main);
@@ -95,12 +98,12 @@
         .domain-badge-header {
             display: flex;
             align-items: center;
-            gap: 0.45rem;
+            gap: 0.4rem;
             background: #f8fafc;
             border: 1px solid var(--border-subtle);
-            padding: 0.4rem 0.75rem;
-            border-radius: 9px;
-            font-size: 0.83rem;
+            padding: 0.35rem 0.65rem;
+            border-radius: 8px;
+            font-size: 0.8rem;
             font-weight: 700;
             color: var(--text-main);
             cursor: pointer;
@@ -123,19 +126,19 @@
         .header-center {
             display: flex;
             align-items: center;
-            gap: 0.3rem;
+            gap: 0.25rem;
             background: #f1f5f9;
-            padding: 0.25rem;
-            border-radius: 10px;
+            padding: 0.22rem;
+            border-radius: 9px;
         }
 
         .device-btn {
             border: none;
             background: transparent;
-            padding: 0.4rem 0.8rem;
-            border-radius: 8px;
+            padding: 0.35rem 0.75rem;
+            border-radius: 7px;
             font-family: inherit;
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             font-weight: 700;
             color: var(--text-muted);
             cursor: pointer;
@@ -154,7 +157,7 @@
         .header-right {
             display: flex;
             align-items: center;
-            gap: 0.5rem;
+            gap: 0.45rem;
             flex-shrink: 0;
         }
 
@@ -162,16 +165,16 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 0.4rem;
-            padding: 0.55rem 1rem;
-            font-size: 0.82rem;
+            gap: 0.35rem;
+            padding: 0.48rem 0.85rem;
+            font-size: 0.8rem;
             font-weight: 700;
-            border-radius: 10px;
+            border-radius: 9px;
             border: 1px solid transparent;
             cursor: pointer;
             font-family: inherit;
             transition: var(--transition);
-            min-height: 38px;
+            min-height: 36px;
             white-space: nowrap;
         }
 
@@ -201,7 +204,7 @@
         /* Center Workspace Stage */
         .preview-stage {
             flex: 1;
-            padding: clamp(0.85rem, 2vw, 1.5rem) 0.75rem 6.5rem 0.75rem;
+            padding: 0.8rem 1rem 6.5rem 1rem;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -209,22 +212,23 @@
         }
 
         .tap-tip-banner {
-            background: rgba(15, 23, 42, 0.86);
+            background: rgba(15, 23, 42, 0.84);
             color: #ffffff;
-            font-size: 0.75rem;
+            font-size: 0.72rem;
             font-weight: 600;
-            padding: 0.4rem 0.9rem;
+            padding: 0.35rem 0.85rem;
             border-radius: 50px;
-            margin-bottom: 1.1rem;
+            margin-bottom: 0.85rem;
             display: inline-flex;
             align-items: center;
-            gap: 0.45rem;
-            box-shadow: 0 6px 16px rgba(15, 23, 42, 0.15);
+            gap: 0.4rem;
+            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
             text-align: center;
+            max-width: 92vw;
         }
 
         /* =========================================================
-           BINGKAI HP ASLI (FIXED SMARTPHONE CHASSIS 375x780px)
+           BINGKAI HP PROPORSONAL (336x610px) + SCROLL MUDAH & LANCAR
            ========================================================= */
         .phone-stage-scaler {
             display: flex;
@@ -234,46 +238,46 @@
         }
 
         .phone-mockup {
-            width: 375px;
-            height: 780px;
+            width: 336px;
+            height: 610px;
             flex-shrink: 0;
             background: linear-gradient(145deg, #1e293b 0%, #090d16 100%);
-            border-radius: 52px;
-            padding: 13px;
+            border-radius: 44px;
+            padding: 11px;
             box-shadow:
-                0 35px 70px -15px rgba(15, 23, 42, 0.48),
+                0 24px 48px -12px rgba(15, 23, 42, 0.38),
                 0 0 0 1px #475569,
                 inset 0 0 0 2px #334155,
-                inset 0 0 0 5px #020617;
+                inset 0 0 0 4px #020617;
             position: relative;
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            transition: transform 0.25s ease, box-shadow 0.25s ease;
         }
 
-        /* Tombol Fisik Sisi Kiri (Mute Switch + Volume Up & Down) */
+        /* Tombol Fisik Sisi Kiri */
         .phone-mockup::before {
             content: '';
             position: absolute;
-            left: -4px;
-            top: 112px;
-            width: 3px;
-            height: 26px;
+            left: -3px;
+            top: 96px;
+            width: 2.5px;
+            height: 22px;
             background: #475569;
             border-radius: 3px 0 0 3px;
             box-shadow:
-                0 44px 0 #475569,
-                0 52px 0 #475569,
-                0 98px 0 #475569,
-                0 106px 0 #475569;
+                0 38px 0 #475569,
+                0 45px 0 #475569,
+                0 84px 0 #475569,
+                0 91px 0 #475569;
         }
 
-        /* Tombol Fisik Sisi Kanan (Side Power Button) */
+        /* Tombol Fisik Sisi Kanan */
         .phone-mockup::after {
             content: '';
             position: absolute;
-            right: -4px;
-            top: 165px;
-            width: 3px;
-            height: 74px;
+            right: -3px;
+            top: 142px;
+            width: 2.5px;
+            height: 62px;
             background: #475569;
             border-radius: 0 3px 3px 0;
         }
@@ -282,7 +286,7 @@
             width: 100%;
             height: 100%;
             background: #ffffff;
-            border-radius: 40px;
+            border-radius: 34px;
             overflow: hidden;
             display: flex;
             flex-direction: column;
@@ -292,11 +296,11 @@
 
         .phone-status-bar {
             background: #ffffff;
-            padding: 0.65rem 1.45rem 0.4rem 1.45rem;
+            padding: 0.55rem 1.25rem 0.35rem 1.25rem;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            font-size: 0.74rem;
+            font-size: 0.7rem;
             font-weight: 800;
             color: #0f172a;
             position: relative;
@@ -305,25 +309,25 @@
         }
 
         .dynamic-island {
-            width: 102px;
-            height: 26px;
+            width: 88px;
+            height: 22px;
             background: #020617;
             border-radius: 20px;
             position: absolute;
             left: 50%;
             transform: translateX(-50%);
-            top: 8px;
+            top: 7px;
             display: flex;
             align-items: center;
             justify-content: flex-end;
-            padding-right: 9px;
+            padding-right: 8px;
             box-shadow: inset 0 0 2px rgba(255, 255, 255, 0.12);
         }
 
         .dynamic-island::after {
             content: '';
-            width: 10px;
-            height: 10px;
+            width: 8px;
+            height: 8px;
             border-radius: 50%;
             background: radial-gradient(circle at 35% 35%, #3b82f6 0%, #1e1b4b 55%, #020617 100%);
             border: 1px solid #1e293b;
@@ -332,33 +336,33 @@
         .phone-status-icons {
             display: flex;
             align-items: center;
-            gap: 0.35rem;
-            font-size: 0.7rem;
+            gap: 0.3rem;
+            font-size: 0.65rem;
         }
 
         .phone-browser-bar {
             background: #f8fafc;
             border-bottom: 1px solid #e2e8f0;
-            padding: 0.42rem 0.85rem;
+            padding: 0.38rem 0.75rem;
             display: flex;
             align-items: center;
-            gap: 0.45rem;
+            gap: 0.4rem;
             flex-shrink: 0;
         }
 
         .phone-url-pill {
             background: #ffffff;
             border: 1px solid #e2e8f0;
-            border-radius: 9px;
-            padding: 0.28rem 0.65rem;
-            font-size: 0.72rem;
+            border-radius: 8px;
+            padding: 0.25rem 0.6rem;
+            font-size: 0.7rem;
             font-weight: 700;
             color: #334155;
             flex: 1;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: 0.35rem;
+            gap: 0.3rem;
             overflow: hidden;
             cursor: pointer;
         }
@@ -369,25 +373,28 @@
             white-space: nowrap;
         }
 
+        /* Scrollable Viewport: isi web bisa di-scroll & meneruskan scroll ke halaman */
         .phone-viewport {
             flex: 1;
             overflow-y: auto;
             overflow-x: hidden;
-            scroll-behavior: smooth;
+            -webkit-overflow-scrolling: touch;
+            overscroll-behavior-y: auto;
+            touch-action: pan-y;
         }
 
-        /* Custom Scrollbar Halus di Dalam Layar HP */
         .phone-viewport::-webkit-scrollbar {
             width: 4px;
         }
+
         .phone-viewport::-webkit-scrollbar-thumb {
-            background: rgba(148, 163, 184, 0.5);
+            background: rgba(100, 116, 139, 0.45);
             border-radius: 4px;
         }
 
         .phone-home-indicator {
             background: #ffffff;
-            padding: 0.45rem 0 0.55rem 0;
+            padding: 0.42rem 0 0.48rem 0;
             display: flex;
             justify-content: center;
             flex-shrink: 0;
@@ -395,8 +402,8 @@
         }
 
         .phone-home-indicator span {
-            width: 124px;
-            height: 4.5px;
+            width: 110px;
+            height: 4px;
             background: #0f172a;
             border-radius: 4px;
             opacity: 0.85;
@@ -407,11 +414,11 @@
            ========================================================= */
         .external-dock-wrapper {
             position: fixed;
-            bottom: 14px;
+            bottom: 12px;
             left: 50%;
             transform: translateX(-50%);
             width: calc(100% - 24px);
-            max-width: 480px;
+            max-width: 440px;
             z-index: 120;
         }
 
@@ -419,33 +426,33 @@
             background: rgba(255, 255, 255, 0.96);
             backdrop-filter: blur(14px);
             border: 1px solid #cbd5e1;
-            border-radius: 18px;
-            padding: 0.45rem;
+            border-radius: 16px;
+            padding: 0.4rem;
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 0.4rem;
-            box-shadow: 0 15px 35px rgba(15, 23, 42, 0.22);
+            gap: 0.35rem;
+            box-shadow: 0 12px 30px rgba(15, 23, 42, 0.2);
         }
 
         .dock-btn {
             border: 1px solid transparent;
             background: #f8fafc;
-            border-radius: 12px;
-            padding: 0.5rem 0.25rem;
+            border-radius: 11px;
+            padding: 0.45rem 0.2rem;
             font-family: inherit;
-            font-size: 0.72rem;
+            font-size: 0.7rem;
             font-weight: 700;
             color: #334155;
             cursor: pointer;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 0.22rem;
+            gap: 0.2rem;
             transition: var(--transition);
         }
 
         .dock-btn i {
-            font-size: 0.95rem;
+            font-size: 0.9rem;
             color: var(--primary);
         }
 
@@ -475,20 +482,20 @@
         .external-bottom-sheet {
             position: fixed;
             left: 50%;
-            bottom: 86px;
+            bottom: 80px;
             width: calc(100% - 24px);
-            max-width: 480px;
+            max-width: 440px;
             background: #ffffff;
             border: 1px solid #cbd5e1;
-            border-radius: 20px;
+            border-radius: 18px;
             box-shadow: 0 20px 45px rgba(15, 23, 42, 0.28);
-            padding: 1.05rem 1.1rem 1.25rem 1.1rem;
+            padding: 1rem 1rem 1.15rem 1rem;
             transform: translate(-50%, 130%);
             opacity: 0;
             visibility: hidden;
             transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
             z-index: 115;
-            max-height: 68dvh;
+            max-height: 65dvh;
             overflow-y: auto;
         }
 
@@ -502,21 +509,21 @@
             display: flex;
             align-items: center;
             justify-content: space-between;
-            margin-bottom: 0.85rem;
-            padding-bottom: 0.6rem;
+            margin-bottom: 0.8rem;
+            padding-bottom: 0.55rem;
             border-bottom: 1px solid #f1f5f9;
         }
 
         .sheet-title {
-            font-size: 0.9rem;
+            font-size: 0.88rem;
             font-weight: 800;
             color: #0f172a;
         }
 
         .sheet-close {
-            width: 32px;
-            height: 32px;
-            border-radius: 9px;
+            width: 30px;
+            height: 30px;
+            border-radius: 8px;
             border: none;
             background: #f1f5f9;
             color: #475569;
@@ -534,16 +541,16 @@
             background: #f1f5f9;
             padding: 0.25rem;
             border-radius: 10px;
-            margin-bottom: 0.85rem;
+            margin-bottom: 0.8rem;
         }
 
         .sheet-goal-btn {
             border: none;
             background: transparent;
-            padding: 0.48rem;
+            padding: 0.45rem;
             border-radius: 8px;
             font-family: inherit;
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             font-weight: 700;
             color: #64748b;
             cursor: pointer;
@@ -558,7 +565,7 @@
         .design-grid-options {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 0.65rem;
+            gap: 0.6rem;
         }
 
         .design-choice-card {
@@ -578,24 +585,24 @@
 
         .design-choice-card img {
             width: 100%;
-            height: 72px;
+            height: 68px;
             object-fit: cover;
             display: block;
         }
 
         .design-choice-info {
-            padding: 0.55rem;
+            padding: 0.5rem;
         }
 
         .design-choice-tag {
-            font-size: 0.63rem;
+            font-size: 0.62rem;
             font-weight: 800;
             text-transform: uppercase;
             color: var(--primary);
         }
 
         .design-choice-name {
-            font-size: 0.78rem;
+            font-size: 0.76rem;
             font-weight: 800;
             color: #0f172a;
             line-height: 1.25;
@@ -605,20 +612,20 @@
         .profile-shape-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 0.6rem;
+            gap: 0.55rem;
         }
 
         .profile-shape-card {
             border: 2px solid #e2e8f0;
             border-radius: 12px;
-            padding: 0.8rem 0.5rem;
+            padding: 0.75rem 0.45rem;
             background: #ffffff;
             cursor: pointer;
             display: flex;
             flex-direction: column;
             align-items: center;
             text-align: center;
-            gap: 0.45rem;
+            gap: 0.4rem;
             transition: var(--transition);
         }
 
@@ -628,15 +635,15 @@
         }
 
         .shape-preview-icon {
-            width: 46px;
-            height: 38px;
-            border-radius: 9px;
+            width: 42px;
+            height: 36px;
+            border-radius: 8px;
             background: #e2e8f0;
             display: flex;
             align-items: center;
             justify-content: center;
             color: var(--primary);
-            font-size: 1.05rem;
+            font-size: 1rem;
         }
 
         .profile-shape-card.active .shape-preview-icon {
@@ -645,7 +652,7 @@
         }
 
         .shape-label {
-            font-size: 0.76rem;
+            font-size: 0.74rem;
             font-weight: 800;
             color: #0f172a;
         }
@@ -654,20 +661,20 @@
         .theme-color-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 0.6rem;
+            gap: 0.55rem;
         }
 
         .theme-color-card {
             border: 2px solid #e2e8f0;
             border-radius: 12px;
-            padding: 0.65rem 0.55rem;
+            padding: 0.6rem 0.5rem;
             background: #ffffff;
             cursor: pointer;
             display: flex;
             align-items: center;
-            gap: 0.5rem;
+            gap: 0.45rem;
             font-family: inherit;
-            font-size: 0.77rem;
+            font-size: 0.75rem;
             font-weight: 700;
             color: #0f172a;
             transition: var(--transition);
@@ -679,8 +686,8 @@
         }
 
         .color-dot-swatch {
-            width: 22px;
-            height: 22px;
+            width: 20px;
+            height: 20px;
             border-radius: 50%;
             flex-shrink: 0;
             border: 2px solid #ffffff;
@@ -692,7 +699,7 @@
             width: 100%;
             max-width: 960px;
             height: auto;
-            min-height: 680px;
+            min-height: 640px;
             background: #ffffff;
             border-radius: 16px;
             padding: 0;
@@ -711,7 +718,7 @@
         .phone-mockup.desktop-mode .phone-screen {
             border-radius: 15px;
             height: auto;
-            min-height: 680px;
+            min-height: 640px;
             box-shadow: none;
         }
 
@@ -742,7 +749,7 @@
             position: relative;
             cursor: pointer;
             overflow: hidden;
-            border-radius: 14px;
+            border-radius: 12px;
         }
 
         .editable-img-wrap:hover .img-tap-overlay {
@@ -757,7 +764,7 @@
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 0.72rem;
+            font-size: 0.7rem;
             font-weight: 800;
             opacity: 0;
             transition: opacity 0.2s ease;
@@ -767,7 +774,7 @@
         .img-tap-badge {
             background: rgba(15, 23, 42, 0.82);
             color: #ffffff;
-            padding: 0.35rem 0.7rem;
+            padding: 0.3rem 0.65rem;
             border-radius: 50px;
             display: inline-flex;
             align-items: center;
@@ -775,7 +782,7 @@
         }
 
         /* =========================================================
-           DESAIN & TATA LETAK WEBSITE DI DALAM PREVIEW
+           DESAIN & TATA LETAK WEBSITE DI DALAM PREVIEW (COMPACT)
            ========================================================= */
         .site-preview-canvas {
             --site-theme: #d97706;
@@ -784,7 +791,7 @@
         }
 
         .sp-nav {
-            padding: 0.85rem 1.15rem;
+            padding: 0.72rem 0.95rem;
             display: flex;
             align-items: center;
             justify-content: space-between;
@@ -793,24 +800,24 @@
             position: sticky;
             top: 0;
             z-index: 5;
-            gap: 0.65rem;
+            gap: 0.5rem;
         }
 
         .sp-brand-wrap {
             display: flex;
             align-items: center;
-            gap: 0.5rem;
+            gap: 0.45rem;
             min-width: 0;
         }
 
         .sp-logo-dot {
-            width: 28px;
-            height: 28px;
-            border-radius: 8px;
+            width: 26px;
+            height: 26px;
+            border-radius: 7px;
             background: var(--site-theme);
             color: #ffffff;
             font-weight: 800;
-            font-size: 0.8rem;
+            font-size: 0.76rem;
             display: flex;
             align-items: center;
             justify-content: center;
@@ -819,7 +826,7 @@
 
         .sp-brand {
             font-weight: 800;
-            font-size: 0.95rem;
+            font-size: 0.88rem;
             color: #0f172a;
             white-space: nowrap;
             overflow: hidden;
@@ -829,9 +836,9 @@
         .sp-cta-small {
             background: var(--site-theme);
             color: #ffffff;
-            padding: 0.4rem 0.75rem;
-            border-radius: 8px;
-            font-size: 0.73rem;
+            padding: 0.35rem 0.68rem;
+            border-radius: 7px;
+            font-size: 0.7rem;
             font-weight: 700;
             white-space: nowrap;
             flex-shrink: 0;
@@ -840,17 +847,17 @@
 
         /* Bentuk Profil / Hero Variants */
         .sp-hero {
-            padding: 1.5rem 1.15rem;
+            padding: 1.15rem 0.95rem;
             background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
             display: flex;
             flex-direction: column;
-            gap: 1.15rem;
+            gap: 0.9rem;
         }
 
         .phone-mockup.desktop-mode .sp-hero.layout-split {
             display: grid;
             grid-template-columns: 1.1fr 0.9fr;
-            padding: 2.75rem 2rem;
+            padding: 2.5rem 2rem;
             gap: 2rem;
             align-items: center;
         }
@@ -862,11 +869,11 @@
         }
 
         .sp-hero.layout-center .editable-img-wrap {
-            width: 112px;
-            height: 112px;
+            width: 96px;
+            height: 96px;
             border-radius: 50%;
-            border: 4px solid #ffffff;
-            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14);
+            border: 3px solid #ffffff;
+            box-shadow: 0 8px 18px rgba(15, 23, 42, 0.14);
             order: -1;
         }
 
@@ -889,14 +896,14 @@
         }
 
         .sp-hero.layout-banner .sp-hero-img {
-            height: 220px;
+            height: 185px;
             border-radius: 0;
             opacity: 0.52;
         }
 
         .sp-hero.layout-banner .sp-hero-text-box {
-            padding: 1.35rem 1.15rem 1.65rem 1.15rem;
-            margin-top: -3.2rem;
+            padding: 1.1rem 0.95rem 1.35rem 0.95rem;
+            margin-top: -2.7rem;
             position: relative;
             z-index: 2;
         }
@@ -911,15 +918,15 @@
 
         .sp-tag {
             display: inline-block;
-            font-size: 0.68rem;
+            font-size: 0.64rem;
             font-weight: 800;
             text-transform: uppercase;
-            letter-spacing: 0.06em;
+            letter-spacing: 0.05em;
             color: var(--site-theme);
             background: rgba(37, 99, 235, 0.1);
-            padding: 0.25rem 0.65rem;
+            padding: 0.22rem 0.6rem;
             border-radius: 50px;
-            margin-bottom: 0.55rem;
+            margin-bottom: 0.45rem;
         }
 
         .sp-hero.layout-banner .sp-tag {
@@ -928,84 +935,84 @@
         }
 
         .sp-title {
-            font-size: 1.35rem;
+            font-size: 1.18rem;
             font-weight: 800;
             line-height: 1.22;
-            margin-bottom: 0.55rem;
+            margin-bottom: 0.42rem;
             color: #0f172a;
         }
 
         .phone-mockup.desktop-mode .sp-title {
-            font-size: 2.1rem;
+            font-size: 2.05rem;
         }
 
         .sp-desc {
-            font-size: 0.82rem;
+            font-size: 0.77rem;
             color: #475569;
-            margin-bottom: 1rem;
-            line-height: 1.55;
+            margin-bottom: 0.8rem;
+            line-height: 1.5;
         }
 
         .sp-hero-btn {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 0.45rem;
+            gap: 0.4rem;
             background: var(--site-theme);
             color: #ffffff;
-            padding: 0.65rem 1.15rem;
-            border-radius: 10px;
-            font-size: 0.82rem;
+            padding: 0.52rem 0.95rem;
+            border-radius: 9px;
+            font-size: 0.77rem;
             font-weight: 700;
             text-decoration: none;
-            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+            box-shadow: 0 4px 10px rgba(15, 23, 42, 0.12);
         }
 
         .sp-hero-img {
             width: 100%;
-            height: 190px;
+            height: 155px;
             object-fit: cover;
             display: block;
         }
 
         .phone-mockup.desktop-mode .sp-hero-img {
-            height: 270px;
+            height: 260px;
         }
 
         /* Section Items / Katalog / Karya */
         .sp-section {
-            padding: 1.5rem 1.15rem;
+            padding: 1.2rem 0.95rem;
             border-top: 1px solid #f1f5f9;
         }
 
         .phone-mockup.desktop-mode .sp-section {
-            padding: 2.5rem 2rem;
+            padding: 2.25rem 2rem;
         }
 
         .sp-sec-heading {
-            font-size: 1.05rem;
+            font-size: 0.95rem;
             font-weight: 800;
-            margin-bottom: 1rem;
+            margin-bottom: 0.8rem;
             text-align: center;
         }
 
         .sp-cards {
             display: grid;
             grid-template-columns: 1fr;
-            gap: 0.85rem;
+            gap: 0.75rem;
         }
 
         .phone-mockup.desktop-mode .sp-cards {
             grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 1.15rem;
+            gap: 1.1rem;
         }
 
         .sp-item-card {
             border: 1px solid #e2e8f0;
-            border-radius: 12px;
+            border-radius: 11px;
             overflow: hidden;
             background: #ffffff;
-            box-shadow: 0 4px 12px rgba(15, 23, 42, 0.03);
+            box-shadow: 0 3px 10px rgba(15, 23, 42, 0.03);
             display: flex;
             flex-direction: column;
             position: relative;
@@ -1013,16 +1020,16 @@
 
         .sp-delete-card-btn {
             position: absolute;
-            top: 8px;
-            right: 8px;
+            top: 7px;
+            right: 7px;
             z-index: 6;
-            width: 28px;
-            height: 28px;
+            width: 26px;
+            height: 26px;
             border-radius: 50%;
             border: none;
             background: rgba(220, 38, 38, 0.9);
             color: #ffffff;
-            font-size: 0.75rem;
+            font-size: 0.7rem;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
@@ -1036,52 +1043,52 @@
 
         .sp-item-img {
             width: 100%;
-            height: 135px;
+            height: 118px;
             object-fit: cover;
             background: #f1f5f9;
             display: block;
         }
 
         .sp-item-body {
-            padding: 0.85rem;
+            padding: 0.72rem;
         }
 
         .sp-item-title {
-            font-size: 0.9rem;
+            font-size: 0.84rem;
             font-weight: 800;
-            margin-bottom: 0.2rem;
+            margin-bottom: 0.15rem;
             color: #0f172a;
         }
 
         .sp-item-price {
-            font-size: 0.78rem;
+            font-size: 0.74rem;
             font-weight: 700;
             color: var(--site-theme);
-            margin-bottom: 0.3rem;
+            margin-bottom: 0.25rem;
         }
 
         .sp-item-desc {
-            font-size: 0.78rem;
+            font-size: 0.74rem;
             color: #64748b;
-            line-height: 1.45;
+            line-height: 1.4;
         }
 
         .sp-add-item-inline {
-            margin-top: 0.9rem;
+            margin-top: 0.8rem;
             width: 100%;
-            padding: 0.65rem;
+            padding: 0.56rem;
             border: 1.5px dashed #cbd5e1;
-            border-radius: 10px;
+            border-radius: 9px;
             background: #f8fafc;
             color: var(--primary);
             font-family: inherit;
-            font-size: 0.8rem;
+            font-size: 0.76rem;
             font-weight: 700;
             cursor: pointer;
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            gap: 0.4rem;
+            gap: 0.35rem;
             transition: var(--transition);
         }
 
@@ -1091,9 +1098,9 @@
         }
 
         .sp-contact-strip {
-            margin: 0 1.15rem 1.25rem 1.15rem;
-            padding: 1rem;
-            border-radius: 12px;
+            margin: 0 0.95rem 1.05rem 0.95rem;
+            padding: 0.85rem;
+            border-radius: 11px;
             background: #f8fafc;
             border: 1px solid #e2e8f0;
             text-align: center;
@@ -1103,31 +1110,31 @@
             background: #0f172a;
             color: #94a3b8;
             text-align: center;
-            padding: 1.15rem;
-            font-size: 0.72rem;
+            padding: 1rem;
+            font-size: 0.68rem;
         }
 
         /* Form inside Domain/SEO sheet */
         .sheet-form-group {
             display: flex;
             flex-direction: column;
-            gap: 0.35rem;
-            margin-bottom: 0.75rem;
+            gap: 0.3rem;
+            margin-bottom: 0.7rem;
         }
 
         .sheet-label {
-            font-size: 0.74rem;
+            font-size: 0.72rem;
             font-weight: 700;
             color: #334155;
         }
 
         .sheet-input {
             width: 100%;
-            padding: 0.55rem 0.75rem;
+            padding: 0.5rem 0.7rem;
             border: 1.5px solid #e2e8f0;
-            border-radius: 9px;
+            border-radius: 8px;
             font-family: inherit;
-            font-size: 0.82rem;
+            font-size: 0.8rem;
         }
 
         /* Publish Success Modal */
@@ -1150,35 +1157,35 @@
         .modal-card {
             background: #ffffff;
             border-radius: 16px;
-            max-width: 440px;
+            max-width: 420px;
             width: 100%;
-            padding: 2rem 1.5rem;
+            padding: 1.75rem 1.35rem;
             text-align: center;
             box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
         }
 
         .modal-icon {
-            width: 60px;
-            height: 60px;
+            width: 54px;
+            height: 54px;
             border-radius: 50%;
             background: #d1fae5;
             color: #059669;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.65rem;
-            margin: 0 auto 1rem auto;
+            font-size: 1.5rem;
+            margin: 0 auto 0.85rem auto;
         }
 
         .published-link-box {
             background: #f8fafc;
             border: 1px solid var(--border-subtle);
             border-radius: 10px;
-            padding: 0.7rem 0.9rem;
+            padding: 0.65rem 0.85rem;
             font-weight: 800;
-            font-size: 0.9rem;
+            font-size: 0.86rem;
             color: var(--primary);
-            margin: 1rem 0;
+            margin: 0.9rem 0;
             word-break: break-all;
         }
 
@@ -1190,13 +1197,13 @@
 
         @media (max-width: 480px) {
             .domain-badge-header {
-                max-width: 145px;
-                font-size: 0.75rem;
-                padding: 0.35rem 0.5rem;
+                max-width: 132px;
+                font-size: 0.74rem;
+                padding: 0.32rem 0.48rem;
             }
             .btn {
-                padding: 0.5rem 0.8rem;
-                font-size: 0.78rem;
+                padding: 0.45rem 0.72rem;
+                font-size: 0.75rem;
             }
         }
     </style>
@@ -1241,10 +1248,10 @@
     <!-- Center Preview Stage -->
     <main class="preview-stage">
         <div class="tap-tip-banner">
-            <i class="fas fa-hand-pointer"></i> Ketuk teks/gambar untuk edit, atau pilih desain & warna di panel bawah
+            <i class="fas fa-hand-pointer"></i> Ketuk teks/foto untuk edit • Geser layar HP untuk scroll isi
         </div>
 
-        <!-- Wrapper Skala agar Mockup HP Asli (375x780) Tetap Proporsional -->
+        <!-- Bingkai HP Ukuran Proporsional (336x610px) -->
         <div class="phone-stage-scaler" id="phoneStageScaler">
             <div class="phone-mockup" id="phoneMockup">
                 <div class="phone-screen">
@@ -1262,7 +1269,7 @@
                     <!-- Phone Browser Bar -->
                     <div class="phone-browser-bar">
                         <div class="phone-url-pill" onclick="openSheet('sheetDomain')">
-                            <i class="fas fa-lock" style="color: #10b981; font-size: 0.65rem; flex-shrink: 0;"></i>
+                            <i class="fas fa-lock" style="color: #10b981; font-size: 0.62rem; flex-shrink: 0;"></i>
                             <span id="previewUrlBar">tokokopi.sitenexs.site</span>
                         </div>
                     </div>
@@ -1306,9 +1313,9 @@
                             </div>
 
                             <div class="sp-contact-strip" id="kontak-preview">
-                                <div class="editable-text" contenteditable="true" spellcheck="false" style="font-size: 0.85rem; font-weight: 800; margin-bottom: 0.25rem;">Tertarik & Ingin Bertanya?</div>
-                                <div class="editable-text" contenteditable="true" spellcheck="false" style="font-size: 0.76rem; color: #64748b; margin-bottom: 0.65rem;">Klik tombol di bawah untuk terhubung langsung via WhatsApp.</div>
-                                <span class="sp-cta-small editable-text" contenteditable="true" spellcheck="false" style="display: inline-flex; align-items: center; gap: 0.35rem;">
+                                <div class="editable-text" contenteditable="true" spellcheck="false" style="font-size: 0.82rem; font-weight: 800; margin-bottom: 0.2rem;">Tertarik & Ingin Bertanya?</div>
+                                <div class="editable-text" contenteditable="true" spellcheck="false" style="font-size: 0.72rem; color: #64748b; margin-bottom: 0.55rem;">Klik tombol di bawah untuk terhubung langsung via WhatsApp.</div>
+                                <span class="sp-cta-small editable-text" contenteditable="true" spellcheck="false" style="display: inline-flex; align-items: center; gap: 0.3rem;">
                                     <i class="fab fa-whatsapp"></i> Chat Sekarang
                                 </span>
                             </div>
@@ -1452,10 +1459,10 @@
             <div class="modal-icon">
                 <i class="fas fa-check"></i>
             </div>
-            <h3 style="font-size: 1.3rem; font-weight: 800; margin-bottom: 0.4rem;">Website Berhasil Dipublikasikan!</h3>
-            <p style="font-size: 0.86rem; color: var(--text-muted);">Website Anda sudah aktif dan siap dibagikan serta terindeks oleh Google:</p>
+            <h3 style="font-size: 1.25rem; font-weight: 800; margin-bottom: 0.4rem;">Website Berhasil Dipublikasikan!</h3>
+            <p style="font-size: 0.84rem; color: var(--text-muted);">Website Anda sudah aktif dan siap dibagikan serta terindeks oleh Google:</p>
             <div class="published-link-box" id="finalPublishedUrl">https://tokokopi.sitenexs.site</div>
-            <div style="display: flex; gap: 0.65rem; justify-content: center; flex-wrap: wrap;">
+            <div style="display: flex; gap: 0.6rem; justify-content: center; flex-wrap: wrap;">
                 <button type="button" class="btn btn-outline" id="copyUrlBtn">
                     <i class="fas fa-copy"></i> Salin Link
                 </button>
@@ -1610,7 +1617,6 @@
         const siteCanvas = document.getElementById('siteCanvas');
         const pvHeroSection = document.getElementById('pvHeroSection');
 
-        // Format nama domain dari URL menjadi nama brand/toko yang rapi (contoh: "toko-kopi" -> "Toko Kopi")
         function formatDomainToBrand(domainSlug) {
             if (!domainSlug) return '';
             return domainSlug
@@ -1651,7 +1657,7 @@
         editDomainExt.addEventListener('change', () => syncDomainUI(false));
         syncDomainUI(false);
 
-        // Skala Otomatis jika layar user < 405px agar Mockup HP Asli (375x780) tetap utuh tanpa terpotong
+        // Skala Bingkai HP (336x610) agar pas di layar & tidak terlalu tinggi/panjang
         const phoneMockup = document.getElementById('phoneMockup');
         const phoneStageScaler = document.getElementById('phoneStageScaler');
 
@@ -1661,18 +1667,17 @@
                 phoneStageScaler.style.height = '';
                 return;
             }
-            const availableWidth = window.innerWidth - 24;
-            const phoneWidth = 375;
-            const phoneHeight = 780;
-            if (availableWidth < phoneWidth) {
-                const scale = availableWidth / phoneWidth;
-                phoneMockup.style.transformOrigin = 'top center';
-                phoneMockup.style.transform = `scale(${scale})`;
-                phoneStageScaler.style.height = `${Math.ceil(phoneHeight * scale)}px`;
-            } else {
-                phoneMockup.style.transform = '';
-                phoneStageScaler.style.height = '';
-            }
+            const phoneWidth = 336;
+            const phoneHeight = 610;
+            const availableWidth = window.innerWidth - 52;
+            const availableHeight = window.innerHeight - 175;
+            const scaleW = availableWidth < phoneWidth ? availableWidth / phoneWidth : 1;
+            const scaleH = availableHeight < phoneHeight ? availableHeight / phoneHeight : 1;
+            const scale = Math.max(0.72, Math.min(scaleW, scaleH, 0.96));
+
+            phoneMockup.style.transformOrigin = 'top center';
+            phoneMockup.style.transform = `scale(${scale})`;
+            phoneStageScaler.style.height = `${Math.ceil(phoneHeight * scale)}px`;
         }
 
         window.addEventListener('resize', fitPhoneMockupToViewport);
@@ -1936,7 +1941,7 @@
             setTimeout(() => this.innerHTML = '<i class="fas fa-copy"></i> Salin Link', 1800);
         });
 
-        // Inisialisasi Awal: gunakan nama toko/brand dari parameter domain_name jika dikirim dari web.sitenexs.com
+        // Inisialisasi Awal
         selectDesignTemplate(paramTpl, Boolean(paramDomain));
     </script>
 </body>
