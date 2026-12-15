@@ -2199,7 +2199,7 @@
             renderPublishedSites();
         });
 
-        (async function fetchPublishedSitesFromCloudflare() {
+               (async function fetchPublishedSitesFromCloudflare() {
             try {
                 const response = await fetch(CLOUDFLARE_PUBLISHED_API, {
                     method: 'GET',
@@ -2207,11 +2207,18 @@
                     cache: 'no-store'
                 });
 
-                if (!response.ok) {
-                    throw new Error(`HTTP ${response.status}`);
+                const rawText = await response.text();
+                let payload = null;
+                try {
+                    payload = JSON.parse(rawText);
+                } catch (_) {
+                    throw new Error(`Respons bukan JSON (HTTP ${response.status})`);
                 }
 
-                const payload = await response.json();
+                if (!response.ok) {
+                    throw new Error(payload?.error || `HTTP ${response.status}`);
+                }
+
                 const rawList = Array.isArray(payload)
                     ? payload
                     : (Array.isArray(payload?.sites) ? payload.sites : []);
@@ -2226,10 +2233,11 @@
 
                 cloudflarePublishedSites = Array.from(uniqueByDomain.values());
                 renderPublishedSites();
-            } catch (_) {
-                renderPublishedSites('Gagal memuat daftar website ter-publish dari Cloudflare.');
+            } catch (err) {
+                renderPublishedSites(`Gagal memuat daftar website ter-publish dari Cloudflare (${err.message}).`);
             }
         })();
+
     </script>
 </body>
 </html>
