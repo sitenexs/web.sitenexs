@@ -860,7 +860,7 @@
             background: var(--bg-card);
             border: 1px solid var(--border-subtle);
             border-radius: var(--radius-lg);
-            padding: 1.35rem;
+            padding: 1.15rem;
             box-shadow: var(--shadow-card);
             display: flex;
             flex-direction: column;
@@ -873,6 +873,21 @@
             transform: translateY(-4px);
             border-color: rgba(37, 99, 235, 0.35);
             box-shadow: 0 18px 34px -10px rgba(37, 99, 235, 0.12);
+        }
+
+        .published-og-wrap {
+            width: 100%;
+            aspect-ratio: 1200 / 630;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            background: #f1f5f9;
+            border: 1px solid var(--border-subtle);
+        }
+
+        .published-og-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
         }
 
         .published-card-top {
@@ -2117,6 +2132,18 @@
                 .replace(/"/g, '&quot;');
         }
 
+        function sanitizeImageUrl(rawUrl, baseUrl = '') {
+            const trimmed = String(rawUrl || '').trim();
+            if (!trimmed) return '';
+            try {
+                const resolved = baseUrl ? new URL(trimmed, baseUrl) : new URL(trimmed);
+                if (resolved.protocol === 'https:' || resolved.protocol === 'http:') {
+                    return resolved.href;
+                }
+            } catch (_) {}
+            return '';
+        }
+
         function normalizeCloudflareSite(item) {
             if (!item || typeof item !== 'object') return null;
             const rawDomain = String(item.domain || item.hostname || item.slug || '').trim().toLowerCase();
@@ -2126,7 +2153,9 @@
             const goal = item.goal === 'portofolio' ? 'portofolio' : 'bisnis';
             const title = String(item.title || item.name || domain).trim();
             const desc = String(item.desc || item.description || '').trim();
-            return { title, domain, url, goal, desc };
+            const rawOg = item.ogImage || item.og_image || item.image || item.og || item.thumbnail || item.preview || '';
+            const ogImage = sanitizeImageUrl(rawOg, url);
+            return { title, domain, url, goal, desc, ogImage };
         }
 
         function renderPublishedSites(errorMessage = '') {
@@ -2156,13 +2185,17 @@
             }
 
             publishedSitesGrid.innerHTML = filtered.map(site => {
-                const parts = site.domain.split('.');
-                const domainName = parts.length > 1 ? parts[0] : site.domain;
-                const ext = parts.length > 1 ? '.' + parts.slice(1).join('.') : '.sitenexs.site';
-                const editHref = `/create?goal=${encodeURIComponent(site.goal)}&domain_name=${encodeURIComponent(domainName)}&ext=${encodeURIComponent(ext)}`;
+                const ogBlock = site.ogImage
+                    ? `
+                        <a href="${escapeText(site.url)}" target="_blank" rel="noopener noreferrer" class="published-og-wrap" aria-label="Gambar OG ${escapeText(site.title)}">
+                            <img src="${escapeText(site.ogImage)}" alt="OG ${escapeText(site.title)}" class="published-og-img" loading="lazy" onerror="this.closest('.published-og-wrap').style.display='none'">
+                        </a>
+                    `
+                    : '';
 
                 return `
                     <article class="published-card">
+                        ${ogBlock}
                         <div class="published-card-top">
                             <span class="published-goal-tag">${escapeText(site.goal)}</span>
                             <span class="published-live-badge"><i class="fas fa-circle" style="font-size:0.45rem;"></i> Live</span>
@@ -2175,9 +2208,6 @@
                         <div class="published-card-actions">
                             <a href="${escapeText(site.url)}" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm" style="flex:1;">
                                 <i class="fas fa-external-link-alt"></i> Buka Web
-                            </a>
-                            <a href="${escapeText(editHref)}" class="btn btn-outline btn-sm">
-                                <i class="fas fa-edit"></i> Edit
                             </a>
                         </div>
                     </article>
@@ -2199,7 +2229,7 @@
             renderPublishedSites();
         });
 
-               (async function fetchPublishedSitesFromCloudflare() {
+        (async function fetchPublishedSitesFromCloudflare() {
             try {
                 const response = await fetch(CLOUDFLARE_PUBLISHED_API, {
                     method: 'GET',
@@ -2237,7 +2267,6 @@
                 renderPublishedSites(`Gagal memuat daftar website ter-publish dari Cloudflare (${err.message}).`);
             }
         })();
-
     </script>
 </body>
 </html>
