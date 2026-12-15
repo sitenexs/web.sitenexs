@@ -201,7 +201,7 @@
         /* Center Workspace Stage */
         .preview-stage {
             flex: 1;
-            padding: clamp(0.85rem, 2vw, 1.5rem) 0.75rem 2rem 0.75rem;
+            padding: clamp(0.85rem, 2vw, 1.5rem) 0.75rem 6.5rem 0.75rem;
             display: flex;
             flex-direction: column;
             align-items: center;
@@ -215,7 +215,7 @@
             font-weight: 600;
             padding: 0.4rem 0.9rem;
             border-radius: 50px;
-            margin-bottom: 0.9rem;
+            margin-bottom: 1.1rem;
             display: inline-flex;
             align-items: center;
             gap: 0.45rem;
@@ -224,97 +224,116 @@
         }
 
         /* =========================================================
-           BINGKAI HP INTERAKTIF
+           BINGKAI HP ASLI (FIXED SMARTPHONE CHASSIS 375x780px)
            ========================================================= */
-        .phone-mockup {
+        .phone-stage-scaler {
+            display: flex;
+            justify-content: center;
+            align-items: flex-start;
             width: 100%;
-            max-width: 412px;
-            background: #0f172a;
-            border-radius: 46px;
-            padding: 13px;
-            box-shadow: 0 30px 60px -12px rgba(15, 23, 42, 0.4),
-                        inset 0 0 0 2px #334155,
-                        inset 0 0 0 4px #1e293b;
-            position: relative;
-            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
+        .phone-mockup {
+            width: 375px;
+            height: 780px;
+            flex-shrink: 0;
+            background: linear-gradient(145deg, #1e293b 0%, #090d16 100%);
+            border-radius: 52px;
+            padding: 13px;
+            box-shadow:
+                0 35px 70px -15px rgba(15, 23, 42, 0.48),
+                0 0 0 1px #475569,
+                inset 0 0 0 2px #334155,
+                inset 0 0 0 5px #020617;
+            position: relative;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        /* Tombol Fisik Sisi Kiri (Mute Switch + Volume Up & Down) */
         .phone-mockup::before {
             content: '';
             position: absolute;
-            left: -3px;
-            top: 110px;
+            left: -4px;
+            top: 112px;
             width: 3px;
-            height: 36px;
-            background: #334155;
+            height: 26px;
+            background: #475569;
             border-radius: 3px 0 0 3px;
-            box-shadow: 0 48px 0 #334155;
+            box-shadow:
+                0 44px 0 #475569,
+                0 52px 0 #475569,
+                0 98px 0 #475569,
+                0 106px 0 #475569;
         }
 
+        /* Tombol Fisik Sisi Kanan (Side Power Button) */
         .phone-mockup::after {
             content: '';
             position: absolute;
-            right: -3px;
-            top: 130px;
+            right: -4px;
+            top: 165px;
             width: 3px;
-            height: 56px;
-            background: #334155;
+            height: 74px;
+            background: #475569;
             border-radius: 0 3px 3px 0;
         }
 
         .phone-screen {
+            width: 100%;
+            height: 100%;
             background: #ffffff;
-            border-radius: 34px;
+            border-radius: 40px;
             overflow: hidden;
             display: flex;
             flex-direction: column;
-            height: 750px;
-            max-height: calc(100dvh - 125px);
             position: relative;
+            box-shadow: inset 0 0 0 1px rgba(15, 23, 42, 0.08);
         }
 
         .phone-status-bar {
             background: #ffffff;
-            padding: 0.55rem 1.35rem 0.35rem 1.35rem;
+            padding: 0.65rem 1.45rem 0.4rem 1.45rem;
             display: flex;
             align-items: center;
             justify-content: space-between;
-            font-size: 0.72rem;
+            font-size: 0.74rem;
             font-weight: 800;
             color: #0f172a;
             position: relative;
             flex-shrink: 0;
+            user-select: none;
         }
 
         .dynamic-island {
-            width: 92px;
-            height: 22px;
-            background: #0f172a;
+            width: 102px;
+            height: 26px;
+            background: #020617;
             border-radius: 20px;
             position: absolute;
             left: 50%;
             transform: translateX(-50%);
-            top: 7px;
+            top: 8px;
             display: flex;
             align-items: center;
             justify-content: flex-end;
-            padding-right: 8px;
+            padding-right: 9px;
+            box-shadow: inset 0 0 2px rgba(255, 255, 255, 0.12);
         }
 
         .dynamic-island::after {
             content: '';
-            width: 8px;
-            height: 8px;
+            width: 10px;
+            height: 10px;
             border-radius: 50%;
-            background: #1e293b;
-            border: 1px solid #334155;
+            background: radial-gradient(circle at 35% 35%, #3b82f6 0%, #1e1b4b 55%, #020617 100%);
+            border: 1px solid #1e293b;
         }
 
         .phone-status-icons {
             display: flex;
             align-items: center;
             gap: 0.35rem;
-            font-size: 0.68rem;
+            font-size: 0.7rem;
         }
 
         .phone-browser-bar {
@@ -330,8 +349,8 @@
         .phone-url-pill {
             background: #ffffff;
             border: 1px solid #e2e8f0;
-            border-radius: 8px;
-            padding: 0.25rem 0.65rem;
+            border-radius: 9px;
+            padding: 0.28rem 0.65rem;
             font-size: 0.72rem;
             font-weight: 700;
             color: #334155;
@@ -355,42 +374,78 @@
             overflow-y: auto;
             overflow-x: hidden;
             scroll-behavior: smooth;
-            padding-bottom: 1.25rem;
+        }
+
+        /* Custom Scrollbar Halus di Dalam Layar HP */
+        .phone-viewport::-webkit-scrollbar {
+            width: 4px;
+        }
+        .phone-viewport::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, 0.5);
+            border-radius: 4px;
+        }
+
+        .phone-home-indicator {
+            background: #ffffff;
+            padding: 0.45rem 0 0.55rem 0;
+            display: flex;
+            justify-content: center;
+            flex-shrink: 0;
+            border-top: 1px solid #f1f5f9;
+        }
+
+        .phone-home-indicator span {
+            width: 124px;
+            height: 4.5px;
+            background: #0f172a;
+            border-radius: 4px;
+            opacity: 0.85;
         }
 
         /* =========================================================
-           IN-PREVIEW VISUAL DOCK (PILIH DESIGN, PROFIL, WARNA, DLL)
+           FLOATING DESIGN DOCK & DRAWER DI LUAR MOCKUP HP
            ========================================================= */
-        .preview-dock {
-            background: #ffffff;
-            border-top: 1px solid #e2e8f0;
-            padding: 0.45rem 0.5rem;
+        .external-dock-wrapper {
+            position: fixed;
+            bottom: 14px;
+            left: 50%;
+            transform: translateX(-50%);
+            width: calc(100% - 24px);
+            max-width: 480px;
+            z-index: 120;
+        }
+
+        .external-dock {
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(14px);
+            border: 1px solid #cbd5e1;
+            border-radius: 18px;
+            padding: 0.45rem;
             display: grid;
             grid-template-columns: repeat(4, 1fr);
-            gap: 0.35rem;
-            flex-shrink: 0;
-            z-index: 20;
+            gap: 0.4rem;
+            box-shadow: 0 15px 35px rgba(15, 23, 42, 0.22);
         }
 
         .dock-btn {
             border: 1px solid transparent;
             background: #f8fafc;
-            border-radius: 10px;
-            padding: 0.45rem 0.25rem;
+            border-radius: 12px;
+            padding: 0.5rem 0.25rem;
             font-family: inherit;
-            font-size: 0.69rem;
+            font-size: 0.72rem;
             font-weight: 700;
             color: #334155;
             cursor: pointer;
             display: flex;
             flex-direction: column;
             align-items: center;
-            gap: 0.2rem;
+            gap: 0.22rem;
             transition: var(--transition);
         }
 
         .dock-btn i {
-            font-size: 0.9rem;
+            font-size: 0.95rem;
             color: var(--primary);
         }
 
@@ -400,41 +455,47 @@
             color: var(--primary);
         }
 
-        /* Bottom Sheet Drawer di Dalam Preview */
-        .preview-sheet-backdrop {
-            position: absolute;
+        /* Backdrop & Bottom Sheet di Luar Mockup HP */
+        .external-sheet-backdrop {
+            position: fixed;
             inset: 0;
             background: rgba(15, 23, 42, 0.45);
             backdrop-filter: blur(2px);
             opacity: 0;
             visibility: hidden;
             transition: var(--transition);
-            z-index: 25;
+            z-index: 110;
         }
 
-        .preview-sheet-backdrop.active {
+        .external-sheet-backdrop.active {
             opacity: 1;
             visibility: visible;
         }
 
-        .preview-bottom-sheet {
-            position: absolute;
-            left: 0;
-            right: 0;
-            bottom: 0;
+        .external-bottom-sheet {
+            position: fixed;
+            left: 50%;
+            bottom: 86px;
+            width: calc(100% - 24px);
+            max-width: 480px;
             background: #ffffff;
-            border-radius: 22px 22px 0 0;
-            box-shadow: 0 -12px 35px rgba(15, 23, 42, 0.22);
-            padding: 1rem 1rem 1.25rem 1rem;
-            transform: translateY(105%);
-            transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1);
-            z-index: 30;
-            max-height: 76%;
+            border: 1px solid #cbd5e1;
+            border-radius: 20px;
+            box-shadow: 0 20px 45px rgba(15, 23, 42, 0.28);
+            padding: 1.05rem 1.1rem 1.25rem 1.1rem;
+            transform: translate(-50%, 130%);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            z-index: 115;
+            max-height: 68dvh;
             overflow-y: auto;
         }
 
-        .preview-bottom-sheet.active {
-            transform: translateY(0);
+        .external-bottom-sheet.active {
+            transform: translate(-50%, 0);
+            opacity: 1;
+            visibility: visible;
         }
 
         .sheet-header {
@@ -447,15 +508,15 @@
         }
 
         .sheet-title {
-            font-size: 0.88rem;
+            font-size: 0.9rem;
             font-weight: 800;
             color: #0f172a;
         }
 
         .sheet-close {
-            width: 30px;
-            height: 30px;
-            border-radius: 8px;
+            width: 32px;
+            height: 32px;
+            border-radius: 9px;
             border: none;
             background: #f1f5f9;
             color: #475569;
@@ -479,10 +540,10 @@
         .sheet-goal-btn {
             border: none;
             background: transparent;
-            padding: 0.45rem;
+            padding: 0.48rem;
             border-radius: 8px;
             font-family: inherit;
-            font-size: 0.76rem;
+            font-size: 0.78rem;
             font-weight: 700;
             color: #64748b;
             cursor: pointer;
@@ -497,7 +558,7 @@
         .design-grid-options {
             display: grid;
             grid-template-columns: repeat(2, 1fr);
-            gap: 0.6rem;
+            gap: 0.65rem;
         }
 
         .design-choice-card {
@@ -517,24 +578,24 @@
 
         .design-choice-card img {
             width: 100%;
-            height: 68px;
+            height: 72px;
             object-fit: cover;
             display: block;
         }
 
         .design-choice-info {
-            padding: 0.5rem;
+            padding: 0.55rem;
         }
 
         .design-choice-tag {
-            font-size: 0.62rem;
+            font-size: 0.63rem;
             font-weight: 800;
             text-transform: uppercase;
             color: var(--primary);
         }
 
         .design-choice-name {
-            font-size: 0.76rem;
+            font-size: 0.78rem;
             font-weight: 800;
             color: #0f172a;
             line-height: 1.25;
@@ -544,20 +605,20 @@
         .profile-shape-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 0.55rem;
+            gap: 0.6rem;
         }
 
         .profile-shape-card {
             border: 2px solid #e2e8f0;
             border-radius: 12px;
-            padding: 0.75rem 0.45rem;
+            padding: 0.8rem 0.5rem;
             background: #ffffff;
             cursor: pointer;
             display: flex;
             flex-direction: column;
             align-items: center;
             text-align: center;
-            gap: 0.4rem;
+            gap: 0.45rem;
             transition: var(--transition);
         }
 
@@ -567,15 +628,15 @@
         }
 
         .shape-preview-icon {
-            width: 44px;
-            height: 36px;
-            border-radius: 8px;
+            width: 46px;
+            height: 38px;
+            border-radius: 9px;
             background: #e2e8f0;
             display: flex;
             align-items: center;
             justify-content: center;
             color: var(--primary);
-            font-size: 1rem;
+            font-size: 1.05rem;
         }
 
         .profile-shape-card.active .shape-preview-icon {
@@ -584,7 +645,7 @@
         }
 
         .shape-label {
-            font-size: 0.74rem;
+            font-size: 0.76rem;
             font-weight: 800;
             color: #0f172a;
         }
@@ -593,20 +654,20 @@
         .theme-color-grid {
             display: grid;
             grid-template-columns: repeat(3, 1fr);
-            gap: 0.55rem;
+            gap: 0.6rem;
         }
 
         .theme-color-card {
             border: 2px solid #e2e8f0;
             border-radius: 12px;
-            padding: 0.6rem 0.5rem;
+            padding: 0.65rem 0.55rem;
             background: #ffffff;
             cursor: pointer;
             display: flex;
             align-items: center;
             gap: 0.5rem;
             font-family: inherit;
-            font-size: 0.75rem;
+            font-size: 0.77rem;
             font-weight: 700;
             color: #0f172a;
             transition: var(--transition);
@@ -626,30 +687,18 @@
             box-shadow: 0 0 0 1px rgba(0,0,0,0.15);
         }
 
-        .phone-home-indicator {
-            background: #ffffff;
-            padding: 0.4rem 0 0.5rem 0;
-            display: flex;
-            justify-content: center;
-            flex-shrink: 0;
-        }
-
-        .phone-home-indicator span {
-            width: 115px;
-            height: 4px;
-            background: #0f172a;
-            border-radius: 4px;
-            opacity: 0.85;
-        }
-
         /* Mode Desktop Override */
         .phone-mockup.desktop-mode {
+            width: 100%;
             max-width: 960px;
+            height: auto;
+            min-height: 680px;
             background: #ffffff;
             border-radius: 16px;
             padding: 0;
             box-shadow: 0 20px 50px rgba(15, 23, 42, 0.15);
             border: 1px solid #cbd5e1;
+            transform: none !important;
         }
 
         .phone-mockup.desktop-mode::before,
@@ -662,18 +711,8 @@
         .phone-mockup.desktop-mode .phone-screen {
             border-radius: 15px;
             height: auto;
-            max-height: none;
             min-height: 680px;
-        }
-
-        .phone-mockup.desktop-mode .preview-bottom-sheet {
-            max-width: 520px;
-            left: 50%;
-            transform: translate(-50%, 105%);
-        }
-
-        .phone-mockup.desktop-mode .preview-bottom-sheet.active {
-            transform: translate(-50%, 0);
+            box-shadow: none;
         }
 
         /* =========================================================
@@ -889,7 +928,7 @@
         }
 
         .sp-title {
-            font-size: 1.4rem;
+            font-size: 1.35rem;
             font-weight: 800;
             line-height: 1.22;
             margin-bottom: 0.55rem;
@@ -901,7 +940,7 @@
         }
 
         .sp-desc {
-            font-size: 0.83rem;
+            font-size: 0.82rem;
             color: #475569;
             margin-bottom: 1rem;
             line-height: 1.55;
@@ -924,7 +963,7 @@
 
         .sp-hero-img {
             width: 100%;
-            height: 195px;
+            height: 190px;
             object-fit: cover;
             display: block;
         }
@@ -1159,14 +1198,6 @@
                 padding: 0.5rem 0.8rem;
                 font-size: 0.78rem;
             }
-            .phone-mockup {
-                border-radius: 36px;
-                padding: 10px;
-            }
-            .phone-screen {
-                border-radius: 26px;
-                height: 670px;
-            }
         }
     </style>
 </head>
@@ -1175,7 +1206,7 @@
     <!-- Top Builder Bar -->
     <header class="builder-header">
         <div class="header-left">
-            <a href="index.html" class="back-btn" title="Kembali ke Beranda" aria-label="Kembali ke Beranda">
+            <a href="https://web.sitenexs.com" class="back-btn" title="Kembali ke Beranda" aria-label="Kembali ke Beranda">
                 <i class="fas fa-arrow-left"></i>
             </a>
             <div class="domain-badge-header" onclick="openSheet('sheetDomain')" title="Ketuk untuk ubah domain">
@@ -1210,203 +1241,210 @@
     <!-- Center Preview Stage -->
     <main class="preview-stage">
         <div class="tap-tip-banner">
-            <i class="fas fa-hand-pointer"></i> Ketuk teks/gambar untuk edit, atau pilih desain & warna di menu bawah HP
+            <i class="fas fa-hand-pointer"></i> Ketuk teks/gambar untuk edit, atau pilih desain & warna di panel bawah
         </div>
 
-        <div class="phone-mockup" id="phoneMockup">
-            <div class="phone-screen">
-                <!-- Phone Top Status Bar -->
-                <div class="phone-status-bar">
-                    <span>19:45</span>
-                    <div class="dynamic-island"></div>
-                    <div class="phone-status-icons">
-                        <i class="fas fa-signal"></i>
-                        <i class="fas fa-wifi"></i>
-                        <i class="fas fa-battery-full"></i>
+        <!-- Wrapper Skala agar Mockup HP Asli (375x780) Tetap Proporsional -->
+        <div class="phone-stage-scaler" id="phoneStageScaler">
+            <div class="phone-mockup" id="phoneMockup">
+                <div class="phone-screen">
+                    <!-- Phone Top Status Bar -->
+                    <div class="phone-status-bar">
+                        <span>19:45</span>
+                        <div class="dynamic-island"></div>
+                        <div class="phone-status-icons">
+                            <i class="fas fa-signal"></i>
+                            <i class="fas fa-wifi"></i>
+                            <i class="fas fa-battery-full"></i>
+                        </div>
                     </div>
-                </div>
 
-                <!-- Phone Browser Bar -->
-                <div class="phone-browser-bar">
-                    <div class="phone-url-pill" onclick="openSheet('sheetDomain')">
-                        <i class="fas fa-lock" style="color: #10b981; font-size: 0.65rem; flex-shrink: 0;"></i>
-                        <span id="previewUrlBar">tokokopi.sitenexs.site</span>
+                    <!-- Phone Browser Bar -->
+                    <div class="phone-browser-bar">
+                        <div class="phone-url-pill" onclick="openSheet('sheetDomain')">
+                            <i class="fas fa-lock" style="color: #10b981; font-size: 0.65rem; flex-shrink: 0;"></i>
+                            <span id="previewUrlBar">tokokopi.sitenexs.site</span>
+                        </div>
                     </div>
-                </div>
 
-                <!-- Scrollable Website Content -->
-                <div class="phone-viewport">
-                    <div class="site-preview-canvas" id="siteCanvas">
-                        <nav class="sp-nav">
-                            <div class="sp-brand-wrap">
-                                <div class="sp-logo-dot" id="pvLogoInitial">K</div>
-                                <div class="sp-brand editable-text" id="pvBrand" contenteditable="true" spellcheck="false">Kopi Nusantara</div>
-                            </div>
-                            <a href="#kontak-preview" class="sp-cta-small editable-text" id="pvNavCta" contenteditable="true" spellcheck="false">Hubungi</a>
-                        </nav>
+                    <!-- Scrollable Website Content -->
+                    <div class="phone-viewport">
+                        <div class="site-preview-canvas" id="siteCanvas">
+                            <nav class="sp-nav">
+                                <div class="sp-brand-wrap">
+                                    <div class="sp-logo-dot" id="pvLogoInitial">K</div>
+                                    <div class="sp-brand editable-text" id="pvBrand" contenteditable="true" spellcheck="false">Kopi Nusantara</div>
+                                </div>
+                                <a href="#kontak-preview" class="sp-cta-small editable-text" id="pvNavCta" contenteditable="true" spellcheck="false">Hubungi</a>
+                            </nav>
 
-                        <div class="sp-hero layout-split" id="pvHeroSection">
-                            <div class="sp-hero-text-box">
-                                <span class="sp-tag editable-text" id="pvTag" contenteditable="true" spellcheck="false">Kedai Kopi & Roastery</span>
-                                <h1 class="sp-title editable-text" id="pvTitle" contenteditable="true" spellcheck="false">Nikmati Seduhan Kopi Terbaik Setiap Hari</h1>
-                                <p class="sp-desc editable-text" id="pvDesc" contenteditable="true" spellcheck="false">Biji kopi pilihan langsung dari petani lokal, disangrai segar dan disajikan hangat untuk menemani aktivitas Anda.</p>
-                                <a href="#aksi-preview" class="sp-hero-btn" id="pvHeroActionBtn">
-                                    <i class="fab fa-whatsapp"></i>
-                                    <span class="editable-text" id="pvCtaText" contenteditable="true" spellcheck="false">Pesan via WhatsApp</span>
-                                </a>
-                            </div>
+                            <div class="sp-hero layout-split" id="pvHeroSection">
+                                <div class="sp-hero-text-box">
+                                    <span class="sp-tag editable-text" id="pvTag" contenteditable="true" spellcheck="false">Kedai Kopi & Roastery</span>
+                                    <h1 class="sp-title editable-text" id="pvTitle" contenteditable="true" spellcheck="false">Nikmati Seduhan Kopi Terbaik Setiap Hari</h1>
+                                    <p class="sp-desc editable-text" id="pvDesc" contenteditable="true" spellcheck="false">Biji kopi pilihan langsung dari petani lokal, disangrai segar dan disajikan hangat untuk menemani aktivitas Anda.</p>
+                                    <a href="#aksi-preview" class="sp-hero-btn" id="pvHeroActionBtn">
+                                        <i class="fab fa-whatsapp"></i>
+                                        <span class="editable-text" id="pvCtaText" contenteditable="true" spellcheck="false">Pesan via WhatsApp</span>
+                                    </a>
+                                </div>
 
-                            <div class="editable-img-wrap" id="pvHeroImgWrap" title="Ketuk untuk mengganti gambar">
-                                <img id="pvHeroImg" class="sp-hero-img" src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=80" alt="Preview Gambar Utama">
-                                <div class="img-tap-overlay">
-                                    <span class="img-tap-badge"><i class="fas fa-camera"></i> Ganti Foto</span>
+                                <div class="editable-img-wrap" id="pvHeroImgWrap" title="Ketuk untuk mengganti gambar">
+                                    <img id="pvHeroImg" class="sp-hero-img" src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=80" alt="Preview Gambar Utama">
+                                    <div class="img-tap-overlay">
+                                        <span class="img-tap-badge"><i class="fas fa-camera"></i> Ganti Foto</span>
+                                    </div>
                                 </div>
                             </div>
-                        </div>
 
-                        <div class="sp-section">
-                            <h2 class="sp-sec-heading editable-text" id="pvSecHeading" contenteditable="true" spellcheck="false">Menu Favorit Kami</h2>
-                            <div class="sp-cards" id="pvCardsContainer"></div>
-                            <button type="button" class="sp-add-item-inline" id="inlineAddItemBtn">
-                                <i class="fas fa-plus-circle"></i> Tambah Item & Gambar Baru
-                            </button>
-                        </div>
+                            <div class="sp-section">
+                                <h2 class="sp-sec-heading editable-text" id="pvSecHeading" contenteditable="true" spellcheck="false">Menu Favorit Kami</h2>
+                                <div class="sp-cards" id="pvCardsContainer"></div>
+                                <button type="button" class="sp-add-item-inline" id="inlineAddItemBtn">
+                                    <i class="fas fa-plus-circle"></i> Tambah Item & Gambar Baru
+                                </button>
+                            </div>
 
-                        <div class="sp-contact-strip" id="kontak-preview">
-                            <div class="editable-text" contenteditable="true" spellcheck="false" style="font-size: 0.85rem; font-weight: 800; margin-bottom: 0.25rem;">Tertarik & Ingin Bertanya?</div>
-                            <div class="editable-text" contenteditable="true" spellcheck="false" style="font-size: 0.76rem; color: #64748b; margin-bottom: 0.65rem;">Klik tombol di bawah untuk terhubung langsung via WhatsApp.</div>
-                            <span class="sp-cta-small editable-text" contenteditable="true" spellcheck="false" style="display: inline-flex; align-items: center; gap: 0.35rem;">
-                                <i class="fab fa-whatsapp"></i> Chat Sekarang
-                            </span>
-                        </div>
+                            <div class="sp-contact-strip" id="kontak-preview">
+                                <div class="editable-text" contenteditable="true" spellcheck="false" style="font-size: 0.85rem; font-weight: 800; margin-bottom: 0.25rem;">Tertarik & Ingin Bertanya?</div>
+                                <div class="editable-text" contenteditable="true" spellcheck="false" style="font-size: 0.76rem; color: #64748b; margin-bottom: 0.65rem;">Klik tombol di bawah untuk terhubung langsung via WhatsApp.</div>
+                                <span class="sp-cta-small editable-text" contenteditable="true" spellcheck="false" style="display: inline-flex; align-items: center; gap: 0.35rem;">
+                                    <i class="fab fa-whatsapp"></i> Chat Sekarang
+                                </span>
+                            </div>
 
-                        <div class="sp-footer">
-                            &copy; 2026 <span id="pvFooterBrand">Kopi Nusantara</span> • Sitenexs Web Builder
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Backdrop untuk Bottom Sheet di dalam Preview -->
-                <div class="preview-sheet-backdrop" id="sheetBackdrop" onclick="closeAllSheets()"></div>
-
-                <!-- SHEET 1: PILIH DESIGN WEBSITE -->
-                <div class="preview-bottom-sheet" id="sheetDesign">
-                    <div class="sheet-header">
-                        <span class="sheet-title"><i class="fas fa-palette" style="color: var(--primary);"></i> Pilih Desain Website</span>
-                        <button type="button" class="sheet-close" onclick="closeAllSheets()"><i class="fas fa-times"></i></button>
-                    </div>
-                    <div class="sheet-goal-tabs">
-                        <button type="button" class="sheet-goal-btn active" data-goal="bisnis">Web Bisnis</button>
-                        <button type="button" class="sheet-goal-btn" data-goal="portofolio">Web Portofolio</button>
-                    </div>
-                    <div class="design-grid-options" id="designGridOptions"></div>
-                </div>
-
-                <!-- SHEET 2: PILIH BENTUK PROFIL / HEADER -->
-                <div class="preview-bottom-sheet" id="sheetProfileShape">
-                    <div class="sheet-header">
-                        <span class="sheet-title"><i class="fas fa-user-circle" style="color: var(--primary);"></i> Pilih Bentuk Profil & Header</span>
-                        <button type="button" class="sheet-close" onclick="closeAllSheets()"><i class="fas fa-times"></i></button>
-                    </div>
-                    <div class="profile-shape-grid" id="profileShapeGrid">
-                        <button type="button" class="profile-shape-card active" data-layout="layout-split">
-                            <div class="shape-preview-icon"><i class="fas fa-columns"></i></div>
-                            <span class="shape-label">Kartu Klasik</span>
-                        </button>
-                        <button type="button" class="profile-shape-card" data-layout="layout-center">
-                            <div class="shape-preview-icon"><i class="fas fa-user-circle"></i></div>
-                            <span class="shape-label">Profil Bulat</span>
-                        </button>
-                        <button type="button" class="profile-shape-card" data-layout="layout-banner">
-                            <div class="shape-preview-icon"><i class="fas fa-image"></i></div>
-                            <span class="shape-label">Banner Full</span>
-                        </button>
-                    </div>
-                </div>
-
-                <!-- SHEET 3: PILIH WARNA TEMA -->
-                <div class="preview-bottom-sheet" id="sheetColor">
-                    <div class="sheet-header">
-                        <span class="sheet-title"><i class="fas fa-fill-drip" style="color: var(--primary);"></i> Pilih Warna Tema</span>
-                        <button type="button" class="sheet-close" onclick="closeAllSheets()"><i class="fas fa-times"></i></button>
-                    </div>
-                    <div class="theme-color-grid" id="themeColorGrid">
-                        <button type="button" class="theme-color-card" data-color="#2563eb">
-                            <span class="color-dot-swatch" style="background: #2563eb;"></span> Biru
-                        </button>
-                        <button type="button" class="theme-color-card active" data-color="#d97706">
-                            <span class="color-dot-swatch" style="background: #d97706;"></span> Kopi / Emas
-                        </button>
-                        <button type="button" class="theme-color-card" data-color="#059669">
-                            <span class="color-dot-swatch" style="background: #059669;"></span> Hijau
-                        </button>
-                        <button type="button" class="theme-color-card" data-color="#7c3aed">
-                            <span class="color-dot-swatch" style="background: #7c3aed;"></span> Ungu
-                        </button>
-                        <button type="button" class="theme-color-card" data-color="#e11d48">
-                            <span class="color-dot-swatch" style="background: #e11d48;"></span> Merah
-                        </button>
-                        <button type="button" class="theme-color-card" data-color="#0f172a">
-                            <span class="color-dot-swatch" style="background: #0f172a;"></span> Hitam Elegan
-                        </button>
-                    </div>
-                </div>
-
-                <!-- SHEET 4: ATUR DOMAIN & SEO -->
-                <div class="preview-bottom-sheet" id="sheetDomain">
-                    <div class="sheet-header">
-                        <span class="sheet-title"><i class="fas fa-globe" style="color: var(--primary);"></i> Alamat Domain & SEO</span>
-                        <button type="button" class="sheet-close" onclick="closeAllSheets()"><i class="fas fa-times"></i></button>
-                    </div>
-                    <div class="sheet-form-group">
-                        <label class="sheet-label">Nama Domain (Tanpa Spasi)</label>
-                        <div style="display: flex; gap: 0.4rem;">
-                            <input type="text" id="editDomainName" class="sheet-input" value="tokokopi" placeholder="namatanpaspasi">
-                            <select id="editDomainExt" class="sheet-input" style="width: auto; font-weight: 700; color: var(--primary);">
-                                <option value=".sitenexs.site">.sitenexs.site</option>
-                                <option value=".my.id">.my.id</option>
-                                <option value=".com">.com</option>
-                                <option value=".id">.id</option>
-                            </select>
+                            <div class="sp-footer">
+                                &copy; 2026 <span id="pvFooterBrand">Kopi Nusantara</span> • Sitenexs Web Builder
+                            </div>
                         </div>
                     </div>
-                    <div class="sheet-form-group">
-                        <label class="sheet-label">Nomor WhatsApp Tujuan</label>
-                        <input type="tel" id="inputWaNumber" class="sheet-input" value="6281234567890" placeholder="6281234567890">
-                    </div>
-                    <div class="sheet-form-group">
-                        <label class="sheet-label">Judul SEO Google</label>
-                        <input type="text" id="seoTitle" class="sheet-input" value="Kopi Nusantara - Kedai Kopi & Roastery Terbaik">
-                    </div>
-                </div>
 
-                <!-- Toolbar Pilihan Langsung di Bawah Preview HP -->
-                <div class="preview-dock">
-                    <button type="button" class="dock-btn" data-target="sheetDesign" onclick="openSheet('sheetDesign')">
-                        <i class="fas fa-palette"></i>
-                        <span>Desain</span>
-                    </button>
-                    <button type="button" class="dock-btn" data-target="sheetProfileShape" onclick="openSheet('sheetProfileShape')">
-                        <i class="fas fa-user-circle"></i>
-                        <span>Bentuk Profil</span>
-                    </button>
-                    <button type="button" class="dock-btn" data-target="sheetColor" onclick="openSheet('sheetColor')">
-                        <i class="fas fa-fill-drip"></i>
-                        <span>Warna</span>
-                    </button>
-                    <button type="button" class="dock-btn" data-target="sheetDomain" onclick="openSheet('sheetDomain')">
-                        <i class="fas fa-globe"></i>
-                        <span>Domain</span>
-                    </button>
-                </div>
-
-                <!-- Phone Bottom Home Indicator -->
-                <div class="phone-home-indicator">
-                    <span></span>
+                    <!-- Phone Bottom Home Indicator -->
+                    <div class="phone-home-indicator">
+                        <span></span>
+                    </div>
                 </div>
             </div>
         </div>
     </main>
+
+    <!-- =========================================================
+         PANEL & TOOLBAR EDIT DESAIN DI LUAR MOCKUP HP
+         ========================================================= -->
+    <div class="external-sheet-backdrop" id="sheetBackdrop" onclick="closeAllSheets()"></div>
+
+    <!-- SHEET 1: PILIH DESIGN WEBSITE -->
+    <div class="external-bottom-sheet" id="sheetDesign">
+        <div class="sheet-header">
+            <span class="sheet-title"><i class="fas fa-palette" style="color: var(--primary);"></i> Pilih Desain Website</span>
+            <button type="button" class="sheet-close" onclick="closeAllSheets()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="sheet-goal-tabs">
+            <button type="button" class="sheet-goal-btn active" data-goal="bisnis">Web Bisnis</button>
+            <button type="button" class="sheet-goal-btn" data-goal="portofolio">Web Portofolio</button>
+        </div>
+        <div class="design-grid-options" id="designGridOptions"></div>
+    </div>
+
+    <!-- SHEET 2: PILIH BENTUK PROFIL / HEADER -->
+    <div class="external-bottom-sheet" id="sheetProfileShape">
+        <div class="sheet-header">
+            <span class="sheet-title"><i class="fas fa-user-circle" style="color: var(--primary);"></i> Pilih Bentuk Profil & Header</span>
+            <button type="button" class="sheet-close" onclick="closeAllSheets()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="profile-shape-grid" id="profileShapeGrid">
+            <button type="button" class="profile-shape-card active" data-layout="layout-split">
+                <div class="shape-preview-icon"><i class="fas fa-columns"></i></div>
+                <span class="shape-label">Kartu Klasik</span>
+            </button>
+            <button type="button" class="profile-shape-card" data-layout="layout-center">
+                <div class="shape-preview-icon"><i class="fas fa-user-circle"></i></div>
+                <span class="shape-label">Profil Bulat</span>
+            </button>
+            <button type="button" class="profile-shape-card" data-layout="layout-banner">
+                <div class="shape-preview-icon"><i class="fas fa-image"></i></div>
+                <span class="shape-label">Banner Full</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- SHEET 3: PILIH WARNA TEMA -->
+    <div class="external-bottom-sheet" id="sheetColor">
+        <div class="sheet-header">
+            <span class="sheet-title"><i class="fas fa-fill-drip" style="color: var(--primary);"></i> Pilih Warna Tema</span>
+            <button type="button" class="sheet-close" onclick="closeAllSheets()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="theme-color-grid" id="themeColorGrid">
+            <button type="button" class="theme-color-card" data-color="#2563eb">
+                <span class="color-dot-swatch" style="background: #2563eb;"></span> Biru
+            </button>
+            <button type="button" class="theme-color-card active" data-color="#d97706">
+                <span class="color-dot-swatch" style="background: #d97706;"></span> Kopi / Emas
+            </button>
+            <button type="button" class="theme-color-card" data-color="#059669">
+                <span class="color-dot-swatch" style="background: #059669;"></span> Hijau
+            </button>
+            <button type="button" class="theme-color-card" data-color="#7c3aed">
+                <span class="color-dot-swatch" style="background: #7c3aed;"></span> Ungu
+            </button>
+            <button type="button" class="theme-color-card" data-color="#e11d48">
+                <span class="color-dot-swatch" style="background: #e11d48;"></span> Merah
+            </button>
+            <button type="button" class="theme-color-card" data-color="#0f172a">
+                <span class="color-dot-swatch" style="background: #0f172a;"></span> Hitam Elegan
+            </button>
+        </div>
+    </div>
+
+    <!-- SHEET 4: ATUR DOMAIN & SEO -->
+    <div class="external-bottom-sheet" id="sheetDomain">
+        <div class="sheet-header">
+            <span class="sheet-title"><i class="fas fa-globe" style="color: var(--primary);"></i> Alamat Domain & SEO</span>
+            <button type="button" class="sheet-close" onclick="closeAllSheets()"><i class="fas fa-times"></i></button>
+        </div>
+        <div class="sheet-form-group">
+            <label class="sheet-label">Nama Domain (Tanpa Spasi)</label>
+            <div style="display: flex; gap: 0.4rem;">
+                <input type="text" id="editDomainName" class="sheet-input" value="tokokopi" placeholder="namatanpaspasi">
+                <select id="editDomainExt" class="sheet-input" style="width: auto; font-weight: 700; color: var(--primary);">
+                    <option value=".sitenexs.site">.sitenexs.site</option>
+                    <option value=".my.id">.my.id</option>
+                    <option value=".com">.com</option>
+                    <option value=".id">.id</option>
+                </select>
+            </div>
+        </div>
+        <div class="sheet-form-group">
+            <label class="sheet-label">Nomor WhatsApp Tujuan</label>
+            <input type="tel" id="inputWaNumber" class="sheet-input" value="6281234567890" placeholder="6281234567890">
+        </div>
+        <div class="sheet-form-group">
+            <label class="sheet-label">Judul SEO Google</label>
+            <input type="text" id="seoTitle" class="sheet-input" value="Kopi Nusantara - Kedai Kopi & Roastery Terbaik">
+        </div>
+    </div>
+
+    <!-- Floating Toolbar di Luar Mockup HP -->
+    <div class="external-dock-wrapper">
+        <div class="external-dock">
+            <button type="button" class="dock-btn" data-target="sheetDesign" onclick="toggleSheet('sheetDesign')">
+                <i class="fas fa-palette"></i>
+                <span>Desain</span>
+            </button>
+            <button type="button" class="dock-btn" data-target="sheetProfileShape" onclick="toggleSheet('sheetProfileShape')">
+                <i class="fas fa-user-circle"></i>
+                <span>Bentuk Profil</span>
+            </button>
+            <button type="button" class="dock-btn" data-target="sheetColor" onclick="toggleSheet('sheetColor')">
+                <i class="fas fa-fill-drip"></i>
+                <span>Warna</span>
+            </button>
+            <button type="button" class="dock-btn" data-target="sheetDomain" onclick="toggleSheet('sheetDomain')">
+                <i class="fas fa-globe"></i>
+                <span>Domain</span>
+            </button>
+        </div>
+    </div>
 
     <!-- Publish Success Modal -->
     <div class="modal-backdrop" id="publishModal">
@@ -1547,17 +1585,23 @@
             }
         ];
 
-        // Ambil parameter URL
+        // Ambil parameter URL dari web.sitenexs.com
         const params = new URLSearchParams(window.location.search);
-        const paramGoal = params.get('goal') || 'bisnis';
-        const paramDomain = (params.get('domain_name') || '').toLowerCase().replace(/[^a-z0-9-]/g, '');
+        const paramGoal = params.get('goal') === 'portofolio' ? 'portofolio' : 'bisnis';
+        const paramDomain = (params.get('domain_name') || '')
+            .toLowerCase()
+            .replace(/\s+/g, '')
+            .replace(/[^a-z0-9-]/g, '')
+            .replace(/^-+|-+$/g, '');
         const paramExt = params.get('ext') || '.sitenexs.site';
-        const paramTpl = params.get('template') || (paramGoal === 'portofolio' ? 'kreator' : 'kafe');
+        const rawParamTpl = params.get('template');
+        const paramTpl = rawParamTpl || (paramGoal === 'portofolio' ? 'kreator' : 'kafe');
 
         let activeTemplateId = paramTpl;
         let activeDesignGoalFilter = paramGoal;
         let siteItems = [];
         let activeItemImageIndex = null;
+        let hasUserEditedBrand = false;
 
         const editDomainName = document.getElementById('editDomainName');
         const editDomainExt = document.getElementById('editDomainExt');
@@ -1566,36 +1610,92 @@
         const siteCanvas = document.getElementById('siteCanvas');
         const pvHeroSection = document.getElementById('pvHeroSection');
 
-        // Sinkronisasi Domain
-        editDomainName.value = paramDomain || (paramGoal === 'portofolio' ? 'rahmaportofolio' : 'tokokopi');
+        // Format nama domain dari URL menjadi nama brand/toko yang rapi (contoh: "toko-kopi" -> "Toko Kopi")
+        function formatDomainToBrand(domainSlug) {
+            if (!domainSlug) return '';
+            return domainSlug
+                .split('-')
+                .filter(Boolean)
+                .map(word => word.charAt(0).toUpperCase() + word.slice(1))
+                .join(' ');
+        }
+
+        // Sinkronisasi Domain dari web.sitenexs.com
+        const initialDomain = paramDomain || (paramGoal === 'portofolio' ? 'rahmaportofolio' : 'tokokopi');
+        editDomainName.value = initialDomain;
         if ([...editDomainExt.options].some(opt => opt.value === paramExt)) {
             editDomainExt.value = paramExt;
         }
 
-        function syncDomainUI() {
+        function syncDomainUI(alsoUpdateBrandIfDefault = false) {
             const clean = editDomainName.value.toLowerCase().replace(/\s+/g, '').replace(/[^a-z0-9-]/g, '');
             if (editDomainName.value !== clean) editDomainName.value = clean;
-            const fullDomain = (clean || 'websiteanda') + editDomainExt.value;
+            const activeSlug = clean.replace(/^-+|-+$/g, '') || 'websiteanda';
+            const fullDomain = activeSlug + editDomainExt.value;
             headerDomainText.textContent = fullDomain;
             previewUrlBar.textContent = fullDomain;
+
+            if (alsoUpdateBrandIfDefault && !hasUserEditedBrand && clean) {
+                const derivedBrand = formatDomainToBrand(activeSlug);
+                document.getElementById('pvBrand').textContent = derivedBrand;
+                updateBrandInitial(derivedBrand);
+                const activeTpl = TEMPLATES.find(t => t.id === activeTemplateId) || TEMPLATES[0];
+                document.getElementById('seoTitle').value = `${derivedBrand} - ${activeTpl.tag}`;
+            }
         }
 
         editDomainName.addEventListener('keydown', e => {
             if (e.key === ' ' || e.code === 'Space') e.preventDefault();
         });
-        editDomainName.addEventListener('input', syncDomainUI);
-        editDomainExt.addEventListener('change', syncDomainUI);
-        syncDomainUI();
+        editDomainName.addEventListener('input', () => syncDomainUI(true));
+        editDomainExt.addEventListener('change', () => syncDomainUI(false));
+        syncDomainUI(false);
 
-        // Bottom Sheet Controls di Dalam Preview
+        // Skala Otomatis jika layar user < 405px agar Mockup HP Asli (375x780) tetap utuh tanpa terpotong
+        const phoneMockup = document.getElementById('phoneMockup');
+        const phoneStageScaler = document.getElementById('phoneStageScaler');
+
+        function fitPhoneMockupToViewport() {
+            if (phoneMockup.classList.contains('desktop-mode')) {
+                phoneMockup.style.transform = '';
+                phoneStageScaler.style.height = '';
+                return;
+            }
+            const availableWidth = window.innerWidth - 24;
+            const phoneWidth = 375;
+            const phoneHeight = 780;
+            if (availableWidth < phoneWidth) {
+                const scale = availableWidth / phoneWidth;
+                phoneMockup.style.transformOrigin = 'top center';
+                phoneMockup.style.transform = `scale(${scale})`;
+                phoneStageScaler.style.height = `${Math.ceil(phoneHeight * scale)}px`;
+            } else {
+                phoneMockup.style.transform = '';
+                phoneStageScaler.style.height = '';
+            }
+        }
+
+        window.addEventListener('resize', fitPhoneMockupToViewport);
+        fitPhoneMockupToViewport();
+
+        // Bottom Sheet Controls di Luar Mockup HP
         const sheetBackdrop = document.getElementById('sheetBackdrop');
-        const allSheets = document.querySelectorAll('.preview-bottom-sheet');
+        const allSheets = document.querySelectorAll('.external-bottom-sheet');
         const allDockBtns = document.querySelectorAll('.dock-btn');
 
         window.openSheet = function (sheetId) {
             allSheets.forEach(s => s.classList.toggle('active', s.id === sheetId));
             allDockBtns.forEach(b => b.classList.toggle('active', b.dataset.target === sheetId));
             sheetBackdrop.classList.add('active');
+        };
+
+        window.toggleSheet = function (sheetId) {
+            const target = document.getElementById(sheetId);
+            if (target && target.classList.contains('active')) {
+                closeAllSheets();
+            } else {
+                openSheet(sheetId);
+            }
         };
 
         window.closeAllSheets = function () {
@@ -1629,21 +1729,24 @@
             });
         });
 
-        window.selectDesignTemplate = function (tplId) {
+        window.selectDesignTemplate = function (tplId, useCustomDomainBrand = false) {
             const tpl = TEMPLATES.find(t => t.id === tplId) || TEMPLATES[0];
             activeTemplateId = tpl.id;
             activeDesignGoalFilter = tpl.goal;
 
-            document.getElementById('pvBrand').textContent = tpl.brand;
+            const customBrand = useCustomDomainBrand && paramDomain ? formatDomainToBrand(paramDomain) : '';
+            const finalBrand = customBrand || tpl.brand;
+
+            document.getElementById('pvBrand').textContent = finalBrand;
             document.getElementById('pvTag').textContent = tpl.tag;
             document.getElementById('pvTitle').textContent = tpl.title;
             document.getElementById('pvDesc').textContent = tpl.desc;
             document.getElementById('pvCtaText').textContent = tpl.cta;
             document.getElementById('pvSecHeading').textContent = tpl.sec;
             document.getElementById('pvHeroImg').src = tpl.img;
-            document.getElementById('seoTitle').value = `${tpl.brand} - ${tpl.tag}`;
+            document.getElementById('seoTitle').value = `${finalBrand} - ${tpl.tag}`;
 
-            updateBrandInitial(tpl.brand);
+            updateBrandInitial(finalBrand);
             setHeroLayout(tpl.layout);
             setThemeColor(tpl.color);
 
@@ -1686,6 +1789,7 @@
 
         const pvBrandEl = document.getElementById('pvBrand');
         pvBrandEl.addEventListener('input', () => {
+            hasUserEditedBrand = true;
             updateBrandInitial(pvBrandEl.textContent);
         });
 
@@ -1786,7 +1890,6 @@
         });
 
         // Toggle Preview HP vs Desktop
-        const phoneMockup = document.getElementById('phoneMockup');
         const desktopViewBtn = document.getElementById('desktopViewBtn');
         const mobileViewBtn = document.getElementById('mobileViewBtn');
 
@@ -1794,12 +1897,14 @@
             phoneMockup.classList.remove('desktop-mode');
             mobileViewBtn.classList.add('active');
             desktopViewBtn.classList.remove('active');
+            fitPhoneMockupToViewport();
         });
 
         desktopViewBtn.addEventListener('click', () => {
             phoneMockup.classList.add('desktop-mode');
             desktopViewBtn.classList.add('active');
             mobileViewBtn.classList.remove('active');
+            fitPhoneMockupToViewport();
         });
 
         // Simpan & Publish
@@ -1831,8 +1936,8 @@
             setTimeout(() => this.innerHTML = '<i class="fas fa-copy"></i> Salin Link', 1800);
         });
 
-        // Inisialisasi Awal
-        selectDesignTemplate(paramTpl);
+        // Inisialisasi Awal: gunakan nama toko/brand dari parameter domain_name jika dikirim dari web.sitenexs.com
+        selectDesignTemplate(paramTpl, Boolean(paramDomain));
     </script>
 </body>
 </html>
