@@ -1,0 +1,1883 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sitenexs Web Builder | Buat Website Gratis, Pilih Desain & Langsung Online</title>
+    <meta name="description" content="Buat website gratis dalam hitungan menit di web.sitenexs.com. Pilih web bisnis atau portofolio, pilih desain template, ganti teks & gambar, lalu langsung publish ke domain .sitenexs.site gratis atau domain kustom.">
+    <meta name="keywords" content="buat website gratis, website builder gratis, web bisnis gratis, web portofolio gratis, domain my.id murah, domain com murah, Sitenexs">
+    <meta name="author" content="Sitenexs">
+    <meta name="language" content="id-ID">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#2563eb">
+
+    <!-- Open Graph / Social Media -->
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="id_ID">
+    <meta property="og:title" content="Sitenexs | Buat Website Bisnis atau Portofolio Gratis">
+    <meta property="og:description" content="Pilih tujuan website bisnis atau portofolio, atur desain & konten, lalu publish langsung online dengan dukungan SEO Google.">
+    <meta property="og:url" content="https://web.sitenexs.com">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="https://sitenexs.com/assets/favicon/favicon.png">
+
+    <!-- Google Fonts: Plus Jakarta Sans -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-light: #eff6ff;
+            --primary-glow: rgba(37, 99, 235, 0.15);
+            --accent: #10b981;
+
+            --bg-body: #f8fafc;
+            --bg-card: #ffffff;
+
+            --text-main: #0f172a;
+            --text-muted: #64748b;
+
+            --border-subtle: #e2e8f0;
+            --shadow-card: 0 10px 30px -5px rgba(15, 23, 42, 0.05), 0 4px 6px -4px rgba(15, 23, 42, 0.03);
+            --shadow-btn: 0 4px 14px rgba(37, 99, 235, 0.3);
+
+            --radius-md: 0.75rem;
+            --radius-lg: 1.25rem;
+
+            --transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-padding-top: 84px;
+            -webkit-text-size-adjust: 100%;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            background-color: var(--bg-body);
+            color: var(--text-main);
+            line-height: 1.6;
+            overflow-x: clip;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+            transition: var(--transition);
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        img {
+            max-width: 100%;
+            display: block;
+        }
+
+        .container {
+            width: 100%;
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 clamp(1rem, 4vw, 1.5rem);
+        }
+
+        /* Navbar */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            background: rgba(255, 255, 255, 0.88);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.85);
+            z-index: 1000;
+            transition: var(--transition);
+        }
+
+        .nav-container {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            min-height: 72px;
+            gap: 0.75rem;
+        }
+
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            font-weight: 800;
+            font-size: clamp(1.05rem, 2.2vw, 1.25rem);
+            min-width: 0;
+        }
+
+        .logo-img {
+            height: 36px;
+            width: 36px;
+            flex-shrink: 0;
+            border-radius: 50%;
+            object-fit: cover;
+            box-shadow: 0 4px 10px rgba(37, 99, 235, 0.2);
+        }
+
+        .logo-text {
+            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 50%, #3b82f6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            letter-spacing: -0.02em;
+            white-space: nowrap;
+        }
+
+        .logo-badge {
+            font-size: 0.68rem;
+            font-weight: 800;
+            background: var(--primary-light);
+            color: var(--primary);
+            padding: 0.15rem 0.5rem;
+            border-radius: 6px;
+            border: 1px solid rgba(37, 99, 235, 0.2);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .nav-menu {
+            display: flex;
+            align-items: center;
+            gap: clamp(1rem, 2vw, 2rem);
+        }
+
+        .nav-link {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-muted);
+            position: relative;
+            padding: 0.25rem 0;
+            white-space: nowrap;
+        }
+
+        .nav-link:hover, .nav-link.active {
+            color: var(--primary);
+        }
+
+        .nav-link::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 0%;
+            height: 2px;
+            background-color: var(--primary);
+            transition: var(--transition);
+            border-radius: 2px;
+        }
+
+        .nav-link:hover::after, .nav-link.active::after {
+            width: 100%;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            flex-shrink: 0;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            padding: 0.7rem 1.3rem;
+            font-size: 0.875rem;
+            font-weight: 700;
+            border-radius: var(--radius-md);
+            transition: var(--transition);
+            cursor: pointer;
+            border: 1px solid transparent;
+            font-family: inherit;
+            min-height: 44px;
+            touch-action: manipulation;
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            border-color: var(--border-subtle);
+            color: var(--text-main);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background-color: var(--primary-light);
+            transform: translateY(-2px);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            color: #ffffff;
+            box-shadow: var(--shadow-btn);
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(37, 99, 235, 0.45);
+        }
+
+        /* Hamburger Menu Mobile */
+        .hamburger {
+            display: none;
+            background: #ffffff;
+            border: 1px solid var(--border-subtle);
+            border-radius: 10px;
+            width: 44px;
+            height: 44px;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: var(--text-main);
+            cursor: pointer;
+            z-index: 1002;
+            flex-shrink: 0;
+        }
+
+        /* Mobile Sidebar Overlay & Drawer */
+        .sidebar-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(6px);
+            opacity: 0;
+            visibility: hidden;
+            transition: var(--transition);
+            z-index: 1000;
+        }
+
+        .sidebar-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .mobile-sidebar {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: min(320px, 88vw);
+            height: 100dvh;
+            background: var(--bg-card);
+            box-shadow: -10px 0 30px rgba(0, 0, 0, 0.15);
+            z-index: 1001;
+            display: flex;
+            flex-direction: column;
+            transition: right 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+            padding: 1.5rem 1.25rem;
+            overflow-y: auto;
+        }
+
+        .mobile-sidebar.active {
+            right: 0;
+        }
+
+        .sidebar-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .sidebar-close {
+            background: #f1f5f9;
+            border: none;
+            width: 38px;
+            height: 38px;
+            border-radius: 8px;
+            font-size: 1.15rem;
+            color: var(--text-muted);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .sidebar-menu {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            margin-bottom: auto;
+        }
+
+        .sidebar-link {
+            font-size: 0.98rem;
+            font-weight: 600;
+            color: var(--text-main);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 0.65rem 0.75rem;
+            border-radius: 10px;
+            min-height: 44px;
+        }
+
+        .sidebar-link:hover, .sidebar-link.active {
+            color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        .sidebar-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin-top: 1.5rem;
+            padding-top: 1.25rem;
+            border-top: 1px solid var(--border-subtle);
+        }
+
+        .sidebar-actions .btn {
+            width: 100%;
+            justify-content: center;
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: clamp(6.5rem, 12vw, 10.5rem) 0 clamp(3.5rem, 7vw, 6rem) 0;
+            background: radial-gradient(circle at 80% 20%, rgba(37, 99, 235, 0.12), transparent 45%),
+                        radial-gradient(circle at 20% 80%, rgba(16, 185, 129, 0.08), transparent 40%);
+            position: relative;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+            gap: clamp(2rem, 4vw, 3.5rem);
+            align-items: center;
+        }
+
+        .hero-content,
+        .hero-image-wrapper {
+            min-width: 0;
+        }
+
+        .badge-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.4rem 0.95rem;
+            background-color: var(--primary-light);
+            color: var(--primary);
+            border-radius: 50px;
+            font-size: clamp(0.74rem, 1.6vw, 0.8rem);
+            font-weight: 700;
+            margin-bottom: 1.2rem;
+            border: 1px solid rgba(37, 99, 235, 0.2);
+            box-shadow: 0 2px 8px rgba(37, 99, 235, 0.08);
+            max-width: 100%;
+        }
+
+        .hero-title {
+            font-size: clamp(1.9rem, 4.2vw, 3.05rem);
+            font-weight: 800;
+            line-height: 1.15;
+            letter-spacing: -0.03em;
+            color: var(--text-main);
+            margin-bottom: 1rem;
+        }
+
+        .hero-title span {
+            background: linear-gradient(135deg, #1e40af 0%, #2563eb 50%, #3b82f6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero-desc {
+            font-size: clamp(0.95rem, 1.8vw, 1.05rem);
+            color: var(--text-muted);
+            margin-bottom: 1.6rem;
+            max-width: 570px;
+        }
+
+        /* Goal Selector: Bisnis vs Portofolio */
+        .domain-checker-wrapper {
+            width: 100%;
+            max-width: 590px;
+            margin-bottom: 1.5rem;
+        }
+
+        .goal-selector-bar {
+            margin-bottom: 0.85rem;
+        }
+
+        .goal-label-top {
+            display: block;
+            font-size: 0.82rem;
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.01em;
+        }
+
+        .goal-tabs {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.45rem;
+            background: #e2e8f0;
+            padding: 0.3rem;
+            border-radius: var(--radius-md);
+            width: 100%;
+            max-width: 420px;
+        }
+
+        .goal-tab-btn {
+            border: none;
+            background: transparent;
+            padding: 0.6rem 0.75rem;
+            border-radius: 9px;
+            font-family: inherit;
+            font-size: clamp(0.78rem, 1.6vw, 0.85rem);
+            font-weight: 700;
+            color: var(--text-muted);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            min-height: 42px;
+            transition: var(--transition);
+            white-space: nowrap;
+        }
+
+        .goal-tab-btn.active {
+            background: #ffffff;
+            color: var(--primary);
+            box-shadow: 0 2px 8px rgba(15, 23, 42, 0.08);
+        }
+
+        /* Subdomain / Domain Input Box (Domain di kanan) */
+        .subdomain-box {
+            display: flex;
+            align-items: center;
+            background: #ffffff;
+            border: 2px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 0.4rem;
+            box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.06);
+            transition: var(--transition);
+            width: 100%;
+        }
+
+        .subdomain-box:focus-within {
+            border-color: var(--primary);
+            box-shadow: 0 10px 25px -5px rgba(37, 99, 235, 0.15);
+        }
+
+        .subdomain-input {
+            border: none;
+            outline: none;
+            padding: 0.65rem 0.75rem;
+            font-family: inherit;
+            font-size: 0.95rem;
+            font-weight: 600;
+            color: var(--text-main);
+            flex: 1 1 auto;
+            width: 100%;
+            min-width: 0;
+            background: transparent;
+        }
+
+        .domain-select-wrap {
+            position: relative;
+            display: flex;
+            align-items: center;
+            border-left: 1px solid var(--border-subtle);
+            padding-left: 0.5rem;
+            margin-right: 0.5rem;
+            flex-shrink: 0;
+        }
+
+        .domain-select {
+            appearance: none;
+            -webkit-appearance: none;
+            background: #f8fafc;
+            border: 1px solid var(--border-subtle);
+            border-radius: 8px;
+            padding: 0.55rem 2rem 0.55rem 0.7rem;
+            font-family: inherit;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--primary);
+            cursor: pointer;
+            outline: none;
+            min-height: 40px;
+            transition: var(--transition);
+        }
+
+        .domain-select:hover, .domain-select:focus {
+            border-color: var(--primary);
+            background: var(--primary-light);
+        }
+
+        .domain-select-icon {
+            position: absolute;
+            right: 0.7rem;
+            font-size: 0.75rem;
+            color: var(--primary);
+            pointer-events: none;
+        }
+
+        .subdomain-btn {
+            white-space: nowrap;
+            padding: 0.65rem 1.15rem;
+            flex-shrink: 0;
+        }
+
+        .input-hint {
+            font-size: 0.76rem;
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+            display: flex;
+            align-items: flex-start;
+            gap: 0.4rem;
+            line-height: 1.45;
+        }
+
+        .input-hint i {
+            margin-top: 0.15rem;
+            flex-shrink: 0;
+        }
+
+        /* Domain Quick Pills */
+        .domain-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.45rem;
+            margin-top: 0.7rem;
+        }
+
+        .domain-pill-btn {
+            background: #ffffff;
+            border: 1px solid var(--border-subtle);
+            border-radius: 50px;
+            padding: 0.35rem 0.75rem;
+            font-family: inherit;
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: var(--text-muted);
+            cursor: pointer;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            min-height: 34px;
+            transition: var(--transition);
+        }
+
+        .domain-pill-btn:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .domain-pill-btn.active {
+            background: var(--primary-light);
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        .pill-price {
+            font-size: 0.7rem;
+            padding: 0.1rem 0.45rem;
+            border-radius: 50px;
+            background: #f1f5f9;
+            color: var(--text-main);
+        }
+
+        .domain-pill-btn.active .pill-price {
+            background: var(--primary);
+            color: #ffffff;
+        }
+
+        .pill-price.free {
+            background: #d1fae5;
+            color: #059669;
+        }
+
+        .domain-pill-btn.active .pill-price.free {
+            background: #10b981;
+            color: #ffffff;
+        }
+
+        .hero-features-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.75rem 1.25rem;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .hero-features-list i {
+            color: var(--accent);
+            margin-right: 0.3rem;
+        }
+
+        .hero-card-mockup {
+            background: var(--bg-card);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-subtle);
+            box-shadow: 0 25px 50px -12px rgba(15, 23, 42, 0.15);
+            overflow: hidden;
+            padding: clamp(0.85rem, 2vw, 1.25rem);
+            transition: var(--transition);
+        }
+
+        .hero-card-mockup:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 30px 60px -12px rgba(37, 99, 235, 0.2);
+        }
+
+        .mockup-header {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            margin-bottom: 0.9rem;
+            padding-bottom: 0.7rem;
+            border-bottom: 1px solid var(--border-subtle);
+            min-width: 0;
+        }
+
+        .dot {
+            width: 9px;
+            height: 9px;
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+        .dot-red { background-color: #ef4444; }
+        .dot-yellow { background-color: #f59e0b; }
+        .dot-green { background-color: #10b981; }
+
+        .mockup-url-bar {
+            background: #f1f5f9;
+            padding: 0.25rem 0.65rem;
+            border-radius: 6px;
+            font-size: clamp(0.68rem, 1.5vw, 0.75rem);
+            font-weight: 600;
+            color: var(--text-main);
+            margin-left: 0.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.35rem;
+            flex: 1 1 auto;
+            min-width: 0;
+            overflow: hidden;
+        }
+
+        .mockup-url-bar span {
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .mockup-status {
+            font-size: 0.68rem;
+            font-weight: 700;
+            color: #059669;
+            background: #d1fae5;
+            padding: 0.2rem 0.55rem;
+            border-radius: 50px;
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        .mockup-body {
+            position: relative;
+        }
+
+        .mockup-body img {
+            width: 100%;
+            height: clamp(210px, 32vw, 310px);
+            border-radius: var(--radius-md);
+            object-fit: cover;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+        }
+
+        .floating-editor-badge {
+            position: absolute;
+            bottom: 12px;
+            left: 12px;
+            right: 12px;
+            background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-md);
+            padding: 0.65rem 0.85rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+        }
+
+        .floating-editor-info {
+            display: flex;
+            align-items: center;
+            gap: 0.6rem;
+            min-width: 0;
+        }
+
+        .floating-editor-title {
+            font-size: clamp(0.74rem, 1.6vw, 0.8rem);
+            font-weight: 800;
+            color: var(--text-main);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .floating-editor-sub {
+            font-size: clamp(0.66rem, 1.4vw, 0.7rem);
+            color: var(--text-muted);
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .floating-seo-tag {
+            font-size: 0.7rem;
+            font-weight: 800;
+            color: var(--primary);
+            white-space: nowrap;
+            flex-shrink: 0;
+        }
+
+        /* Sections General */
+        .section {
+            padding: clamp(3.5rem, 7vw, 6rem) 0;
+        }
+
+        .section-header {
+            text-align: center;
+            max-width: 680px;
+            margin: 0 auto clamp(2.5rem, 5vw, 4rem) auto;
+        }
+
+        .section-subtitle {
+            font-size: clamp(0.74rem, 1.5vw, 0.825rem);
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--primary);
+            margin-bottom: 0.6rem;
+        }
+
+        .section-title {
+            font-size: clamp(1.6rem, 3.5vw, 2.35rem);
+            font-weight: 800;
+            letter-spacing: -0.02em;
+            margin-bottom: 0.75rem;
+            line-height: 1.2;
+        }
+
+        .section-desc {
+            font-size: clamp(0.9rem, 1.7vw, 1rem);
+            color: var(--text-muted);
+        }
+
+        /* Steps / Cara Kerja Section */
+        .steps-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+            gap: clamp(1.15rem, 2.5vw, 2rem);
+        }
+
+        .step-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: clamp(1.5rem, 3vw, 2.25rem);
+            box-shadow: var(--shadow-card);
+            transition: var(--transition);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .step-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(37, 99, 235, 0.3);
+            box-shadow: 0 20px 40px -10px rgba(37, 99, 235, 0.12);
+        }
+
+        .step-number {
+            position: absolute;
+            top: 1.25rem;
+            right: 1.25rem;
+            font-size: clamp(1.75rem, 3vw, 2.25rem);
+            font-weight: 800;
+            color: rgba(37, 99, 235, 0.1);
+            line-height: 1;
+        }
+
+        .step-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: var(--radius-md);
+            background-color: var(--primary-light);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            margin-bottom: 1.25rem;
+            flex-shrink: 0;
+        }
+
+        .step-title {
+            font-size: 1.15rem;
+            font-weight: 800;
+            margin-bottom: 0.55rem;
+        }
+
+        .step-desc {
+            font-size: 0.88rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* Templates Section */
+        .templates-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr));
+            gap: clamp(1.25rem, 2.5vw, 2rem);
+        }
+
+        .template-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-card);
+            transition: var(--transition);
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .template-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(37, 99, 235, 0.3);
+            box-shadow: 0 20px 40px -10px rgba(37, 99, 235, 0.12);
+        }
+
+        .template-img-wrap {
+            position: relative;
+            overflow: hidden;
+            height: clamp(185px, 24vw, 220px);
+        }
+
+        .template-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: var(--transition);
+        }
+
+        .template-card:hover .template-img {
+            transform: scale(1.04);
+        }
+
+        .template-badge-free {
+            position: absolute;
+            top: 12px;
+            right: 12px;
+            background: #10b981;
+            color: #ffffff;
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 0.25rem 0.75rem;
+            border-radius: 50px;
+            box-shadow: 0 4px 10px rgba(16, 185, 129, 0.3);
+        }
+
+        .template-body {
+            padding: clamp(1.25rem, 2.5vw, 1.75rem);
+            display: flex;
+            flex-direction: column;
+            flex-grow: 1;
+        }
+
+        .template-tag {
+            font-size: 0.75rem;
+            font-weight: 800;
+            color: var(--primary);
+            background: var(--primary-light);
+            padding: 0.3rem 0.75rem;
+            border-radius: 50px;
+            display: inline-block;
+            width: fit-content;
+            margin-bottom: 0.75rem;
+        }
+
+        .template-title {
+            font-size: 1.12rem;
+            font-weight: 800;
+            margin-bottom: 0.45rem;
+        }
+
+        .template-desc {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-bottom: 1.35rem;
+            flex-grow: 1;
+        }
+
+        .template-actions {
+            display: flex;
+            gap: 0.65rem;
+        }
+
+        /* Features / Keunggulan Section */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+            gap: clamp(1.15rem, 2.5vw, 2rem);
+        }
+
+        .feature-item {
+            text-align: center;
+            padding: clamp(1.5rem, 3vw, 2rem) clamp(1rem, 2.5vw, 1.5rem);
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            transition: var(--transition);
+            min-width: 0;
+        }
+
+        .feature-item:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-card);
+        }
+
+        .feature-icon-circle {
+            width: 62px;
+            height: 62px;
+            border-radius: 50%;
+            background: var(--primary-light);
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            margin: 0 auto 1.25rem auto;
+            box-shadow: 0 4px 12px rgba(37, 99, 235, 0.15);
+        }
+
+        .feature-item h3 {
+            font-size: 1.08rem;
+            font-weight: 800;
+            margin-bottom: 0.5rem;
+        }
+
+        .feature-item p {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            line-height: 1.6;
+        }
+
+        /* Domain Pricing Grid */
+        .pricing-section {
+            background-color: #ffffff;
+            border-top: 1px solid var(--border-subtle);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .domain-cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(min(100%, 245px), 1fr));
+            gap: clamp(1.15rem, 2vw, 1.5rem);
+            align-items: stretch;
+        }
+
+        .pricing-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            padding: clamp(1.75rem, 3vw, 2.25rem) clamp(1.25rem, 2.5vw, 1.75rem);
+            box-shadow: var(--shadow-card);
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            transition: var(--transition);
+            min-width: 0;
+        }
+
+        .pricing-card:hover {
+            transform: translateY(-5px);
+            border-color: rgba(37, 99, 235, 0.35);
+        }
+
+        .pricing-card.popular {
+            border: 2px solid var(--primary);
+            box-shadow: 0 20px 40px -10px rgba(37, 99, 235, 0.18);
+        }
+
+        .popular-badge {
+            position: absolute;
+            top: -13px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+            color: #ffffff;
+            font-size: 0.72rem;
+            font-weight: 800;
+            padding: 0.3rem 1rem;
+            border-radius: 50px;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            white-space: nowrap;
+            box-shadow: 0 4px 10px rgba(16, 185, 129, 0.3);
+        }
+
+        .domain-ext-title {
+            font-size: clamp(1.3rem, 2.4vw, 1.5rem);
+            font-weight: 800;
+            color: var(--text-main);
+            margin-bottom: 0.35rem;
+            word-break: break-word;
+        }
+
+        .pricing-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            margin-bottom: 1.15rem;
+            min-height: 40px;
+        }
+
+        .pricing-price {
+            font-size: clamp(1.65rem, 3vw, 2rem);
+            font-weight: 800;
+            color: var(--primary);
+            margin-bottom: 1.35rem;
+            letter-spacing: -0.02em;
+        }
+
+        .pricing-price.free-price {
+            color: #10b981;
+        }
+
+        .pricing-price span {
+            font-size: 0.82rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .pricing-features {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 0.7rem;
+            margin-bottom: 1.75rem;
+            flex-grow: 1;
+            font-size: 0.87rem;
+        }
+
+        .pricing-features li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.55rem;
+        }
+
+        .pricing-features li i {
+            color: var(--accent);
+            font-size: 0.92rem;
+            margin-top: 0.2rem;
+            flex-shrink: 0;
+        }
+
+        /* CTA Banner */
+        .cta-banner {
+            padding: clamp(3.5rem, 7vw, 6rem) 0;
+        }
+
+        .cta-card {
+            background: linear-gradient(135deg, #1e3a8a 0%, #2563eb 100%);
+            border-radius: var(--radius-lg);
+            padding: clamp(2.5rem, 6vw, 4.5rem) clamp(1.25rem, 4vw, 2rem);
+            text-align: center;
+            color: #ffffff;
+            box-shadow: 0 25px 50px -10px rgba(37, 99, 235, 0.35);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-card h2 {
+            font-size: clamp(1.55rem, 3.6vw, 2.4rem);
+            font-weight: 800;
+            margin-bottom: 0.9rem;
+            letter-spacing: -0.02em;
+            line-height: 1.2;
+        }
+
+        .cta-card p {
+            font-size: clamp(0.92rem, 1.8vw, 1.05rem);
+            opacity: 0.92;
+            max-width: 600px;
+            margin: 0 auto 2rem auto;
+        }
+
+        .btn-light {
+            background-color: #ffffff;
+            color: var(--primary);
+            font-weight: 800;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+            padding: 0.85rem 1.5rem;
+            font-size: 0.92rem;
+            max-width: 100%;
+        }
+
+        .btn-light:hover {
+            background-color: #f8fafc;
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.2);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0b1329;
+            color: #94a3b8;
+            padding: clamp(3.25rem, 6vw, 5rem) 0 2rem 0;
+            font-size: 0.875rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: minmax(0, 2fr) repeat(3, minmax(0, 1fr));
+            gap: clamp(1.75rem, 4vw, 3.5rem);
+            margin-bottom: clamp(2.25rem, 4vw, 3.5rem);
+        }
+
+        .footer-brand,
+        .footer-col {
+            min-width: 0;
+        }
+
+        .footer-brand .logo-text {
+            color: #ffffff;
+            -webkit-text-fill-color: #ffffff;
+        }
+
+        .footer-brand p {
+            margin-top: 1rem;
+            font-size: 0.875rem;
+            max-width: 340px;
+            line-height: 1.6;
+        }
+
+        .footer-col h4 {
+            color: #ffffff;
+            font-size: 0.95rem;
+            font-weight: 800;
+            margin-bottom: 1.15rem;
+            letter-spacing: 0.02em;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+        }
+
+        .footer-links a {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            word-break: break-word;
+        }
+
+        .footer-links a:hover {
+            color: #ffffff;
+            transform: translateX(3px);
+        }
+
+        .footer-bottom {
+            border-top: 1px solid rgba(255, 255, 255, 0.08);
+            padding-top: 1.75rem;
+            text-align: center;
+            font-size: 0.8rem;
+            color: #64748b;
+        }
+
+        /* Tablet & Small Desktop (<= 1024px) */
+        @media (max-width: 1024px) {
+            .nav-menu {
+                gap: 1rem;
+            }
+            .nav-link {
+                font-size: 0.84rem;
+            }
+            .hero-grid {
+                grid-template-columns: minmax(0, 1fr);
+                text-align: center;
+                gap: 2.5rem;
+            }
+            .hero-desc {
+                margin: 0 auto 1.6rem auto;
+            }
+            .domain-checker-wrapper {
+                margin: 0 auto 1.5rem auto;
+            }
+            .goal-tabs {
+                margin: 0 auto;
+            }
+            .input-hint, .domain-pills {
+                justify-content: center;
+            }
+            .hero-features-list {
+                justify-content: center;
+            }
+            .footer-grid {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+                gap: 2rem;
+            }
+        }
+
+        /* Mobile & Small Tablet (<= 768px) */
+        @media (max-width: 768px) {
+            .nav-menu, .nav-actions {
+                display: none;
+            }
+            .hamburger {
+                display: inline-flex;
+            }
+            .subdomain-box {
+                flex-direction: column;
+                padding: 0.75rem;
+                gap: 0.65rem;
+            }
+            .subdomain-input {
+                text-align: center;
+                border-bottom: 1px solid var(--border-subtle);
+                padding: 0.7rem 0.5rem;
+            }
+            .domain-select-wrap {
+                border-left: none;
+                padding-left: 0;
+                margin-right: 0;
+                width: 100%;
+            }
+            .domain-select {
+                width: 100%;
+                text-align: center;
+                min-height: 44px;
+            }
+            .subdomain-btn {
+                width: 100%;
+            }
+            .footer-grid {
+                grid-template-columns: minmax(0, 1fr);
+                gap: 1.75rem;
+                text-align: left;
+            }
+        }
+
+        /* Extra Small Phones (<= 480px) */
+        @media (max-width: 480px) {
+            .logo-badge {
+                display: none;
+            }
+            .goal-tabs {
+                grid-template-columns: minmax(0, 1fr);
+                max-width: 100%;
+            }
+            .floating-editor-badge {
+                position: static;
+                margin-top: 0.75rem;
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .floating-editor-title,
+            .floating-editor-sub {
+                white-space: normal;
+            }
+            .mockup-body img {
+                height: 195px;
+            }
+        }
+
+        /* Landscape Phones */
+        @media (max-height: 500px) and (orientation: landscape) {
+            .hero {
+                padding-top: 5.5rem;
+            }
+            .mobile-sidebar {
+                padding-top: 1rem;
+                padding-bottom: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <header>
+        <div class="container nav-container">
+            <a href="https://web.sitenexs.com" class="logo">
+                <img src="https://sitenexs.com/assets/logo/logo.png" alt="Sitenexs Logo" class="logo-img" onerror="this.style.display='none'">
+                <span class="logo-text">Sitenexs</span>
+                <span class="logo-badge">Web Builder</span>
+            </a>
+
+            <nav class="nav-menu" aria-label="Navigasi Utama">
+                <a href="#beranda" class="nav-link active">Beranda</a>
+                <a href="#cara-kerja" class="nav-link">Cara Kerja</a>
+                <a href="#template" class="nav-link">Pilih Desain</a>
+                <a href="#fitur" class="nav-link">Fitur SEO</a>
+                <a href="#paket" class="nav-link">Pilihan Domain</a>
+            </nav>
+
+            <div class="nav-actions">
+                <a href="sign-in.html" class="btn btn-outline">Masuk</a>
+                <a href="register.html" class="btn btn-primary"><i class="fas fa-magic"></i> Buat Web Gratis</a>
+            </div>
+
+            <button class="hamburger" id="hamburgerBtn" aria-label="Menu Navigasi" aria-expanded="false">
+                <i class="fas fa-bars"></i>
+            </button>
+        </div>
+    </header>
+
+    <!-- Mobile Sidebar & Overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+    <aside class="mobile-sidebar" id="mobileSidebar" aria-label="Menu Mobile">
+        <div class="sidebar-header">
+            <a href="index.html" class="logo" style="font-size: 1.05rem;">
+                <img src="https://sitenexs.com/assets/logo/logo.png" alt="Sitenexs Logo" class="logo-img" style="height: 30px; width: 30px;" onerror="this.style.display='none'">
+                <span class="logo-text">Sitenexs</span>
+            </a>
+            <button class="sidebar-close" id="sidebarClose" aria-label="Tutup Menu">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+
+        <ul class="sidebar-menu">
+            <li><a href="#beranda" class="sidebar-link active"><i class="fas fa-home"></i> Beranda</a></li>
+            <li><a href="#cara-kerja" class="sidebar-link"><i class="fas fa-list-ol"></i> Cara Kerja</a></li>
+            <li><a href="#template" class="sidebar-link"><i class="fas fa-palette"></i> Pilih Desain</a></li>
+            <li><a href="#fitur" class="sidebar-link"><i class="fab fa-google"></i> Fitur & SEO</a></li>
+            <li><a href="#paket" class="sidebar-link"><i class="fas fa-globe"></i> Pilihan Domain</a></li>
+        </ul>
+
+        <div class="sidebar-actions">
+            <a href="register.html" class="btn btn-primary"><i class="fas fa-magic"></i> Buat Website Gratis</a>
+            <a href="sign-in.html" class="btn btn-outline"><i class="fas fa-sign-in-alt"></i> Masuk Akun</a>
+        </div>
+    </aside>
+
+    <!-- Hero Section -->
+    <section id="beranda" class="hero">
+        <div class="container hero-grid">
+            <div class="hero-content">
+                <div class="badge-pill">
+                    <i class="fas fa-sparkles"></i> Gratis Hosting & Domain .sitenexs.site
+                </div>
+                <h1 class="hero-title">Buat Website Gratis, Edit Desain & <span>Langsung Online</span></h1>
+                <p class="hero-desc">
+                    Pilih dulu website untuk <strong>Bisnis</strong> atau <strong>Portofolio</strong>, masukkan nama tanpa spasi, pilih ekstensi domain di sebelah kanan, lalu edit konten dan publish seketika!
+                </p>
+
+                <!-- Pilihan Bisnis / Portofolio + Input Nama & Ekstensi Domain di Sebelah Kanan -->
+                <div class="domain-checker-wrapper">
+                    <div class="goal-selector-bar">
+                        <span class="goal-label-top">1. Website ini untuk apa?</span>
+                        <div class="goal-tabs" role="group" aria-label="Pilih Jenis Website">
+                            <button type="button" class="goal-tab-btn active" data-goal="bisnis" data-placeholder="namabisnisanda" data-default="tokokopi">
+                                <i class="fas fa-briefcase"></i> Web Bisnis
+                            </button>
+                            <button type="button" class="goal-tab-btn" data-goal="portofolio" data-placeholder="namaportofolioanda" data-default="rahmaportofolio">
+                                <i class="fas fa-user-tie"></i> Web Portofolio
+                            </button>
+                        </div>
+                    </div>
+
+                    <form action="register.html" method="GET" class="subdomain-box" id="domainForm">
+                        <input type="hidden" name="goal" id="goalInput" value="bisnis">
+                        <input type="text" name="domain_name" id="domainNameInput" class="subdomain-input" placeholder="namabisnisanda" aria-label="Nama Bisnis atau Portofolio tanpa spasi" autocomplete="off" required>
+
+                        <div class="domain-select-wrap">
+                            <select name="ext" id="domainExtSelect" class="domain-select" aria-label="Pilih Ekstensi Domain">
+                                <option value=".sitenexs.site" data-price="Gratis">.sitenexs.site (Gratis)</option>
+                                <option value=".my.id" data-price="Rp20.000">.my.id (Rp20.000)</option>
+                                <option value=".com" data-price="Rp200.000">.com (Rp200.000)</option>
+                                <option value=".id" data-price="Rp250.000">.id (Rp250.000)</option>
+                            </select>
+                            <i class="fas fa-chevron-down domain-select-icon"></i>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary subdomain-btn">
+                            Buat Web <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </form>
+
+                    <div class="input-hint">
+                        <i class="fas fa-info-circle" style="color: var(--primary);"></i>
+                        <span>Domain tidak boleh menggunakan spasi (hanya huruf kecil, angka, dan tanda hubung).</span>
+                    </div>
+
+                    <!-- Tombol Pilih Cepat Ekstensi Domain -->
+                    <div class="domain-pills" id="domainPills">
+                        <button type="button" class="domain-pill-btn active" data-ext=".sitenexs.site">
+                            .sitenexs.site <span class="pill-price free">Gratis</span>
+                        </button>
+                        <button type="button" class="domain-pill-btn" data-ext=".my.id">
+                            .my.id <span class="pill-price">Rp20.000</span>
+                        </button>
+                        <button type="button" class="domain-pill-btn" data-ext=".com">
+                            .com <span class="pill-price">Rp200.000</span>
+                        </button>
+                        <button type="button" class="domain-pill-btn" data-ext=".id">
+                            .id <span class="pill-price">Rp250.000</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="hero-features-list">
+                    <span><i class="fas fa-check-circle"></i> Tanpa Coding</span>
+                    <span><i class="fas fa-check-circle"></i> Gratis Hosting & SSL</span>
+                    <span><i class="fas fa-check-circle"></i> Siap Masuk Google</span>
+                </div>
+            </div>
+
+            <div class="hero-image-wrapper">
+                <div class="hero-card-mockup">
+                    <div class="mockup-header">
+                        <span class="dot dot-red"></span>
+                        <span class="dot dot-yellow"></span>
+                        <span class="dot dot-green"></span>
+                        <div class="mockup-url-bar">
+                            <i class="fas fa-lock" style="color: #10b981; font-size: 0.7rem; flex-shrink: 0;"></i>
+                            <span id="mockupDomainPreview">tokokopi.sitenexs.site</span>
+                        </div>
+                        <span class="mockup-status"><i class="fas fa-circle" style="font-size: 0.45rem;"></i> Published</span>
+                    </div>
+                    <div class="mockup-body">
+                        <img id="mockupPreviewImg" src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80" alt="Editor Website Gratis Sitenexs">
+                        <div class="floating-editor-badge">
+                            <div class="floating-editor-info">
+                                <div style="width: 34px; height: 34px; border-radius: 8px; background: var(--primary-light); color: var(--primary); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                                    <i class="fas fa-pen-to-square"></i>
+                                </div>
+                                <div style="text-align: left; min-width: 0;">
+                                    <div id="mockupGoalLabel" class="floating-editor-title">Mode Web Bisnis Aktif</div>
+                                    <div class="floating-editor-sub">Ganti teks & upload gambar sekali klik</div>
+                                </div>
+                            </div>
+                            <span class="floating-seo-tag">SEO Ready ✓</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Cara Kerja Section -->
+    <section id="cara-kerja" class="section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-subtitle">Cara Kerja Mudah</div>
+                <h2 class="section-title">Dari Ide Menjadi Website Aktif dalam 4 Langkah</h2>
+                <p class="section-desc">Tidak perlu sewa hosting atau mengerti bahasa pemrograman. Semua proses dilakukan langsung dari browser Anda.</p>
+            </div>
+
+            <div class="steps-grid">
+                <div class="step-card">
+                    <span class="step-number">01</span>
+                    <div class="step-icon"><i class="fas fa-bullseye"></i></div>
+                    <h3 class="step-title">Pilih Bisnis / Portofolio</h3>
+                    <p class="step-desc">Tentukan tujuan website Anda sejak awal, lalu ketik nama tanpa spasi dan pilih ekstensi domain di sebelah kanan.</p>
+                </div>
+
+                <div class="step-card">
+                    <span class="step-number">02</span>
+                    <div class="step-icon"><i class="fas fa-layer-group"></i></div>
+                    <h3 class="step-title">Pilih Template Desain</h3>
+                    <p class="step-desc">Pilih template desain profesional yang sesuai untuk kebutuhan bisnis, katalog produk, maupun portofolio pribadi.</p>
+                </div>
+
+                <div class="step-card">
+                    <span class="step-number">03</span>
+                    <div class="step-icon"><i class="fas fa-images"></i></div>
+                    <h3 class="step-title">Ganti Teks & Gambar</h3>
+                    <p class="step-desc">Sesuaikan judul, deskripsi, karya atau produk, serta unggah gambar Anda langsung di editor visual.</p>
+                </div>
+
+                <div class="step-card">
+                    <span class="step-number">04</span>
+                    <div class="step-icon"><i class="fas fa-rocket"></i></div>
+                    <h3 class="step-title">Publish & Masuk Google</h3>
+                    <p class="step-desc">Klik tombol Publish. Website langsung aktif di domain pilihan Anda dan otomatis terbaca oleh mesin pencari Google.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Galeri Template Section -->
+    <section id="template" class="section" style="background-color: #ffffff; border-top: 1px solid var(--border-subtle); border-bottom: 1px solid var(--border-subtle);">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-subtitle">Katalog Desain Gratis</div>
+                <h2 class="section-title">Pilih Desain Website & Langsung Edit</h2>
+                <p class="section-desc">Semua template sudah dioptimalkan untuk tampilan mobile, kecepatan loading tinggi, dan struktur SEO Google.</p>
+            </div>
+
+            <div class="templates-grid">
+                <div class="template-card">
+                    <div class="template-img-wrap">
+                        <span class="template-badge-free">GRATIS</span>
+                        <img src="https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=600&q=80" alt="Template Bisnis & Kuliner" class="template-img">
+                    </div>
+                    <div class="template-body">
+                        <span class="template-tag">Web Bisnis</span>
+                        <h3 class="template-title">Kedai Kopi & Katalog UMKM</h3>
+                        <p class="template-desc">Dilengkapi daftar produk/menu, harga, jam operasional, lokasi, dan tombol pesan langsung via WhatsApp.</p>
+                        <div class="template-actions">
+                            <a href="register.html?goal=bisnis&template=kafe" class="btn btn-primary" style="flex: 1;"><i class="fas fa-edit"></i> Gunakan Desain</a>
+                            <a href="#preview-bisnis" class="btn btn-outline" aria-label="Pratinjau"><i class="fas fa-eye"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="template-card">
+                    <div class="template-img-wrap">
+                        <span class="template-badge-free">GRATIS</span>
+                        <img src="https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=600&q=80" alt="Template Portofolio Kreatif" class="template-img">
+                    </div>
+                    <div class="template-body">
+                        <span class="template-tag">Web Portofolio</span>
+                        <h3 class="template-title">Portofolio Kreator & Freelancer</h3>
+                        <p class="template-desc">Tampilkan profil singkat, keahlian, galeri proyek terbaik, riwayat pengalaman, dan kontak kerja sama.</p>
+                        <div class="template-actions">
+                            <a href="register.html?goal=portofolio&template=kreator" class="btn btn-primary" style="flex: 1;"><i class="fas fa-edit"></i> Gunakan Desain</a>
+                            <a href="#preview-portofolio" class="btn btn-outline" aria-label="Pratinjau"><i class="fas fa-eye"></i></a>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="template-card">
+                    <div class="template-img-wrap">
+                        <span class="template-badge-free">GRATIS</span>
+                        <img src="https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=600&q=80" alt="Template Profil Bisnis & Jasa" class="template-img">
+                    </div>
+                    <div class="template-body">
+                        <span class="template-tag">Web Bisnis & Jasa</span>
+                        <h3 class="template-title">Profil Usaha & Layanan Jasa</h3>
+                        <p class="template-desc">Desain bersih dan terpercaya untuk menampilkan layanan jasa, testimoni klien, serta formulir konsultasi.</p>
+                        <div class="template-actions">
+                            <a href="register.html?goal=bisnis&template=jasa" class="btn btn-primary" style="flex: 1;"><i class="fas fa-edit"></i> Gunakan Desain</a>
+                            <a href="#preview-jasa" class="btn btn-outline" aria-label="Pratinjau"><i class="fas fa-eye"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features / Keunggulan Section -->
+    <section id="fitur" class="section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-subtitle">Teknologi & SEO Otomatis</div>
+                <h2 class="section-title">Dirancang Agar Website Anda Mudah Ditemukan di Google</h2>
+                <p class="section-desc">Setiap website yang dipublikasikan melalui web.sitenexs.com otomatis mendapatkan optimasi teknis standar mesin pencari.</p>
+            </div>
+
+            <div class="features-grid">
+                <div class="feature-item">
+                    <div class="feature-icon-circle"><i class="fas fa-server"></i></div>
+                    <h3>Hosting Cloud Gratis & Instan</h3>
+                    <p>Tidak perlu pusing mengatur cPanel atau server. Website Anda langsung online lengkap dengan sertifikat keamanan SSL (HTTPS).</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon-circle"><i class="fab fa-google"></i></div>
+                    <h3>Ramah Indeks Pencarian Google</h3>
+                    <p>Dilengkapi pengaturan Judul SEO, Meta Deskripsi, dan Sitemap XML otomatis agar halaman Anda cepat terindeks di Google Search.</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon-circle"><i class="fas fa-wand-magic-sparkles"></i></div>
+                    <h3>Edit Teks & Gambar Kapan Saja</h3>
+                    <p>Perlu update harga, ganti foto produk, atau tambah proyek portofolio? Cukup login kembali dan ubah langsung di editor.</p>
+                </div>
+
+                <div class="feature-item">
+                    <div class="feature-icon-circle"><i class="fas fa-mobile-screen-button"></i></div>
+                    <h3>100% Responsif di Semua Layar</h3>
+                    <p>Tampilan website otomatis menyesuaikan ukuran layar HP, tablet, maupun laptop pengunjung tanpa perlu pengaturan tambahan.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Domain Pricing Section -->
+    <section id="paket" class="section pricing-section">
+        <div class="container">
+            <div class="section-header">
+                <div class="section-subtitle">Pilihan Ekstensi Domain</div>
+                <h2 class="section-title">Mulai Gratis atau Pilih Domain Impian Anda</h2>
+                <p class="section-desc">Semua pilihan sudah termasuk hosting cloud cepat, editor visual tanpa batas, dan optimasi SEO Google.</p>
+            </div>
+
+            <div class="domain-cards-grid">
+                <div class="pricing-card popular">
+                    <div class="popular-badge">Paling Populer</div>
+                    <div class="domain-ext-title">.sitenexs.site</div>
+                    <p class="pricing-desc">Cocok untuk pemula, portofolio, dan UMKM yang ingin langsung online tanpa biaya.</p>
+                    <div class="pricing-price free-price">Gratis <span>/ selamanya</span></div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check-circle"></i> Alamat namaanda.sitenexs.site</li>
+                        <li><i class="fas fa-check-circle"></i> Gratis Hosting & SSL (HTTPS)</li>
+                        <li><i class="fas fa-check-circle"></i> Bebas Ganti Teks & Gambar</li>
+                        <li><i class="fas fa-check-circle"></i> Siap Terindeks Google</li>
+                    </ul>
+                    <a href="register.html?ext=.sitenexs.site" class="btn btn-primary" style="width: 100%;">Pilih Domain Gratis</a>
+                </div>
+
+                <div class="pricing-card">
+                    <div class="domain-ext-title">.my.id</div>
+                    <p class="pricing-desc">Domain resmi Indonesia yang sangat ekonomis untuk portofolio maupun bisnis.</p>
+                    <div class="pricing-price">Rp20.000 <span>/ tahun</span></div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check-circle"></i> Alamat namaanda.my.id</li>
+                        <li><i class="fas fa-check-circle"></i> Gratis Hosting & SSL (HTTPS)</li>
+                        <li><i class="fas fa-check-circle"></i> Bebas Ganti Teks & Gambar</li>
+                        <li><i class="fas fa-check-circle"></i> Tanpa Badge Sitenexs</li>
+                    </ul>
+                    <a href="register.html?ext=.my.id" class="btn btn-outline" style="width: 100%;">Pilih .my.id</a>
+                </div>
+
+                <div class="pricing-card">
+                    <div class="domain-ext-title">.com</div>
+                    <p class="pricing-desc">Ekstensi global paling populer untuk meningkatkan kredibilitas bisnis dan kepercayaan klien.</p>
+                    <div class="pricing-price">Rp200.000 <span>/ tahun</span></div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check-circle"></i> Alamat namaanda.com</li>
+                        <li><i class="fas fa-check-circle"></i> Gratis Hosting & SSL (HTTPS)</li>
+                        <li><i class="fas fa-check-circle"></i> Bebas Ganti Teks & Gambar</li>
+                        <li><i class="fas fa-check-circle"></i> Tanpa Badge Sitenexs</li>
+                    </ul>
+                    <a href="register.html?ext=.com" class="btn btn-outline" style="width: 100%;">Pilih .com</a>
+                </div>
+
+                <div class="pricing-card">
+                    <div class="domain-ext-title">.id</div>
+                    <p class="pricing-desc">Identitas digital premium Indonesia untuk perusahaan, merek dagang, dan profesional.</p>
+                    <div class="pricing-price">Rp250.000 <span>/ tahun</span></div>
+                    <ul class="pricing-features">
+                        <li><i class="fas fa-check-circle"></i> Alamat namaanda.id</li>
+                        <li><i class="fas fa-check-circle"></i> Gratis Hosting & SSL (HTTPS)</li>
+                        <li><i class="fas fa-check-circle"></i> Bebas Ganti Teks & Gambar</li>
+                        <li><i class="fas fa-check-circle"></i> Tanpa Badge Sitenexs</li>
+                    </ul>
+                    <a href="register.html?ext=.id" class="btn btn-outline" style="width: 100%;">Pilih .id</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Banner -->
+    <section class="cta-banner">
+        <div class="container">
+            <div class="cta-card">
+                <h2>Siap Buat Website Bisnis atau Portofolio Anda?</h2>
+                <p>Login sekarang, pilih desain template favorit Anda, ganti isi teks serta gambarnya, dan publikasikan website Anda dalam hitungan menit!</p>
+                <a href="register.html" class="btn btn-light">
+                    <i class="fas fa-magic"></i> Buat Website Gratis Sekarang
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="kontak">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <a href="https://web.sitenexs.com" class="logo">
+                        <img src="https://sitenexs.com/assets/logo/logo.png" alt="Sitenexs Logo" class="logo-img" onerror="this.style.display='none'">
+                        <span class="logo-text">Sitenexs Web Builder</span>
+                    </a>
+                    <p>Platform pembuatan website gratis untuk bisnis dan portofolio dengan hosting instan, pilihan domain lengkap, dan optimasi SEO agar mudah ditemukan di Google.</p>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Platform</h4>
+                    <div class="footer-links">
+                        <a href="#beranda">Beranda</a>
+                        <a href="#cara-kerja">Cara Kerja</a>
+                        <a href="#template">Katalog Desain</a>
+                        <a href="#paket">Pilihan Domain</a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Akun Pengguna</h4>
+                    <div class="footer-links">
+                        <a href="register.html">Daftar Gratis</a>
+                        <a href="sign-in.html">Masuk Dashboard</a>
+                        <a href="register.html">Klaim Domain</a>
+                        <a href="https://sitenexs.com">Sitenexs Utama</a>
+                    </div>
+                </div>
+
+                <div class="footer-col">
+                    <h4>Bantuan</h4>
+                    <div class="footer-links">
+                        <a href="#"><i class="fas fa-book"></i> Panduan Penggunaan</a>
+                        <a href="#"><i class="fas fa-envelope"></i> support@sitenexs.com</a>
+                        <a href="#"><i class="fas fa-globe"></i> web.sitenexs.com</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 Sitenexs Web Builder (web.sitenexs.com). Hak Cipta Dilindungi Undang-Undang.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- JavaScript untuk Kontrol Sidebar, Tujuan Web (Bisnis/Portofolio) & Domain Tanpa Spasi -->
+    <script>
+        const hamburgerBtn = document.getElementById('hamburgerBtn');
+        const sidebarClose = document.getElementById('sidebarClose');
+        const mobileSidebar = document.getElementById('mobileSidebar');
+        const sidebarOverlay = document.getElementById('sidebarOverlay');
+        const sidebarLinks = document.querySelectorAll('.mobile-sidebar a');
+
+        function toggleSidebar() {
+            const isOpen = mobileSidebar.classList.toggle('active');
+            sidebarOverlay.classList.toggle('active', isOpen);
+            hamburgerBtn.setAttribute('aria-expanded', String(isOpen));
+            document.body.style.overflow = isOpen ? 'hidden' : '';
+        }
+
+        hamburgerBtn.addEventListener('click', toggleSidebar);
+        sidebarClose.addEventListener('click', toggleSidebar);
+        sidebarOverlay.addEventListener('click', toggleSidebar);
+
+        window.addEventListener('resize', () => {
+            if (window.innerWidth > 768 && mobileSidebar.classList.contains('active')) {
+                toggleSidebar();
+            }
+        });
+
+        sidebarLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                if (mobileSidebar.classList.contains('active')) {
+                    toggleSidebar();
+                }
+            });
+        });
+
+        // Kontrol Pilihan Tujuan: Bisnis vs Portofolio
+        const goalTabs = document.querySelectorAll('.goal-tab-btn');
+        const goalInput = document.getElementById('goalInput');
+        const domainNameInput = document.getElementById('domainNameInput');
+        const domainExtSelect = document.getElementById('domainExtSelect');
+        const domainPillBtns = document.querySelectorAll('.domain-pill-btn');
+        const mockupDomainPreview = document.getElementById('mockupDomainPreview');
+        const mockupGoalLabel = document.getElementById('mockupGoalLabel');
+        const mockupPreviewImg = document.getElementById('mockupPreviewImg');
+        const domainForm = document.getElementById('domainForm');
+
+        let currentDefaultName = 'tokokopi';
+
+        goalTabs.forEach(tab => {
+            tab.addEventListener('click', () => {
+                goalTabs.forEach(t => t.classList.remove('active'));
+                tab.classList.add('active');
+
+                const selectedGoal = tab.dataset.goal;
+                goalInput.value = selectedGoal;
+                domainNameInput.placeholder = tab.dataset.placeholder;
+                currentDefaultName = tab.dataset.default;
+
+                if (selectedGoal === 'portofolio') {
+                    mockupGoalLabel.textContent = 'Mode Web Portofolio Aktif';
+                    mockupPreviewImg.src = 'https://images.unsplash.com/photo-1507238691740-187a5b1d37b8?auto=format&fit=crop&w=800&q=80';
+                } else {
+                    mockupGoalLabel.textContent = 'Mode Web Bisnis Aktif';
+                    mockupPreviewImg.src = 'https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&w=800&q=80';
+                }
+
+                updateDomainPreview();
+            });
+        });
+
+        // Bersihkan spasi & karakter non-domain secara langsung saat mengetik
+        function sanitizeDomainInput(rawValue) {
+            return rawValue
+                .toLowerCase()
+                .replace(/\s+/g, '')
+                .replace(/[^a-z0-9-]/g, '');
+        }
+
+        function updateDomainPreview() {
+            const sanitized = sanitizeDomainInput(domainNameInput.value);
+            if (domainNameInput.value !== sanitized) {
+                domainNameInput.value = sanitized;
+            }
+
+            const cleanForPreview = sanitized.replace(/^-+|-+$/g, '') || currentDefaultName;
+            const selectedExt = domainExtSelect.value;
+            mockupDomainPreview.textContent = cleanForPreview + selectedExt;
+
+            domainPillBtns.forEach(btn => {
+                btn.classList.toggle('active', btn.dataset.ext === selectedExt);
+            });
+        }
+
+        domainNameInput.addEventListener('keydown', (e) => {
+            if (e.key === ' ' || e.code === 'Space') {
+                e.preventDefault();
+            }
+        });
+
+        domainNameInput.addEventListener('input', updateDomainPreview);
+        domainExtSelect.addEventListener('change', updateDomainPreview);
+
+        domainPillBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                domainExtSelect.value = btn.dataset.ext;
+                updateDomainPreview();
+                domainNameInput.focus();
+            });
+        });
+
+        domainForm.addEventListener('submit', (e) => {
+            const cleanName = sanitizeDomainInput(domainNameInput.value).replace(/^-+|-+$/g, '');
+            if (!cleanName) {
+                e.preventDefault();
+                domainNameInput.focus();
+                alert('Masukkan nama domain tanpa spasi terlebih dahulu.');
+                return;
+            }
+            domainNameInput.value = cleanName;
+        });
+    </script>
+</body>
+</html>
