@@ -429,7 +429,7 @@
             </div>
 
             <div class="tip-box">
-                <strong>Publikasi Instan:</strong> Data diambil dari <code>localStorage</code> dan dikirim ke Cloudflare Worker saat Anda menekan <strong>Publish Website Sekarang</strong>.
+                <strong>Publikasi Instan:</strong> Parameter URL hanya memakai <code>?d=</code> (1 kata domain), sedangkan konten diambil dari <code>localStorage</code>.
             </div>
         </aside>
     </main>
@@ -460,6 +460,7 @@
         const WORKER_PUBLISH_ENDPOINT = 'https://sitenexs-publish.sitenexs.workers.dev/publish';
         const STORAGE_KEY = 'sitenexs_web_builder_state_v3';
         const PUBLISH_SIGNAL_KEY = 'sitenexs_publish_payload';
+        const FALLBACK_IMG = 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=80';
 
         const EMPTY_STATE = {
             domainName: '',
@@ -478,12 +479,13 @@
         let hasIncomingData = false;
         let isPublished = false;
         let publishedUrlValue = '';
+        let cachedHtml = '';
 
         function showToast(text) {
             const toast = document.getElementById('toastMsg');
             toast.textContent = text;
             toast.classList.add('show');
-            setTimeout(() => toast.classList.remove('show'), 2400);
+            setTimeout(() => toast.classList.remove('show'), 2200);
         }
 
         function showError(msg) {
@@ -509,6 +511,14 @@
                 .replace(/"/g, '&quot;');
         }
 
+        // Hindari base64 raksasa yang bikin string HTML membengkak puluhan ribu karakter
+        function sanitizeImgSrc(src) {
+            const val = String(src || '').trim();
+            if (!val) return '';
+            if (val.startsWith('data:')) return FALLBACK_IMG;
+            return val;
+        }
+
         function normalizeIncomingPayload(rawData) {
             if (!rawData || typeof rawData !== 'object') return null;
             const source = rawData.state && typeof rawData.state === 'object' ? rawData.state : rawData;
@@ -517,16 +527,16 @@
                 : (Array.isArray(source.pages) ? source.pages : []);
 
             return {
-                domainName: source.domainName || source.domain || '',
+                domainName: String(source.domainName || source.domain || '').slice(0, 64),
                 domainExt: source.domainExt || '.sitenexs.site',
-                seoTitle: source.seoTitle || '',
-                brand: source.brand || source.brandName || '',
-                navCta: source.navCta || 'Hubungi',
-                contactTitle: source.contactTitle || 'Hubungi Kami',
-                contactDesc: source.contactDesc || '',
-                bottomWaText: source.bottomWaText || 'Chat Sekarang',
+                seoTitle: String(source.seoTitle || '').slice(0, 120),
+                brand: String(source.brand || source.brandName || '').slice(0, 80),
+                navCta: String(source.navCta || 'Hubungi').slice(0, 40),
+                contactTitle: String(source.contactTitle || 'Hubungi Kami').slice(0, 80),
+                contactDesc: String(source.contactDesc || '').slice(0, 200),
+                bottomWaText: String(source.bottomWaText || 'Chat Sekarang').slice(0, 40),
                 currentPageId: source.currentPageId || (pages[0] && pages[0].id) || 'home',
-                sitePages: pages
+                sitePages: pages.slice(0, 10)
             };
         }
 
@@ -537,12 +547,13 @@
                 .replace(/\/.*$/, '')
                 .replace(/\.sitenexs\.site$/i, '')
                 .replace(/[^a-z0-9-]/g, '')
-                .replace(/^-+|-+$/g, '');
+                .replace(/^-+|-+$/g, '')
+                .slice(0, 40);
 
             const ext = state.domainExt || '.sitenexs.site';
             const host = cleanDomain ? `${cleanDomain}${ext}` : '';
             const fullUrl = host ? `https://${host}` : '';
-            return { cleanDomain: cleanDomain || '', ext, host, fullUrl };
+            return { cleanDomain, ext, host, fullUrl };
         }
 
         function syncPublishedLinkVisibility(urlToShow) {
@@ -573,6 +584,7 @@
 
         function renderPublishView(state, foundData) {
             currentState = state;
+            cachedHtml = '';
             hasIncomingData = Boolean(foundData);
 
             const pages = Array.isArray(state.sitePages) ? state.sitePages : [];
@@ -604,9 +616,10 @@
             document.getElementById('snapSeoTitle').textContent = state.seoTitle || state.brand || '-';
         }
 
+        // Ambil 1 parameter saja: ?d=namadomain
         function loadInitialData() {
             const sp = new URLSearchParams(window.location.search);
-            const shortDomain = (sp.get('d') || sp.get('domain_name') || sp.get('domain') || '').trim();
+            const singleParamD = (sp.get('d') || '').trim().slice(0, 40);
 
             if (window.location.search || window.location.hash) {
                 try {
@@ -619,7 +632,7 @@
                 if (raw) {
                     const normalized = normalizeIncomingPayload(JSON.parse(raw));
                     if (normalized) {
-                        if (shortDomain) normalized.domainName = shortDomain;
+                        if (singleParamD) normalized.domainName = singleParamD;
                         return { state: normalized, found: true };
                     }
                 }
@@ -627,9 +640,9 @@
                 console.warn('Gagal membaca localStorage:', err);
             }
 
-            if (shortDomain) {
+            if (singleParamD) {
                 return {
-                    state: { ...EMPTY_STATE, domainName: shortDomain },
+                    state: { ...EMPTY_STATE, domainName: singleParamD },
                     found: true
                 };
             }
@@ -653,60 +666,66 @@
         }
 
         function generateExportedHtml() {
+            if (cachedHtml) return cachedHtml;
+
             const pages = Array.isArray(currentState.sitePages) ? currentState.sitePages : [];
             const pagesHtml = pages.map((p, idx) => {
                 const btnMeta = resolveButtonHref(p, pages);
                 const iconClass = p.actionType === 'url' ? 'fas fa-link' : (p.actionType === 'page' ? '' : 'fab fa-whatsapp');
-                const itemsHtml = (p.items || []).map(it => `
+                const itemsHtml = (p.items || []).slice(0, 12).map(it => {
+                    const safeImg = sanitizeImgSrc(it.img);
+                    return `
                     <div class="card-item">
-                        ${it.img ? `<img src="${escapeHtml(it.img)}" alt="${escapeHtml(it.title)}">` : ''}
+                        ${safeImg ? `<img src="${escapeHtml(safeImg)}" alt="${escapeHtml(it.title)}" loading="lazy">` : ''}
                         <div class="card-body">
                             ${it.title ? `<h3>${escapeHtml(it.title)}</h3>` : ''}
                             ${it.price ? `<div class="price">${escapeHtml(it.price)}</div>` : ''}
                             ${it.desc ? `<p>${escapeHtml(it.desc)}</p>` : ''}
                         </div>
-                    </div>
-                `).join('');
+                    </div>`;
+                }).join('');
 
                 const navTabsHtml = pages.length > 1 ? `
                     <div class="sub-nav">
                         ${pages.map(tab => `
-                            <button type="button" class="${tab.id === p.id ? 'active' : ''}" data-go-page="${tab.id}">${escapeHtml(tab.name)}</button>
+                            <button type="button" class="${tab.id === p.id ? 'active' : ''}" data-go-page="${escapeHtml(tab.id)}">${escapeHtml(tab.name)}</button>
                         `).join('')}
                     </div>
                 ` : '';
 
                 const ctaAttrs = btnMeta.targetPage
-                    ? `data-go-page="${btnMeta.targetPage}"`
+                    ? `data-go-page="${escapeHtml(btnMeta.targetPage)}"`
                     : (btnMeta.external ? `target="_blank" rel="noopener noreferrer"` : '');
 
+                const safeHeroImg = sanitizeImgSrc(p.heroImg);
+
                 return `
-                <section class="page-view" id="view-${p.id}" style="display:${idx === 0 ? 'block' : 'none'}; --theme:${p.themeColor || '#2563eb'};">
+                <section class="page-view" id="view-${escapeHtml(p.id)}" style="display:${idx === 0 ? 'block' : 'none'}; --theme:${escapeHtml(p.themeColor || '#2563eb')};">
                     <header class="site-nav">
                         <div class="brand-box">
                             <span class="logo-badge">${escapeHtml((currentState.brand || 'W').charAt(0).toUpperCase())}</span>
                             <strong>${escapeHtml(currentState.brand || '')}</strong>
                         </div>
-                        <a href="#kontak-${p.id}" class="btn-theme">${escapeHtml(currentState.navCta || 'Hubungi')}</a>
+                        <a href="#kontak-${escapeHtml(p.id)}" class="btn-theme">${escapeHtml(currentState.navCta || 'Hubungi')}</a>
                     </header>
                     ${navTabsHtml}
-                    <div class="hero-box ${p.layout || 'layout-split'}">
+                    <div class="hero-box ${escapeHtml(p.layout || 'layout-split')}">
                         <div class="hero-text">
                             ${p.tag ? `<span class="tag">${escapeHtml(p.tag)}</span>` : ''}
                             <h1>${escapeHtml(p.title || '')}</h1>
                             <p>${escapeHtml(p.desc || '')}</p>
-                            <a href="${btnMeta.href}" class="btn-theme btn-lg" ${ctaAttrs}>
+                            <a href="${escapeHtml(btnMeta.href)}" class="btn-theme btn-lg" ${ctaAttrs}>
                                 ${iconClass ? `<i class="${iconClass}"></i>` : ''}
                                 <span>${escapeHtml(p.cta || 'Hubungi Kami')}</span>
                             </a>
                         </div>
-                        ${p.heroImg ? `<div class="hero-media"><img src="${escapeHtml(p.heroImg)}" alt="${escapeHtml(p.title)}"></div>` : ''}
+                        ${safeHeroImg ? `<div class="hero-media"><img src="${escapeHtml(safeHeroImg)}" alt="${escapeHtml(p.title)}" loading="lazy"></div>` : ''}
                     </div>
                     ${itemsHtml ? `<div class="sec-box"><h2>${escapeHtml(p.sec || '')}</h2><div class="cards-grid">${itemsHtml}</div></div>` : ''}
-                    <div class="contact-box" id="kontak-${p.id}">
+                    <div class="contact-box" id="kontak-${escapeHtml(p.id)}">
                         <h3>${escapeHtml(currentState.contactTitle || 'Hubungi Kami')}</h3>
                         <p>${escapeHtml(currentState.contactDesc || '')}</p>
-                        <a href="${btnMeta.href}" class="btn-theme" ${ctaAttrs}>
+                        <a href="${escapeHtml(btnMeta.href)}" class="btn-theme" ${ctaAttrs}>
                             ${iconClass ? `<i class="${iconClass}"></i>` : ''}
                             <span>${escapeHtml(currentState.bottomWaText || 'Chat Sekarang')}</span>
                         </a>
@@ -717,7 +736,7 @@
                 </section>`;
             }).join('\n');
 
-            return `<!DOCTYPE html>
+            cachedHtml = `<!DOCTYPE html>
 <html lang="id">
 <head>
     <meta charset="UTF-8">
@@ -785,6 +804,7 @@
     <\/script>
 </body>
 </html>`;
+            return cachedHtml;
         }
 
         async function publishToCloudflareWorker(dom, htmlContent) {
@@ -873,6 +893,7 @@
             const blob = new Blob([generateExportedHtml()], { type: 'text/html;charset=utf-8' });
             const url = URL.createObjectURL(blob);
             window.open(url, '_blank', 'noopener');
+            setTimeout(() => URL.revokeObjectURL(url), 10000);
         }
 
         document.getElementById('previewTabBtn').addEventListener('click', openLiveBlobPreview);
@@ -882,7 +903,7 @@
                 showToast('Publish website terlebih dahulu');
                 return;
             }
-            navigator.clipboard.writeText(publishedUrlValue);
+            navigator.clipboard.writeText(publishedUrlValue).catch(() => {});
             showToast('Link website disalin!');
         });
 
@@ -900,8 +921,10 @@
         htmlCodeModal.addEventListener('click', (e) => { if (e.target === htmlCodeModal) closeHtmlCodePopup(); });
 
         document.getElementById('confirmCopyCodeBtn').addEventListener('click', () => {
-            fullHtmlCodeArea.select();
-            navigator.clipboard.writeText(fullHtmlCodeArea.value);
+            const code = fullHtmlCodeArea.value || generateExportedHtml();
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+                navigator.clipboard.writeText(code).catch(() => {});
+            }
             showToast('Seluruh kode HTML disalin!');
         });
 
@@ -914,7 +937,7 @@
             a.href = url;
             a.download = `${slug}-website.html`;
             a.click();
-            URL.revokeObjectURL(url);
+            setTimeout(() => URL.revokeObjectURL(url), 1000);
             showToast(`File ${slug}-website.html diunduh!`);
         });
 
