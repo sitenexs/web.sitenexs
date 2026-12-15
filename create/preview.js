@@ -7,8 +7,10 @@
         }
 
         const activePage = typeof window.getCurrentPage === 'function' ? window.getCurrentPage() : null;
-        const sitePages = Array.isArray(window.sitePages) ? window.sitePages : [];
-        const currentPageId = window.currentPageId || 'home';
+        const sitePages = Array.isArray(window.sitePages) && window.sitePages.length
+            ? window.sitePages
+            : (activePage ? [activePage] : []);
+        const currentPageId = window.currentPageId || (sitePages[0] && sitePages[0].id) || 'home';
         const phoneMockup = document.getElementById('phoneMockup');
         const isDesktopPreview = Boolean(phoneMockup && phoneMockup.classList.contains('desktop-mode'));
 
@@ -45,8 +47,8 @@
             ? window.resolveButtonHref
             : () => '#kontak';
 
-        const brandName = readText('pvBrand') || 'Website';
-        const brandInitial = brandName.charAt(0).toUpperCase();
+        const brandName = readText('pvBrand') || (activePage && activePage.title) || 'Website';
+        const brandInitial = brandName.charAt(0).toUpperCase() || 'W';
         const seoTitle = cleanText(document.getElementById('seoTitle')?.value || '') || brandName;
         const ogDescText = cleanText((activePage && activePage.desc) || readText('pvDesc', true) || seoTitle, true);
         const ogMainImage = (activePage && activePage.heroImg) || document.getElementById('pvHeroImg')?.src || '';
@@ -55,8 +57,8 @@
         const ext = document.getElementById('editDomainExt')?.value || '.sitenexs.site';
         const canonicalUrl = `https://${cleanDomain}${ext}`;
 
-        const contactTitle = readText('pvContactTitle');
-        const contactDesc = readText('pvContactDesc', true);
+        const contactTitle = readText('pvContactTitle') || 'Tertarik & Ingin Bertanya?';
+        const contactDesc = readText('pvContactDesc', true) || 'Klik tombol di bawah untuk terhubung langsung dengan kami.';
 
         const isNavHidden = Boolean(document.getElementById('blockNav')?.classList.contains('feature-hidden'));
         const isNavBtnHidden = Boolean(document.getElementById('pvNavActionBtn')?.classList.contains('feature-hidden'));
@@ -245,8 +247,7 @@
                 ${!isContactHidden ? `
                 <section id="kontak" class="sp-contact-strip">
                     <div style="font-size:0.86rem; font-weight:800; margin-bottom:0.22rem;">${esc(contactTitle)}</div>
-                    <div style="font-size:0.76rem; color:#64748b; margin-bottom:0.6rem;">${esc(contactDesc)}</div>
-                    ${!isBottomBtnHidden && bottomText ? `<a class="sp-cta-small" style="background:${esc(theme)};" href="${esc(bottomHref)}" ${bottomTargetAttr}>${btns.bottom?.actionType === 'wa' ? '<i class="fab fa-whatsapp"></i>' : ''} <span>${esc(bottomText)}</span></a>` : ''}
+                    <div style="font-size:0.76rem; color:#64748b; margin-bottom:0.6rem;">${esc(contactDesc)}</div>${!isBottomBtnHidden && bottomText ? `<a class="sp-cta-small" style="background:${esc(theme)};" href="${esc(bottomHref)}" ${bottomTargetAttr}>${btns.bottom?.actionType === 'wa' ? '<i class="fab fa-whatsapp"></i>' : ''} <span>${esc(bottomText)}</span></a>` : ''}
                 </section>` : ''}
 
                 <footer class="sp-footer">&copy; 2026 ${esc(brandName)} • Dibuat dengan <a href="https://sitenexs.com" target="_blank" rel="noopener noreferrer">sitenexs.com</a></footer>
@@ -404,7 +405,7 @@
     </style>
 </head>
 <body>
-    ${pagesHtml}
+    ${pagesHtml || '<div style="padding:2rem;text-align:center;">Tidak ada halaman untuk ditampilkan.</div>'}
     <script>
         function showPreviewPage(id) {
             document.querySelectorAll('.pv-page').forEach(p => p.style.display = p.id === 'page-' + id ? 'flex' : 'none');
@@ -420,9 +421,21 @@
 </body>
 </html>`;
 
-        const blob = new Blob([htmlOutput], { type: 'text/html;charset=utf-8' });
-        const blobUrl = URL.createObjectURL(blob);
-        window.open(blobUrl, '_blank', 'noopener');
-        setTimeout(() => URL.revokeObjectURL(blobUrl), 15000);
+        const previewWin = window.open('', '_blank');
+        if (!previewWin) {
+            alert('Tab pratinjau diblokir browser. Izinkan pop-up untuk situs ini lalu coba lagi.');
+            return;
+        }
+
+        try {
+            previewWin.document.open();
+            previewWin.document.write(htmlOutput);
+            previewWin.document.close();
+        } catch (_) {
+            const blob = new Blob([htmlOutput], { type: 'text/html;charset=utf-8' });
+            const blobUrl = URL.createObjectURL(blob);
+            previewWin.location.href = blobUrl;
+            setTimeout(() => URL.revokeObjectURL(blobUrl), 15000);
+        }
     };
 })(window, document);
