@@ -2312,7 +2312,7 @@
         }
 
         function persistToLocalStorage(recordUndo = true) {
-            if (isRestoringState) return;
+            if (isRestoringState) return false;
             exposePreviewGlobals();
             const currentSnapshot = JSON.stringify(buildFullBuilderState());
             if (recordUndo && lastCommittedSnapshot && lastCommittedSnapshot !== currentSnapshot) {
@@ -2320,11 +2320,17 @@
                 if (undoStack.length > 40) undoStack.shift();
                 updateUndoAvailability();
             }
-            lastCommittedSnapshot = currentSnapshot;
             try {
                 localStorage.setItem(STORAGE_KEY, currentSnapshot);
+                lastCommittedSnapshot = currentSnapshot;
                 flashSaveIndicator();
-            } catch (_) {}
+                return true;
+            } catch (_) {
+                if (saveIndicator) {
+                    saveIndicator.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Memori Penuh';
+                }
+                return false;
+            }
         }
 
         function scheduleTextAutoSave() {
@@ -2334,7 +2340,11 @@
             try {
                 localStorage.setItem(STORAGE_KEY, immediateState);
                 flashSaveIndicator();
-            } catch (_) {}
+            } catch (_) {
+                if (saveIndicator) {
+                    saveIndicator.innerHTML = '<i class="fas fa-exclamation-triangle"></i> Memori Penuh';
+                }
+            }
 
             clearTimeout(typingSnapshotTimer);
             typingSnapshotTimer = setTimeout(() => {
@@ -3207,8 +3217,8 @@
         document.getElementById('applyCropBtn').addEventListener('click', () => {
             if (!cropState.img) return;
             const exportCanvas = document.createElement('canvas');
-            const maxOutWidth = 760;
-            const scaleOut = Math.min(2.4, maxOutWidth / cropCanvas.width);
+            const maxOutWidth = 540;
+            const scaleOut = Math.min(1.8, maxOutWidth / cropCanvas.width);
             exportCanvas.width = Math.round(cropCanvas.width * scaleOut);
             exportCanvas.height = Math.round(cropCanvas.height * scaleOut);
             const eCtx = exportCanvas.getContext('2d');
@@ -3230,7 +3240,7 @@
             eCtx.drawImage(cropState.img, -cropState.img.width / 2, -cropState.img.height / 2);
             eCtx.restore();
 
-            const finalDataUrl = exportCanvas.toDataURL('image/jpeg', 0.78);
+            const finalDataUrl = exportCanvas.toDataURL('image/jpeg', 0.62);
             if (cropState.targetType === 'hero') {
                 document.getElementById('pvHeroImg').src = finalDataUrl;
                 getCurrentPage().heroImg = finalDataUrl;
@@ -3393,13 +3403,15 @@
                 editDomainName.focus();
                 return;
             }
-            persistToLocalStorage(false);
             const fullState = buildFullBuilderState();
+            const serialized = JSON.stringify(fullState);
             try {
-                const serialized = JSON.stringify(fullState);
                 localStorage.setItem(STORAGE_KEY, serialized);
                 localStorage.setItem(PUBLISH_SIGNAL_KEY, serialized);
-            } catch (_) {}
+            } catch (_) {
+                alert('Data terlalu besar untuk disimpan (' + Math.round(serialized.length / 1024) + ' KB). Kurangi jumlah foto yang diunggah lalu coba Publish lagi.');
+                return;
+            }
 
             window.location.href = `/publish?d=${encodeURIComponent(clean)}`;
         });
