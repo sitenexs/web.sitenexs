@@ -29,13 +29,22 @@
             --text-main: #0f172a;
             --text-muted: #64748b;
             --border-subtle: #e2e8f0;
-            --transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+            --transition: all 0.28s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
+        /* Sembunyikan semua batang scroll secara global namun tetap bisa digulir */
         * {
             margin: 0;
             padding: 0;
             box-sizing: border-box;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+        }
+
+        *::-webkit-scrollbar {
+            display: none;
+            width: 0;
+            height: 0;
         }
 
         html, body {
@@ -50,6 +59,48 @@
         body {
             display: flex;
             flex-direction: column;
+            animation: fadeInApp 0.45s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes fadeInApp {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        /* Keyframes Animasi Website */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(16px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes scaleInSoft {
+            from {
+                opacity: 0;
+                transform: scale(0.95);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes pulseGlow {
+            0%, 100% {
+                box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
+            }
+            50% {
+                box-shadow: 0 8px 20px rgba(37, 99, 235, 0.26);
+            }
+        }
+
+        .anim-page-switch {
+            animation: fadeInUp 0.38s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         /* Top Builder Header */
@@ -93,6 +144,7 @@
             border-color: var(--primary);
             color: var(--primary);
             background: var(--primary-light);
+            transform: translateX(-2px);
         }
 
         .domain-badge-header {
@@ -193,6 +245,10 @@
             white-space: nowrap;
         }
 
+        .btn:active {
+            transform: scale(0.96);
+        }
+
         .btn-outline {
             background: #ffffff;
             border-color: var(--border-subtle);
@@ -290,6 +346,7 @@
             box-shadow: 0 4px 12px rgba(15, 23, 42, 0.12);
             text-align: center;
             max-width: 94vw;
+            animation: fadeInUp 0.5s ease;
         }
 
         /* Page Switcher Bar (Jika user membuat lebih dari 1 halaman) */
@@ -305,6 +362,7 @@
             max-width: 94vw;
             overflow-x: auto;
             box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+            animation: scaleInSoft 0.3s ease;
         }
 
         .page-switcher-bar.visible {
@@ -314,7 +372,7 @@
         .page-tab-btn {
             border: none;
             background: transparent;
-            padding: 0.28rem 0.7rem;
+            padding: 0.28rem 0.75rem;
             border-radius: 50px;
             font-family: inherit;
             font-size: 0.72rem;
@@ -328,9 +386,15 @@
             transition: var(--transition);
         }
 
+        .page-tab-btn:hover:not(.active) {
+            background: #f1f5f9;
+            color: #0f172a;
+        }
+
         .page-tab-btn.active {
             background: var(--primary);
             color: #ffffff;
+            box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
         }
 
         /* =========================================================
@@ -356,7 +420,7 @@
                 inset 0 0 0 2px #334155,
                 inset 0 0 0 4px #020617;
             position: relative;
-            transition: transform 0.25s ease, box-shadow 0.25s ease;
+            transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.3s ease;
         }
 
         .phone-mockup::before {
@@ -468,6 +532,7 @@
             justify-content: center;
             cursor: pointer;
             flex-shrink: 0;
+            transition: var(--transition);
         }
 
         .browser-top-icon:hover {
@@ -490,6 +555,11 @@
             gap: 0.35rem;
             overflow: hidden;
             cursor: pointer;
+            transition: var(--transition);
+        }
+
+        .phone-url-pill:hover {
+            border-color: var(--primary);
         }
 
         .phone-url-left {
@@ -506,7 +576,7 @@
             white-space: nowrap;
         }
 
-        /* Scrollable Viewport */
+        /* Scrollable Viewport Tanpa Batang Scroll */
         .phone-viewport {
             flex: 1;
             overflow-y: auto;
@@ -514,15 +584,14 @@
             -webkit-overflow-scrolling: touch;
             overscroll-behavior-y: auto;
             touch-action: pan-y;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
         }
 
         .phone-viewport::-webkit-scrollbar {
-            width: 4px;
-        }
-
-        .phone-viewport::-webkit-scrollbar-thumb {
-            background: rgba(100, 116, 139, 0.45);
-            border-radius: 4px;
+            display: none;
+            width: 0;
+            height: 0;
         }
 
         /* =========================================================
@@ -574,6 +643,11 @@
         .dock-btn i {
             font-size: 0.86rem;
             color: var(--primary);
+            transition: transform 0.2s ease;
+        }
+
+        .dock-btn:hover:not(:disabled) i {
+            transform: translateY(-2px);
         }
 
         .dock-btn:hover:not(:disabled), .dock-btn.active {
@@ -628,7 +702,7 @@
             transform: translate(-50%, 130%);
             opacity: 0;
             visibility: hidden;
-            transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+            transition: all 0.32s cubic-bezier(0.16, 1, 0.3, 1);
             z-index: 115;
             max-height: 72dvh;
             overflow-y: auto;
@@ -658,6 +732,15 @@
             gap: 0.4rem;
         }
 
+        .sheet-page-badge {
+            font-size: 0.65rem;
+            font-weight: 700;
+            background: var(--primary-light);
+            color: var(--primary);
+            padding: 0.15rem 0.5rem;
+            border-radius: 50px;
+        }
+
         .sheet-close {
             width: 30px;
             height: 30px;
@@ -669,6 +752,12 @@
             display: inline-flex;
             align-items: center;
             justify-content: center;
+            transition: var(--transition);
+        }
+
+        .sheet-close:hover {
+            background: #e2e8f0;
+            color: #0f172a;
         }
 
         /* Option Cards di dalam Bottom Sheet */
@@ -692,6 +781,7 @@
             font-weight: 700;
             color: #64748b;
             cursor: pointer;
+            transition: var(--transition);
         }
 
         .sheet-goal-btn.active {
@@ -761,6 +851,11 @@
             transition: var(--transition);
         }
 
+        .design-choice-card:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 14px rgba(15, 23, 42, 0.08);
+        }
+
         .design-choice-card.active {
             border-color: var(--primary);
             background: var(--primary-light);
@@ -812,6 +907,10 @@
             transition: var(--transition);
         }
 
+        .profile-shape-card:hover {
+            transform: translateY(-2px);
+        }
+
         .profile-shape-card.active {
             border-color: var(--primary);
             background: var(--primary-light);
@@ -827,6 +926,7 @@
             justify-content: center;
             color: var(--primary);
             font-size: 1rem;
+            transition: var(--transition);
         }
 
         .profile-shape-card.active .shape-preview-icon {
@@ -861,6 +961,10 @@
             font-weight: 700;
             color: #0f172a;
             transition: var(--transition);
+        }
+
+        .theme-color-card:hover {
+            transform: translateY(-2px);
         }
 
         .theme-color-card.active {
@@ -943,6 +1047,11 @@
             cursor: pointer;
             overflow: hidden;
             border-radius: 12px;
+            transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s ease;
+        }
+
+        .editable-img-wrap:hover img {
+            transform: scale(1.04);
         }
 
         .editable-img-wrap:hover .img-tap-overlay {
@@ -975,12 +1084,13 @@
         }
 
         /* =========================================================
-           DESAIN & TATA LETAK WEBSITE DI DALAM PREVIEW
+           DESAIN, ANIMASI & TATA LETAK WEBSITE DI DALAM PREVIEW
            ========================================================= */
         .site-preview-canvas {
             --site-theme: #d97706;
             color: #0f172a;
             background: #ffffff;
+            transition: background-color 0.35s ease;
         }
 
         .sp-nav {
@@ -990,6 +1100,7 @@
             justify-content: space-between;
             border-bottom: 1px solid #f1f5f9;
             background: rgba(255, 255, 255, 0.96);
+            backdrop-filter: blur(8px);
             position: sticky;
             top: 0;
             z-index: 5;
@@ -1015,6 +1126,11 @@
             align-items: center;
             justify-content: center;
             flex-shrink: 0;
+            transition: background-color 0.35s ease, transform 0.3s ease;
+        }
+
+        .sp-logo-dot:hover {
+            transform: rotate(-6deg) scale(1.08);
         }
 
         .sp-brand {
@@ -1040,15 +1156,42 @@
             align-items: center;
             gap: 0.3rem;
             cursor: pointer;
+            transition: background-color 0.35s ease, transform 0.25s ease, box-shadow 0.25s ease;
         }
 
-        /* Bentuk Profil / Hero Variants */
+        .sp-cta-small:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 14px rgba(15, 23, 42, 0.16);
+        }
+
+        /* Bentuk Profil / Hero Variants + Animasi Masuk Bertahap */
         .sp-hero {
             padding: 1.15rem 0.95rem;
             background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%);
             display: flex;
             flex-direction: column;
             gap: 0.9rem;
+            transition: all 0.35s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .sp-hero .sp-tag {
+            animation: fadeInUp 0.45s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        .sp-hero .sp-title {
+            animation: fadeInUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.06s both;
+        }
+
+        .sp-hero .sp-desc {
+            animation: fadeInUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
+        }
+
+        .sp-hero .sp-hero-btn {
+            animation: fadeInUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.18s both, pulseGlow 3.2s infinite ease-in-out 1s;
+        }
+
+        .sp-hero .editable-img-wrap {
+            animation: scaleInSoft 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.12s both;
         }
 
         .phone-mockup.desktop-mode .sp-hero.layout-split {
@@ -1124,6 +1267,7 @@
             padding: 0.22rem 0.6rem;
             border-radius: 50px;
             margin-bottom: 0.45rem;
+            transition: color 0.35s ease, background-color 0.35s ease;
         }
 
         .sp-hero.layout-banner .sp-tag {
@@ -1165,6 +1309,12 @@
             box-shadow: 0 4px 10px rgba(15, 23, 42, 0.12);
             cursor: pointer;
             position: relative;
+            transition: background-color 0.35s ease, transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease;
+        }
+
+        .sp-hero-btn:hover {
+            transform: translateY(-2px) scale(1.02);
+            box-shadow: 0 8px 18px rgba(15, 23, 42, 0.18);
         }
 
         .btn-action-gear {
@@ -1177,11 +1327,12 @@
             justify-content: center;
             font-size: 0.62rem;
             margin-left: 0.15rem;
-            transition: background 0.15s ease;
+            transition: background 0.15s ease, transform 0.25s ease;
         }
 
         .sp-hero-btn:hover .btn-action-gear {
             background: rgba(0, 0, 0, 0.35);
+            transform: rotate(45deg);
         }
 
         .sp-hero-img {
@@ -1189,6 +1340,7 @@
             height: 155px;
             object-fit: cover;
             display: block;
+            transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         .phone-mockup.desktop-mode .sp-hero-img {
@@ -1210,6 +1362,7 @@
             font-weight: 800;
             margin-bottom: 0.8rem;
             text-align: center;
+            animation: fadeInUp 0.5s ease both;
         }
 
         .sp-cards {
@@ -1232,6 +1385,19 @@
             display: flex;
             flex-direction: column;
             position: relative;
+            transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.32s ease, border-color 0.32s ease;
+            animation: fadeInUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+        }
+
+        .sp-item-card:nth-child(1) { animation-delay: 0.05s; }
+        .sp-item-card:nth-child(2) { animation-delay: 0.12s; }
+        .sp-item-card:nth-child(3) { animation-delay: 0.19s; }
+        .sp-item-card:nth-child(4) { animation-delay: 0.26s; }
+
+        .sp-item-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(15, 23, 42, 0.09);
+            border-color: #cbd5e1;
         }
 
         .sp-delete-card-btn {
@@ -1251,6 +1417,12 @@
             align-items: center;
             justify-content: center;
             box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+            transition: transform 0.2s ease, background 0.2s ease;
+        }
+
+        .sp-delete-card-btn:hover {
+            transform: scale(1.1);
+            background: #b91c1c;
         }
 
         .sp-item-card .editable-img-wrap {
@@ -1263,6 +1435,7 @@
             object-fit: cover;
             background: #f1f5f9;
             display: block;
+            transition: transform 0.45s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         .sp-item-body {
@@ -1281,6 +1454,7 @@
             font-weight: 700;
             color: var(--site-theme);
             margin-bottom: 0.25rem;
+            transition: color 0.35s ease;
         }
 
         .sp-item-desc {
@@ -1311,6 +1485,7 @@
         .sp-add-item-inline:hover {
             border-color: var(--primary);
             background: var(--primary-light);
+            transform: translateY(-1px);
         }
 
         .sp-contact-strip {
@@ -1320,6 +1495,11 @@
             background: #f8fafc;
             border: 1px solid #e2e8f0;
             text-align: center;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .sp-contact-strip:hover {
+            box-shadow: 0 8px 20px rgba(15, 23, 42, 0.05);
         }
 
         .sp-footer {
@@ -1362,6 +1542,7 @@
             border-radius: 9px;
             font-family: inherit;
             font-size: 0.82rem;
+            transition: border-color 0.2s ease;
         }
 
         .sheet-input:focus {
@@ -1384,6 +1565,7 @@
 
         .modal-backdrop.active {
             display: flex;
+            animation: fadeInApp 0.25s ease;
         }
 
         .modal-card {
@@ -1394,6 +1576,7 @@
             padding: 1.75rem 1.35rem;
             text-align: center;
             box-shadow: 0 25px 50px rgba(0, 0, 0, 0.25);
+            animation: scaleInSoft 0.3s cubic-bezier(0.16, 1, 0.3, 1);
         }
 
         .modal-icon {
@@ -1536,7 +1719,7 @@
                         </button>
                     </div>
 
-                    <!-- Scrollable Website Content -->
+                    <!-- Scrollable Website Content (Tanpa Batang Scroll) -->
                     <div class="phone-viewport" id="phoneViewport">
                         <div class="site-preview-canvas" id="siteCanvas">
                             <nav class="sp-nav" data-feature-name="Header Navigasi">
@@ -1553,7 +1736,6 @@
                                     <h1 class="sp-title editable-text" id="pvTitle" data-feature-label="Judul Utama" contenteditable="true" spellcheck="false">Nikmati Seduhan Kopi Terbaik Setiap Hari</h1>
                                     <p class="sp-desc editable-text" id="pvDesc" data-feature-label="Deskripsi Utama" contenteditable="true" spellcheck="false">Biji kopi pilihan langsung dari petani lokal, disangrai segar dan disajikan hangat untuk menemani aktivitas Anda.</p>
 
-                                    <!-- Tombol Utama Tanpa Nomor WA & Teks Tetap Bisa Diedit -->
                                     <div class="sp-hero-btn" id="pvHeroActionBtn" data-action-button="true" title="Ketuk tombol untuk atur tujuan, atau ketuk teks untuk mengubah tulisan">
                                         <i class="fab fa-whatsapp" id="pvCtaIcon"></i>
                                         <span class="editable-text" id="pvCtaText" data-feature-label="Tombol Utama" contenteditable="true" spellcheck="false">Pesan via WhatsApp</span>
@@ -1601,10 +1783,13 @@
          ========================================================= -->
     <div class="external-sheet-backdrop" id="sheetBackdrop" onclick="closeAllSheets()"></div>
 
-    <!-- SHEET 1: PILIH DESIGN WEBSITE -->
+    <!-- SHEET 1: PILIH DESIGN WEBSITE (BERLAKU PER HALAMAN AKTIF) -->
     <div class="external-bottom-sheet" id="sheetDesign">
         <div class="sheet-header">
-            <span class="sheet-title"><i class="fas fa-palette" style="color: var(--primary);"></i> Pilih Desain Website</span>
+            <span class="sheet-title">
+                <i class="fas fa-palette" style="color: var(--primary);"></i> Pilih Desain
+                <span class="sheet-page-badge" id="badgePageDesign">Beranda</span>
+            </span>
             <button type="button" class="sheet-close" onclick="closeAllSheets()"><i class="fas fa-times"></i></button>
         </div>
         <div class="sheet-goal-tabs">
@@ -1614,10 +1799,13 @@
         <div class="design-grid-options" id="designGridOptions"></div>
     </div>
 
-    <!-- SHEET 2: PILIH BENTUK PROFIL / HEADER -->
+    <!-- SHEET 2: PILIH BENTUK PROFIL / HEADER (BERLAKU PER HALAMAN AKTIF) -->
     <div class="external-bottom-sheet" id="sheetProfileShape">
         <div class="sheet-header">
-            <span class="sheet-title"><i class="fas fa-user-circle" style="color: var(--primary);"></i> Pilih Bentuk Profil & Header</span>
+            <span class="sheet-title">
+                <i class="fas fa-user-circle" style="color: var(--primary);"></i> Bentuk Profil
+                <span class="sheet-page-badge" id="badgePageShape">Beranda</span>
+            </span>
             <button type="button" class="sheet-close" onclick="closeAllSheets()"><i class="fas fa-times"></i></button>
         </div>
         <div class="profile-shape-grid" id="profileShapeGrid">
@@ -1636,10 +1824,13 @@
         </div>
     </div>
 
-    <!-- SHEET 3: PILIH WARNA TEMA -->
+    <!-- SHEET 3: PILIH WARNA TEMA (BERLAKU PER HALAMAN AKTIF) -->
     <div class="external-bottom-sheet" id="sheetColor">
         <div class="sheet-header">
-            <span class="sheet-title"><i class="fas fa-fill-drip" style="color: var(--primary);"></i> Pilih Warna Tema</span>
+            <span class="sheet-title">
+                <i class="fas fa-fill-drip" style="color: var(--primary);"></i> Warna Tema
+                <span class="sheet-page-badge" id="badgePageColor">Beranda</span>
+            </span>
             <button type="button" class="sheet-close" onclick="closeAllSheets()"><i class="fas fa-times"></i></button>
         </div>
         <div class="theme-color-grid" id="themeColorGrid">
@@ -1816,7 +2007,7 @@
     </div>
 
     <script>
-        const STORAGE_KEY = 'sitenexs_web_builder_state_v1';
+        const STORAGE_KEY = 'sitenexs_web_builder_state_v2';
 
         // Data 6 Template Desain (Bisnis & Portofolio)
         const TEMPLATES = [
@@ -1948,7 +2139,6 @@
         const rawParamTpl = params.get('template');
         const paramTpl = rawParamTpl || (paramGoal === 'portofolio' ? 'kreator' : 'kafe');
 
-        let activeTemplateId = paramTpl;
         let activeDesignGoalFilter = paramGoal;
         let siteItems = [];
         let activeItemImageIndex = null;
@@ -1956,20 +2146,25 @@
         let isRestoringState = false;
 
         // =========================================================
-        // SISTEM MULTI-HALAMAN & STATE
+        // SISTEM MULTI-HALAMAN DENGAN DESAIN, PROFIL & TEMA TERSENDIRI
         // =========================================================
+        const defaultTplObj = TEMPLATES.find(t => t.id === paramTpl) || TEMPLATES[0];
+
         let sitePages = [
             {
                 id: 'home',
                 name: 'Beranda',
                 slug: 'home',
-                tag: 'Kedai Kopi & Roastery',
-                title: 'Nikmati Seduhan Kopi Terbaik Setiap Hari',
-                desc: 'Biji kopi pilihan langsung dari petani lokal, disangrai segar dan disajikan hangat untuk menemani aktivitas Anda.',
-                cta: 'Pesan via WhatsApp',
-                heroImg: 'https://images.unsplash.com/photo-1554118811-1e0d58224f24?auto=format&fit=crop&w=800&q=80',
-                sec: 'Menu Favorit Kami',
-                items: [],
+                templateId: defaultTplObj.id,
+                layout: defaultTplObj.layout,
+                themeColor: defaultTplObj.color,
+                tag: defaultTplObj.tag,
+                title: defaultTplObj.title,
+                desc: defaultTplObj.desc,
+                cta: defaultTplObj.cta,
+                heroImg: defaultTplObj.img,
+                sec: defaultTplObj.sec,
+                items: JSON.parse(JSON.stringify(defaultTplObj.items)),
                 actionType: 'wa', // 'wa' | 'url' | 'page'
                 waNumber: '6281234567890',
                 waMessage: 'Halo, saya tertarik dengan info di website Anda.',
@@ -1995,6 +2190,15 @@
             page.items = JSON.parse(JSON.stringify(siteItems));
         }
 
+        function updateActivePageBadges() {
+            const page = getCurrentPage();
+            const label = page ? page.name : 'Beranda';
+            ['badgePageDesign', 'badgePageShape', 'badgePageColor'].forEach(id => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = label;
+            });
+        }
+
         // =========================================================
         // AUTO-SAVE LOCALSTORAGE & SNAPSHOT UNDO
         // =========================================================
@@ -2013,12 +2217,8 @@
         function buildFullBuilderState() {
             saveCurrentDOMToPageState();
             const hiddenIds = Array.from(document.querySelectorAll('.feature-hidden[id]')).map(el => el.id);
-            const activeLayout = ['layout-split', 'layout-center', 'layout-banner'].find(c =>
-                document.getElementById('pvHeroSection').classList.contains(c)
-            ) || 'layout-split';
 
             return {
-                activeTemplateId,
                 activeDesignGoalFilter,
                 hasUserEditedBrand,
                 domainName: document.getElementById('editDomainName').value,
@@ -2029,8 +2229,6 @@
                 contactTitle: document.getElementById('pvContactTitle').textContent,
                 contactDesc: document.getElementById('pvContactDesc').textContent,
                 bottomWaText: document.getElementById('pvBottomWaText').textContent,
-                themeColor: getComputedStyle(document.getElementById('siteCanvas')).getPropertyValue('--site-theme').trim() || '#d97706',
-                heroLayout: activeLayout,
                 hiddenIds,
                 sitePages: JSON.parse(JSON.stringify(sitePages)),
                 currentPageId
@@ -2086,7 +2284,6 @@
 
         function scheduleTextAutoSave() {
             if (isRestoringState) return;
-            // Langsung simpan ke localStorage setiap 1 karakter berubah
             const immediateState = JSON.stringify(buildFullBuilderState());
             try {
                 localStorage.setItem(STORAGE_KEY, immediateState);
@@ -2095,7 +2292,6 @@
                 console.warn('Gagal menyimpan ke localStorage:', err);
             }
 
-            // Catat titik undo setelah jeda ketikan 650ms agar 1 kata/frasa jadi 1 langkah undo
             clearTimeout(typingSnapshotTimer);
             typingSnapshotTimer = setTimeout(() => {
                 if (lastCommittedSnapshot && lastCommittedSnapshot !== immediateState) {
@@ -2107,11 +2303,17 @@
             }, 650);
         }
 
+        function triggerPageSwitchAnimation() {
+            const canvas = document.getElementById('siteCanvas');
+            canvas.classList.remove('anim-page-switch');
+            void canvas.offsetWidth;
+            canvas.classList.add('anim-page-switch');
+        }
+
         function applyFullBuilderState(state, saveAfterApply = true) {
             if (!state) return;
             isRestoringState = true;
 
-            activeTemplateId = state.activeTemplateId || paramTpl;
             activeDesignGoalFilter = state.activeDesignGoalFilter || paramGoal;
             hasUserEditedBrand = Boolean(state.hasUserEditedBrand);
 
@@ -2134,13 +2336,13 @@
             document.getElementById('pvBottomWaText').textContent = state.bottomWaText || 'Chat Sekarang';
             updateBrandInitial(state.brand || 'Kopi Nusantara');
 
-            setThemeColor(state.themeColor || '#d97706', false);
-            setHeroLayout(state.heroLayout || 'layout-split', false);
-
             sitePages = Array.isArray(state.sitePages) && state.sitePages.length > 0 ? state.sitePages : sitePages;
             currentPageId = sitePages.some(p => p.id === state.currentPageId) ? state.currentPageId : sitePages[0].id;
 
             const activePage = getCurrentPage();
+            setThemeColor(activePage.themeColor || '#d97706', false);
+            setHeroLayout(activePage.layout || 'layout-split', false);
+
             document.getElementById('pvTag').textContent = activePage.tag;
             document.getElementById('pvTitle').textContent = activePage.title;
             document.getElementById('pvDesc').textContent = activePage.desc;
@@ -2152,8 +2354,11 @@
             renderPreviewCards();
             syncButtonActionUI(activePage);
             renderPageSwitcher();
+            updateActivePageBadges();
             syncDomainUI(false, false);
 
+            const pageTpl = TEMPLATES.find(t => t.id === activePage.templateId);
+            if (pageTpl) activeDesignGoalFilter = pageTpl.goal;
             sheetGoalBtns.forEach(b => b.classList.toggle('active', b.dataset.goal === activeDesignGoalFilter));
             renderDesignChoices();
 
@@ -2204,18 +2409,23 @@
                 editDomainExt.value = paramExt;
             }
 
+            const freshTpl = TEMPLATES.find(t => t.id === paramTpl) || TEMPLATES[0];
+
             sitePages = [
                 {
                     id: 'home',
                     name: 'Beranda',
                     slug: 'home',
-                    tag: '',
-                    title: '',
-                    desc: '',
-                    cta: '',
-                    heroImg: '',
-                    sec: '',
-                    items: [],
+                    templateId: freshTpl.id,
+                    layout: freshTpl.layout,
+                    themeColor: freshTpl.color,
+                    tag: freshTpl.tag,
+                    title: freshTpl.title,
+                    desc: freshTpl.desc,
+                    cta: freshTpl.cta,
+                    heroImg: freshTpl.img,
+                    sec: freshTpl.sec,
+                    items: JSON.parse(JSON.stringify(freshTpl.items)),
                     actionType: 'wa',
                     waNumber: '6281234567890',
                     waMessage: 'Halo, saya tertarik dengan info di website Anda.',
@@ -2234,6 +2444,7 @@
             selectDesignTemplate(paramTpl, Boolean(paramDomain), false);
             syncButtonActionUI(getCurrentPage());
             renderPageSwitcher();
+            updateActivePageBadges();
             syncDomainUI(false, false);
             isRestoringState = false;
 
@@ -2302,6 +2513,10 @@
             currentPageId = targetId;
             const page = getCurrentPage();
 
+            // Terapkan desain, bentuk profil, dan warna tema milik halaman ini sendiri
+            setThemeColor(page.themeColor || '#d97706', false);
+            setHeroLayout(page.layout || 'layout-split', false);
+
             document.getElementById('pvTag').textContent = page.tag;
             document.getElementById('pvTitle').textContent = page.title;
             document.getElementById('pvDesc').textContent = page.desc;
@@ -2309,11 +2524,20 @@
             document.getElementById('pvHeroImg').src = page.heroImg;
             document.getElementById('pvSecHeading').textContent = page.sec;
 
+            const pageTpl = TEMPLATES.find(t => t.id === page.templateId);
+            if (pageTpl) {
+                activeDesignGoalFilter = pageTpl.goal;
+                sheetGoalBtns.forEach(b => b.classList.toggle('active', b.dataset.goal === activeDesignGoalFilter));
+            }
+            renderDesignChoices();
+
             siteItems = JSON.parse(JSON.stringify(page.items));
             renderPreviewCards();
             syncButtonActionUI(page);
             renderPageSwitcher();
+            updateActivePageBadges();
             syncDomainUI(false, false);
+            triggerPageSwitchAnimation();
             persistToLocalStorage(false);
         };
 
@@ -2353,7 +2577,6 @@
 
         function syncButtonIcon(type) {
             if (type === 'page') {
-                // Saat tujuan link adalah buat halaman / halaman internal, hilangkan ikon
                 pvCtaIcon.style.display = 'none';
                 pvBottomCtaIcon.style.display = 'none';
             } else if (type === 'url') {
@@ -2439,6 +2662,9 @@
                 id: newId,
                 name: rawTitle,
                 slug: slug,
+                templateId: currentPage.templateId || 'kafe',
+                layout: currentPage.layout || 'layout-split',
+                themeColor: currentPage.themeColor || '#2563eb',
                 tag: 'Halaman • ' + rawTitle,
                 title: rawTitle,
                 desc: 'Jelaskan informasi lengkap mengenai ' + rawTitle + ' di halaman ini. Ketuk teks untuk mengedit.',
@@ -2523,7 +2749,7 @@
                 brandEl.classList.remove('feature-hidden');
                 brandEl.textContent = derivedBrand;
                 updateBrandInitial(derivedBrand);
-                const activeTpl = TEMPLATES.find(t => t.id === activeTemplateId) || TEMPLATES[0];
+                const activeTpl = TEMPLATES.find(t => t.id === (page ? page.templateId : paramTpl)) || TEMPLATES[0];
                 document.getElementById('seoTitle').value = `${derivedBrand} - ${activeTpl.tag}`;
             }
 
@@ -2569,6 +2795,7 @@
         const allDockBtns = document.querySelectorAll('.dock-btn');
 
         window.openSheet = function (sheetId) {
+            updateActivePageBadges();
             allSheets.forEach(s => s.classList.toggle('active', s.id === sheetId));
             allDockBtns.forEach(b => b.classList.toggle('active', b.dataset.target === sheetId));
             sheetBackdrop.classList.add('active');
@@ -2589,14 +2816,16 @@
             sheetBackdrop.classList.remove('active');
         };
 
-        // Render Pilihan Desain di Sheet Desain
+        // Render Pilihan Desain di Sheet Desain (Menandai desain aktif halaman saat ini)
         const designGridOptions = document.getElementById('designGridOptions');
         const sheetGoalBtns = document.querySelectorAll('.sheet-goal-btn');
 
         function renderDesignChoices() {
+            const page = getCurrentPage();
+            const currentTplId = page ? page.templateId : paramTpl;
             const filtered = TEMPLATES.filter(t => t.goal === activeDesignGoalFilter);
             designGridOptions.innerHTML = filtered.map(tpl => `
-                <button type="button" class="design-choice-card ${tpl.id === activeTemplateId ? 'active' : ''}" onclick="selectDesignTemplate('${tpl.id}')">
+                <button type="button" class="design-choice-card ${tpl.id === currentTplId ? 'active' : ''}" onclick="selectDesignTemplate('${tpl.id}')">
                     <img src="${tpl.img}" alt="${tpl.name}">
                     <div class="design-choice-info">
                         <div class="design-choice-tag">${tpl.badge}</div>
@@ -2616,15 +2845,23 @@
 
         window.selectDesignTemplate = function (tplId, useCustomDomainBrand = false, shouldSave = true) {
             const tpl = TEMPLATES.find(t => t.id === tplId) || TEMPLATES[0];
-            activeTemplateId = tpl.id;
+            const page = getCurrentPage();
+            page.templateId = tpl.id;
+            page.layout = tpl.layout;
+            page.themeColor = tpl.color;
             activeDesignGoalFilter = tpl.goal;
-
-            const customBrand = useCustomDomainBrand && paramDomain ? formatDomainToBrand(paramDomain) : '';
-            const finalBrand = customBrand || tpl.brand;
 
             document.querySelectorAll('.feature-hidden').forEach(el => el.classList.remove('feature-hidden'));
 
-            document.getElementById('pvBrand').textContent = finalBrand;
+            // Nama brand utama & judul SEO hanya diubah jika berada di halaman Beranda ('home')
+            if (page.id === 'home') {
+                const customBrand = useCustomDomainBrand && paramDomain ? formatDomainToBrand(paramDomain) : '';
+                const finalBrand = customBrand || tpl.brand;
+                document.getElementById('pvBrand').textContent = finalBrand;
+                document.getElementById('seoTitle').value = `${finalBrand} - ${tpl.tag}`;
+                updateBrandInitial(finalBrand);
+            }
+
             document.getElementById('pvTag').textContent = tpl.tag;
             document.getElementById('pvTitle').textContent = tpl.title;
             document.getElementById('pvDesc').textContent = tpl.desc;
@@ -2632,42 +2869,44 @@
             document.getElementById('inputBtnText').value = tpl.cta;
             document.getElementById('pvSecHeading').textContent = tpl.sec;
             document.getElementById('pvHeroImg').src = tpl.img;
-            document.getElementById('seoTitle').value = `${finalBrand} - ${tpl.tag}`;
 
-            updateBrandInitial(finalBrand);
             setHeroLayout(tpl.layout, false);
             setThemeColor(tpl.color, false);
 
             siteItems = JSON.parse(JSON.stringify(tpl.items));
             renderPreviewCards();
-
             saveCurrentDOMToPageState();
+            triggerPageSwitchAnimation();
 
             sheetGoalBtns.forEach(b => b.classList.toggle('active', b.dataset.goal === activeDesignGoalFilter));
             renderDesignChoices();
 
-            if (shouldSave) persistToLocalStorage(true, `Desain "${tpl.name}" diterapkan`);
+            if (shouldSave) persistToLocalStorage(true, `Desain "${tpl.name}" diterapkan ke ${page.name}`);
         };
 
-        // Pilih Bentuk Profil / Header
+        // Pilih Bentuk Profil / Header (Per Halaman)
         const profileShapeCards = document.querySelectorAll('.profile-shape-card');
         function setHeroLayout(layoutClass, shouldSave = true) {
+            const page = getCurrentPage();
+            if (page) page.layout = layoutClass;
             pvHeroSection.classList.remove('layout-split', 'layout-center', 'layout-banner');
             pvHeroSection.classList.add(layoutClass);
             profileShapeCards.forEach(c => c.classList.toggle('active', c.dataset.layout === layoutClass));
-            if (shouldSave) persistToLocalStorage(true);
+            if (shouldSave) persistToLocalStorage(true, `Bentuk profil ${page ? page.name : ''} diubah`);
         }
 
         profileShapeCards.forEach(card => {
             card.addEventListener('click', () => setHeroLayout(card.dataset.layout, true));
         });
 
-        // Pilih Warna Tema
+        // Pilih Warna Tema (Per Halaman)
         const themeColorCards = document.querySelectorAll('.theme-color-card');
         function setThemeColor(hex, shouldSave = true) {
+            const page = getCurrentPage();
+            if (page) page.themeColor = hex;
             siteCanvas.style.setProperty('--site-theme', hex);
             themeColorCards.forEach(c => c.classList.toggle('active', c.dataset.color === hex));
-            if (shouldSave) persistToLocalStorage(true);
+            if (shouldSave) persistToLocalStorage(true, `Warna tema ${page ? page.name : ''} diubah`);
         }
 
         themeColorCards.forEach(card => {
@@ -2825,6 +3064,14 @@
             const clone = baseTemplateClone.cloneNode(true);
             const meta = resolvePageButtonMeta(pageObj);
 
+            // Terapkan warna tema & bentuk profil khusus milik masing-masing halaman
+            clone.style.setProperty('--site-theme', pageObj.themeColor || '#2563eb');
+            const heroSection = clone.querySelector('#pvHeroSection');
+            if (heroSection) {
+                heroSection.classList.remove('layout-split', 'layout-center', 'layout-banner');
+                heroSection.classList.add(pageObj.layout || 'layout-split');
+            }
+
             const tagEl = clone.querySelector('#pvTag');
             const titleEl = clone.querySelector('#pvTitle');
             const descEl = clone.querySelector('#pvDesc');
@@ -2916,7 +3163,7 @@
             }
 
             const wrapper = document.createElement('div');
-            wrapper.className = 'preview-page-view';
+            wrapper.className = 'preview-page-view anim-page-switch';
             wrapper.id = 'view-' + pageObj.id;
             wrapper.style.display = pageObj.id === currentPageId ? 'block' : 'none';
             wrapper.appendChild(clone);
@@ -2925,7 +3172,6 @@
 
         window.openRealBrowserPreview = function () {
             saveCurrentDOMToPageState();
-            const themeColor = getComputedStyle(siteCanvas).getPropertyValue('--site-theme').trim() || '#2563eb';
             const seoTitle = document.getElementById('seoTitle').value || 'Pratinjau Website';
 
             const baseClone = siteCanvas.cloneNode(true);
@@ -2945,19 +3191,30 @@
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
+        * { margin: 0; padding: 0; box-sizing: border-box; scrollbar-width: none; -ms-overflow-style: none; }
+        *::-webkit-scrollbar { display: none; width: 0; height: 0; }
         body { font-family: 'Plus Jakarta Sans', sans-serif; color: #0f172a; background: #ffffff; line-height: 1.55; }
+        @keyframes fadeInUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: translateY(0); } }
+        @keyframes scaleInSoft { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
+        .anim-page-switch { animation: fadeInUp 0.4s cubic-bezier(0.16, 1, 0.3, 1); }
         .feature-hidden { display: none !important; }
-        .site-preview-canvas { --site-theme: ${themeColor}; max-width: 1024px; margin: 0 auto; min-height: 100vh; display: flex; flex-direction: column; }
-        .sp-nav { padding: 1rem 1.25rem; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #f1f5f9; background: rgba(255,255,255,0.96); position: sticky; top: 0; z-index: 10; }
+        .site-preview-canvas { max-width: 1024px; margin: 0 auto; min-height: 100vh; display: flex; flex-direction: column; }
+        .sp-nav { padding: 1rem 1.25rem; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid #f1f5f9; background: rgba(255,255,255,0.96); backdrop-filter: blur(8px); position: sticky; top: 0; z-index: 10; }
         .sp-brand-wrap { display: flex; align-items: center; gap: 0.55rem; }
         .sp-logo-dot { width: 32px; height: 32px; border-radius: 8px; background: var(--site-theme); color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center; }
         .sp-brand { font-weight: 800; font-size: 1.05rem; }
-        .sp-cta-small { background: var(--site-theme); color: #fff; padding: 0.48rem 0.9rem; border-radius: 8px; font-size: 0.82rem; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 0.35rem; }
+        .sp-cta-small { background: var(--site-theme); color: #fff; padding: 0.48rem 0.9rem; border-radius: 8px; font-size: 0.82rem; font-weight: 700; text-decoration: none; display: inline-flex; align-items: center; gap: 0.35rem; transition: transform 0.25s ease, box-shadow 0.25s ease; }
+        .sp-cta-small:hover { transform: translateY(-2px); box-shadow: 0 6px 15px rgba(15,23,42,0.16); }
         .preview-pages-bar { display: flex; gap: 0.45rem; padding: 0.55rem 1.25rem; background: #f8fafc; border-bottom: 1px solid #e2e8f0; overflow-x: auto; }
-        .preview-page-link { border: 1px solid #cbd5e1; background: #ffffff; color: #334155; padding: 0.3rem 0.75rem; border-radius: 50px; font-family: inherit; font-size: 0.76rem; font-weight: 700; cursor: pointer; white-space: nowrap; }
+        .preview-page-link { border: 1px solid #cbd5e1; background: #ffffff; color: #334155; padding: 0.3rem 0.75rem; border-radius: 50px; font-family: inherit; font-size: 0.76rem; font-weight: 700; cursor: pointer; white-space: nowrap; transition: all 0.2s ease; }
         .preview-page-link.active { background: var(--site-theme); border-color: var(--site-theme); color: #ffffff; }
         .sp-hero { padding: 2rem 1.25rem; background: linear-gradient(180deg, #f8fafc 0%, #ffffff 100%); display: flex; flex-direction: column; gap: 1.5rem; }
+        .sp-hero .sp-tag { animation: fadeInUp 0.45s ease both; }
+        .sp-hero .sp-title { animation: fadeInUp 0.55s ease 0.06s both; }
+        .sp-hero .sp-desc { animation: fadeInUp 0.65s ease 0.12s both; }
+        .sp-hero .sp-hero-btn { animation: fadeInUp 0.75s ease 0.18s both; }
+        .sp-hero .editable-img-wrap { animation: scaleInSoft 0.65s ease 0.12s both; overflow: hidden; border-radius: 14px; }
+        .sp-hero .editable-img-wrap:hover img { transform: scale(1.04); }
         @media (min-width: 768px) {
             .sp-hero.layout-split { display: grid; grid-template-columns: 1.1fr 0.9fr; align-items: center; padding: 3.5rem 2rem; gap: 2.5rem; }
         }
@@ -2965,7 +3222,7 @@
         .sp-hero.layout-center .editable-img-wrap { width: 120px; height: 120px; border-radius: 50%; overflow: hidden; border: 4px solid #fff; box-shadow: 0 10px 25px rgba(15,23,42,0.14); order: -1; }
         .sp-hero.layout-center .sp-hero-img { height: 100%; }
         .sp-hero.layout-banner { position: relative; padding: 0; background: #0f172a; color: #fff; }
-        .sp-hero.layout-banner .editable-img-wrap { order: -1; }
+        .sp-hero.layout-banner .editable-img-wrap { order: -1; border-radius: 0; }
         .sp-hero.layout-banner .sp-hero-img { height: 280px; opacity: 0.5; }
         .sp-hero.layout-banner .sp-hero-text-box { padding: 2rem 1.5rem; margin-top: -4.5rem; position: relative; z-index: 2; }
         .sp-hero.layout-banner .sp-title { color: #fff; }
@@ -2974,14 +3231,18 @@
         .sp-hero.layout-banner .sp-tag { background: var(--site-theme); color: #fff; }
         .sp-title { font-size: clamp(1.5rem, 4vw, 2.35rem); font-weight: 800; line-height: 1.2; margin-bottom: 0.65rem; }
         .sp-desc { font-size: 0.95rem; color: #475569; margin-bottom: 1.2rem; }
-        .sp-hero-btn { display: inline-flex; align-items: center; gap: 0.5rem; background: var(--site-theme); color: #fff; padding: 0.72rem 1.35rem; border-radius: 10px; font-size: 0.92rem; font-weight: 700; text-decoration: none; box-shadow: 0 6px 16px rgba(15,23,42,0.15); }
-        .sp-hero-img { width: 100%; height: 240px; object-fit: cover; border-radius: 14px; display: block; }
+        .sp-hero-btn { display: inline-flex; align-items: center; gap: 0.5rem; background: var(--site-theme); color: #fff; padding: 0.72rem 1.35rem; border-radius: 10px; font-size: 0.92rem; font-weight: 700; text-decoration: none; box-shadow: 0 6px 16px rgba(15,23,42,0.15); transition: transform 0.25s ease, box-shadow 0.25s ease; }
+        .sp-hero-btn:hover { transform: translateY(-2px); box-shadow: 0 10px 22px rgba(15,23,42,0.22); }
+        .sp-hero-img { width: 100%; height: 240px; object-fit: cover; border-radius: 14px; display: block; transition: transform 0.45s ease; }
         .sp-hero.layout-banner .sp-hero-img { border-radius: 0; }
         .sp-section { padding: 2.25rem 1.25rem; border-top: 1px solid #f1f5f9; }
         .sp-sec-heading { font-size: 1.3rem; font-weight: 800; margin-bottom: 1.25rem; text-align: center; }
         .sp-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.15rem; }
-        .sp-item-card { border: 1px solid #e2e8f0; border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 0 4px 12px rgba(15,23,42,0.04); }
-        .sp-item-img { width: 100%; height: 175px; object-fit: cover; display: block; }
+        .sp-item-card { border: 1px solid #e2e8f0; border-radius: 14px; overflow: hidden; background: #fff; box-shadow: 0 4px 12px rgba(15,23,42,0.04); transition: transform 0.3s ease, box-shadow 0.3s ease; animation: fadeInUp 0.55s ease both; }
+        .sp-item-card:hover { transform: translateY(-4px); box-shadow: 0 14px 26px rgba(15,23,42,0.09); }
+        .sp-item-card .editable-img-wrap { overflow: hidden; }
+        .sp-item-card:hover .sp-item-img { transform: scale(1.04); }
+        .sp-item-img { width: 100%; height: 175px; object-fit: cover; display: block; transition: transform 0.45s ease; }
         .sp-item-body { padding: 1rem; }
         .sp-item-title { font-size: 1rem; font-weight: 800; margin-bottom: 0.2rem; }
         .sp-item-price { font-size: 0.88rem; font-weight: 700; color: var(--site-theme); margin-bottom: 0.4rem; }
@@ -3084,6 +3345,7 @@
             isRestoringState = true;
             selectDesignTemplate(paramTpl, Boolean(paramDomain), false);
             syncButtonActionUI(getCurrentPage());
+            updateActivePageBadges();
             syncDomainUI(false, false);
             isRestoringState = false;
 
