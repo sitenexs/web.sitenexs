@@ -2357,6 +2357,7 @@
 
     <script>
         const STORAGE_KEY = 'sitenexs_web_builder_state_v3';
+        const PUBLISH_SIGNAL_KEY = 'sitenexs_publish_payload';
 
         // Data 12 Template Desain (6 Web Bisnis & 6 Web Portofolio)
         const TEMPLATES = [
@@ -2859,6 +2860,7 @@
 
             try {
                 localStorage.removeItem(STORAGE_KEY);
+                localStorage.removeItem(PUBLISH_SIGNAL_KEY);
             } catch (e) {}
 
             undoStack.length = 0;
@@ -3956,52 +3958,18 @@
         });
 
         // =========================================================
-        // PUBLISH: KIRIM SEMUA PARAMETER KE /publish
+        // PUBLISH: SIMPAN DI LOCALSTORAGE & KIRIM 1 PARAMETER SAJA
         // =========================================================
         const publishModal = document.getElementById('publishModal');
         const finalPublishedUrl = document.getElementById('finalPublishedUrl');
 
-        function buildPublishSearchParams(fullState) {
-            const activePage = (fullState.sitePages || []).find(p => p.id === fullState.currentPageId) || (fullState.sitePages && fullState.sitePages[0]) || {};
-            const cleanDomain = (fullState.domainName || '').replace(/^-+|-+$/g, '');
-            const ext = fullState.domainExt || '.sitenexs.site';
-            const fullDomain = cleanDomain + ext;
-            const deviceMode = phoneMockup.classList.contains('desktop-mode') ? 'desktop' : 'mobile';
-
-            const query = new URLSearchParams();
-            query.set('goal', fullState.activeDesignGoalFilter || paramGoal);
-            query.set('domain_name', cleanDomain);
-            query.set('ext', ext);
-            query.set('domain', fullDomain);
-            query.set('template', activePage.templateId || paramTpl);
-            query.set('layout', activePage.layout || 'layout-split');
-            query.set('theme_color', activePage.themeColor || '#d97706');
-            query.set('seo_title', fullState.seoTitle || '');
-            query.set('brand', fullState.brand || '');
-            query.set('nav_cta', fullState.navCta || '');
-            query.set('tag', activePage.tag || '');
-            query.set('title', activePage.title || '');
-            query.set('desc', activePage.desc || '');
-            query.set('cta', activePage.cta || '');
-            query.set('sec_heading', activePage.sec || '');
-            query.set('contact_title', fullState.contactTitle || '');
-            query.set('contact_desc', fullState.contactDesc || '');
-            query.set('bottom_cta', fullState.bottomWaText || '');
-            query.set('action_type', activePage.actionType || 'wa');
-            query.set('wa_number', activePage.waNumber || '');
-            query.set('wa_message', activePage.waMessage || '');
-            query.set('custom_url', activePage.customUrl || '');
-            query.set('current_page_id', fullState.currentPageId || 'home');
-            query.set('pages_count', String((fullState.sitePages || []).length));
-            query.set('items_count', String((activePage.items || []).length));
-            query.set('device', deviceMode);
-            query.set('state', JSON.stringify(fullState));
-
-            return query;
-        }
-
         document.getElementById('publishBtn').addEventListener('click', () => {
-            const clean = editDomainName.value.replace(/^-+|-+$/g, '');
+            const clean = editDomainName.value
+                .toLowerCase()
+                .replace(/\s+/g, '')
+                .replace(/[^a-z0-9-]/g, '')
+                .replace(/^-+|-+$/g, '');
+
             if (!clean) {
                 openSheet('sheetDomain');
                 editDomainName.focus();
@@ -4010,9 +3978,13 @@
 
             persistToLocalStorage(false);
             const fullState = buildFullBuilderState();
-            const query = buildPublishSearchParams(fullState);
+            try {
+                const serialized = JSON.stringify(fullState);
+                localStorage.setItem(STORAGE_KEY, serialized);
+                localStorage.setItem(PUBLISH_SIGNAL_KEY, serialized);
+            } catch (e) {}
 
-            window.location.href = `/publish?${query.toString()}`;
+            window.location.href = `/publish?d=${encodeURIComponent(clean)}`;
         });
 
         document.getElementById('closeModalBtn').addEventListener('click', () => publishModal.classList.remove('active'));
