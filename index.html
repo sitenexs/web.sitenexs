@@ -95,6 +95,108 @@
             padding: 0 clamp(1rem, 4vw, 1.5rem);
         }
 
+        /* Hosted Site Viewer (Aktif saat ada situs ter-hosting) */
+        .hosted-viewer-section {
+            display: none;
+            padding-top: 5.5rem;
+            padding-bottom: 2.5rem;
+            background: linear-gradient(180deg, #eff6ff 0%, var(--bg-body) 100%);
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .hosted-viewer-section.active {
+            display: block;
+        }
+
+        .hosted-viewer-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-subtle);
+            border-radius: var(--radius-lg);
+            box-shadow: var(--shadow-card);
+            overflow: hidden;
+        }
+
+        .hosted-viewer-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+            padding: 0.9rem 1.25rem;
+            background: #ffffff;
+            border-bottom: 1px solid var(--border-subtle);
+        }
+
+        .hosted-status-group {
+            display: flex;
+            align-items: center;
+            gap: 0.65rem;
+            min-width: 0;
+            flex: 1 1 auto;
+        }
+
+        .hosted-live-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.4rem;
+            background: #d1fae5;
+            color: #047857;
+            font-size: 0.74rem;
+            font-weight: 800;
+            padding: 0.25rem 0.7rem;
+            border-radius: 50px;
+            white-space: nowrap;
+        }
+
+        .hosted-live-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #10b981;
+        }
+
+        .hosted-domain-text {
+            font-size: 0.9rem;
+            font-weight: 800;
+            color: var(--text-main);
+            overflow: hidden;
+            text-overflow: ellipsis;
+            white-space: nowrap;
+        }
+
+        .hosted-viewer-actions {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-sm {
+            min-height: 36px;
+            padding: 0.4rem 0.85rem;
+            font-size: 0.8rem;
+            border-radius: 0.6rem;
+        }
+
+        .hosted-frame-wrap {
+            width: 100%;
+            background: #f1f5f9;
+        }
+
+        .hosted-site-iframe {
+            width: 100%;
+            min-height: 75vh;
+            border: 0;
+            display: block;
+            background: #ffffff;
+        }
+
+        .hosted-fallback-box {
+            padding: 2rem 1.5rem;
+            text-align: center;
+            color: var(--text-muted);
+        }
+
         /* Navbar */
         header {
             position: fixed;
@@ -1388,6 +1490,36 @@
         </div>
     </aside>
 
+    <!-- Penampil Halaman yang Aktif Sudah Di-Hosting -->
+    <section id="hostedSiteViewer" class="hosted-viewer-section" aria-label="Halaman Aktif Ter-hosting">
+        <div class="container">
+            <div class="hosted-viewer-card">
+                <div class="hosted-viewer-bar">
+                    <div class="hosted-status-group">
+                        <span class="hosted-live-pill">
+                            <span class="hosted-live-dot"></span> AKTIF TER-HOSTING
+                        </span>
+                        <span id="hostedDomainLabel" class="hosted-domain-text">situsanda.sitenexs.site</span>
+                    </div>
+                    <div class="hosted-viewer-actions">
+                        <a id="hostedOpenExternalBtn" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
+                            <i class="fas fa-external-link-alt"></i> Buka Penuh
+                        </a>
+                        <a id="hostedEditBtn" href="/create" class="btn btn-primary btn-sm">
+                            <i class="fas fa-edit"></i> Edit di /create
+                        </a>
+                        <button type="button" id="hostedCloseBtn" class="btn btn-outline btn-sm" title="Tutup penampil situs aktif">
+                            <i class="fas fa-times"></i> Tutup
+                        </button>
+                    </div>
+                </div>
+                <div id="hostedFrameWrap" class="hosted-frame-wrap">
+                    <iframe id="hostedSiteIframe" class="hosted-site-iframe" title="Pratinjau Halaman Ter-hosting" sandbox="allow-scripts allow-same-origin allow-forms allow-popups"></iframe>
+                </div>
+            </div>
+        </div>
+    </section>
+
     <!-- Hero Section -->
     <section id="beranda" class="hero">
         <div class="container hero-grid">
@@ -1760,7 +1892,7 @@
         </div>
     </footer>
 
-    <!-- JavaScript untuk Kontrol Sidebar, Tujuan Web (Bisnis/Portofolio) & Domain Tanpa Spasi -->
+    <!-- JavaScript untuk Kontrol Sidebar, Tujuan Web (Bisnis/Portofolio), Domain & Situs Aktif Ter-hosting -->
     <script>
         const hamburgerBtn = document.getElementById('hamburgerBtn');
         const sidebarClose = document.getElementById('sidebarClose');
@@ -1878,6 +2010,101 @@
             }
             domainNameInput.value = cleanName;
         });
+
+        // Menampilkan halaman situs yang aktif sudah di-hosting
+        const hostedSiteViewer = document.getElementById('hostedSiteViewer');
+        const hostedDomainLabel = document.getElementById('hostedDomainLabel');
+        const hostedSiteIframe = document.getElementById('hostedSiteIframe');
+        const hostedOpenExternalBtn = document.getElementById('hostedOpenExternalBtn');
+        const hostedEditBtn = document.getElementById('hostedEditBtn');
+        const hostedCloseBtn = document.getElementById('hostedCloseBtn');
+
+        function renderHostedSite({ domain, html, url, goal }) {
+            const cleanDomain = String(domain || 'situsanda.sitenexs.site').trim();
+            const targetUrl = url || `https://${cleanDomain}`;
+            const parts = cleanDomain.split('.');
+            const domainName = parts.length > 1 ? parts[0] : cleanDomain;
+            const ext = parts.length > 1 ? '.' + parts.slice(1).join('.') : '.sitenexs.site';
+
+            hostedDomainLabel.textContent = cleanDomain;
+            hostedOpenExternalBtn.href = targetUrl;
+            hostedEditBtn.href = `/create?goal=${encodeURIComponent(goal || 'bisnis')}&domain_name=${encodeURIComponent(domainName)}&ext=${encodeURIComponent(ext)}`;
+
+            if (html) {
+                hostedSiteIframe.srcdoc = html;
+            } else {
+                hostedSiteIframe.removeAttribute('srcdoc');
+                hostedSiteIframe.src = targetUrl;
+            }
+
+            hostedSiteViewer.classList.add('active');
+            document.title = `${cleanDomain} (Aktif Ter-hosting) | Sitenexs Web Builder`;
+        }
+
+        function hideHostedSite() {
+            hostedSiteViewer.classList.remove('active');
+            hostedSiteIframe.removeAttribute('srcdoc');
+            hostedSiteIframe.src = 'about:blank';
+            document.title = 'Sitenexs Web Builder | Buat Website Gratis, Pilih Desain & Langsung Online';
+        }
+
+        hostedCloseBtn.addEventListener('click', hideHostedSite);
+
+        (async function initHostedSiteViewer() {
+            const params = new URLSearchParams(window.location.search);
+            const paramSite = params.get('site') || params.get('domain');
+
+            let storedSites = {};
+            try {
+                storedSites = JSON.parse(localStorage.getItem('sitenexs_hosted_sites') || '{}') || {};
+            } catch (_) {
+                storedSites = {};
+            }
+
+            let activeRecord = null;
+            try {
+                const rawActive = localStorage.getItem('sitenexs_active_hosted_site');
+                if (rawActive) activeRecord = JSON.parse(rawActive);
+            } catch (_) {
+                activeRecord = null;
+            }
+
+            if (paramSite) {
+                const normalized = paramSite.includes('.') ? paramSite : `${paramSite}.sitenexs.site`;
+                if (storedSites[normalized]) {
+                    renderHostedSite({ domain: normalized, ...storedSites[normalized] });
+                    return;
+                }
+
+                try {
+                    const res = await fetch(`/api/hosted-site?domain=${encodeURIComponent(normalized)}`, { cache: 'no-store' });
+                    if (res.ok) {
+                        const data = await res.json();
+                        if (data && (data.html || data.url || data.active)) {
+                            renderHostedSite({
+                                domain: data.domain || normalized,
+                                html: data.html || '',
+                                url: data.url || `https://${normalized}`,
+                                goal: data.goal || 'bisnis'
+                            });
+                            return;
+                        }
+                    }
+                } catch (_) {
+                    // Fallback jika endpoint API belum tersedia
+                }
+
+                renderHostedSite({
+                    domain: normalized,
+                    url: `https://${normalized}`
+                });
+                return;
+            }
+
+            if (activeRecord && activeRecord.active && (activeRecord.domain || activeRecord.html || activeRecord.url)) {
+                renderHostedSite(activeRecord);
+            }
+        })();
     </script>
 </body>
 </html>
